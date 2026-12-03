@@ -29,6 +29,11 @@ OUSIF (Open Unmanned Systems Interconnection Framework) is an open interconnecti
 - Release notes and organization-migration checklist
 - Contribution, CLA/DCO and SIG processes
 
+## 一页纸简介
+
+- [OUSIF 开源社区简介](COMMUNITY_OVERVIEW.md) — 定位、最新进展、15 仓库地图与参与方式。
+- [OUSIF 调用库简介](LIBRARY_OVERVIEW.md) — Phase 1 参考实现的能力、最小调用示例与验证结果。
+
 ## Contributing
 
 Documentation contributions are welcome via pull request on either platform. Follow the CLA/DCO dual-track agreement; keep the GitHub and Gitee versions aligned through the mirror workflow.
