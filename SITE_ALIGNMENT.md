@@ -65,7 +65,7 @@
 1. 站点二「开发者共建」提示语：`当前为项目内共建工作台，尚未关联公开 GitHub / Gitee 仓库。任务不会自动发布到外部平台。`
    → 建议改为：`共建任务同步归档至 GitHub OUSIF-ose 与 Gitee calvinusys；公开仓库已开放，提交任务即进入社区共建流程。`
 2. 站点二「系统设置 → 开源仓库」显示：`尚未关联外部仓库`。
-   → 建议改为 `https://github.com/OUSIF-ose` 与 `https://gitee.com/calvinusys` 两个可点击链接，并标注镜像关系。
+   → 建议改为 `https://github.com/OUSIF-ose` 与 `https://gitee.com/ousif` 两个可点击链接，并标注镜像关系。
 3. 站点二「系统设置 → 协议与资料依据」建议增加本仓库与 `ousif-protocol-spec` 的直链，避免规范与实现脱节。
 4. 站点一「已发布标准」段落建议补充 V1.0 在编状态与「新老标准桥接」说明，与 `ousif-protocol-spec` 保持一致。
 5. 两个站点建议互链：站点一加运行控制台入口，站点二加企业交流演示入口。
