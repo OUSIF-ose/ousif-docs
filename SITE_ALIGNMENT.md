@@ -52,7 +52,7 @@
 | ousif-adapter-uav | S1 机场联动 / S2 物流；DJI Cloud 待联调 |
 | ousif-sdk-go | Go 核心规划，当前参考栈 Node.js 24 + SQLite WAL |
 | ousif-sdk-python | Phase 1 Python 示范代码；契约对齐 |
-| ousif-cli | 接入工具包与设备代理脚本 |
+| ousif-cli | 接入工具包与设备代理脚本；Release 附件：[ousif-adapter-kit.zip](https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip) |
 | ousif-console | v0.6.0 控制台导航与场景运行等级 |
 | ousif-protocol-spec | V1.0 四设计、已发布标准、消息契约 |
 | ousif-manifests | 单节点现状 → K8s/PostgreSQL/EMQX 迁移目标 |
@@ -75,3 +75,10 @@
 - 15/15 GitHub README 按上述事实重写，统一包含定位、双平台链接、站点引用、协议口径、成熟度边界与共建方式。
 - 每次 README 提交触发 `mirror-to-gitee.yml`，用于把 Gitee 侧残留的模板 README 同步为正式内容。
 - 许可维持：13 仓 Apache-2.0，`ousif-docs` CC-BY-4.0，`ousif-protocol-spec` 双许可。
+
+## 7. 可下载文件迁移（2026-12-04 10 时）
+
+- 运行站点三个下载入口（接入工具包 / 设备代理与接口说明 / 协议转换与桥接工具包）均指向同一个静态文件 `ousif-adapter-kit.zip`；CSV / JSON 导出为运行时生成，不属于静态可下载文件。
+- 该 zip 已改为在 GitHub 发布：`ousif-cli` 的 Release `adapter-kit-v0.6.0`，附件下载地址：https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip。
+- 站点侧建议把三个下载按钮的目标统一改为上述 GitHub Release 地址，避免用户在站点与仓库之间来回切换。
+- 所有 15 个 README 与组织主页概述中的下载地址已统一指向该 Release。
