@@ -63,7 +63,7 @@
 ## 5. 站点侧待优化项（需站点维护方修改）
 
 1. 站点二「开发者共建」提示语：`当前为项目内共建工作台，尚未关联公开 GitHub / Gitee 仓库。任务不会自动发布到外部平台。`
-   → 建议改为：`共建任务同步归档至 GitHub OUSIF-ose 与 Gitee calvinusys；公开仓库已开放，提交任务即进入社区共建流程。`
+   → 建议改为：`共建任务同步归档至 GitHub OUSIF-ose 与 Gitee ousif；公开仓库已开放，提交任务即进入社区共建流程。`
 2. 站点二「系统设置 → 开源仓库」显示：`尚未关联外部仓库`。
    → 建议改为 `https://github.com/OUSIF-ose` 与 `https://gitee.com/ousif` 两个可点击链接，并标注镜像关系。
 3. 站点二「系统设置 → 协议与资料依据」建议增加本仓库与 `ousif-protocol-spec` 的直链，避免规范与实现脱节。
@@ -82,3 +82,4 @@
 - 该 zip 已改为在 GitHub 发布：`ousif-cli` 的 Release `adapter-kit-v0.6.0`，附件下载地址：https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip。
 - 站点侧建议把三个下载按钮的目标统一改为上述 GitHub Release 地址，避免用户在站点与仓库之间来回切换。
 - 所有 15 个 README 与组织主页概述中的下载地址已统一指向该 Release。
+- 镜像工作流已由 `calvinusys/master` 修正为 `ousif/main`，15 个仓库已重新同步。
