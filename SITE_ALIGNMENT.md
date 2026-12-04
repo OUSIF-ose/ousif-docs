@@ -1,0 +1,77 @@
+# OUSIF 站点与仓库对齐清单
+
+更新时间：2026-12-04 09 时（北京时间）
+
+## 1. 两个在线站点
+
+| 站点 | 定位 | 技术形态 |
+|---|---|---|
+| http://43.136.64.97/ | 连接器开源中台 · 企业交流演示；含演示、对接对表、调研名册、问卷管理 | 静态 HTML + 前端脚本 |
+| https://152.136.39.242/ousif/ | OUSIF 连接器中台运行控制台（v0.6.0）；`#adapters` 为适配器中心 | React SPA + `/ousif/api` |
+
+公开接口 `https://152.136.39.242/ousif/api/catalog` 与 `/api/system` 给出结构化数据，可作为仓库文档的事实来源。
+
+## 2. 站点一：企业交流口径
+
+- **一句话**：适配器把厂商私有协议统一翻译成 OUSIF 开放标准，让设备一次接入、全域互联，平台一次开发、多品牌即插即用。
+- **三个关键事实**：
+  - 对接成本从 M×N 套降为 M+N；
+  - 存量设备零改动（我方开发适配器），新机型可原生实现协议；
+  - 合规价值：定位 ≤5s 上报、断链 ≥1 万条补传、国密存证；未接入存证平台的事故保险不赔。
+- **V1.0 草案四个关键设计**：物模型三要素（属性/事件/服务，能力自动发现）；能力分级 L1–L5（V1.0 实现到 L4，L5 保留等级号，小设备 L1–L2 即可接入）；六级 Topic 七通道（遥测/指令/事件/请求/状态/实时遥控）；18 位设备编码（厂商 SN 作别名映射）。
+- **标准依据**：T/SZUIA 090-2025《全空间无人体系 术语和定义》、T/SSCIA 001-2023《开放式无人系统接口协议指令集（第一阶段）》（覆盖低速无人车）；统一协议 V1.0 在编，内置新老标准桥接。
+- **调研节奏**：六批次时间线、五个设备/平台域。
+
+## 3. 站点二：运行态事实
+
+- 版本 0.6.0；运行环境 Node.js 24 + React + SQLite WAL，单节点联调。
+- 接入通道：HTTPS JSON、WebSocket JSON、MQTT 5.0 桥、Modbus TCP 只读桥。
+- 消息契约：`message_id` 唯一、`boot_id` + 递增 `sequence`、UTC ISO 8601；指令回报 `ACCEPTED` → `SUCCEEDED`/`FAILED`，不确定记 `UNKNOWN` 并保留资源占用。
+- 控制约束：控制租约代次、独占预留、任务时间窗、幂等事务、告警与审计；场景运行等级正常/受限/降级/中止。
+- 能力分档：已实现（设备接入、两阶段回执、租约、协议转换、MQTT 5 桥等）；待验证（厂商实机与生产安全）；后续建设（mTLS/PKI、集群高可用、万级压测）。
+
+### 适配器目录（`#adapters`，共 5 项）
+
+| ID | 名称 | 协议 | 版本 | 状态 |
+|---|---|---|---|---|
+| ousif-http | OUSIF HTTP Connector | HTTPS / JSON | 0.1.0 | 可运行 |
+| ousif-ws | OUSIF WebSocket | WSS / JSON | 0.1.0 | 可运行 |
+| mqtt5 | MQTT 5.0 Bridge | MQTT 5.0 / TLS | 0.2.0 | 可运行 |
+| dji-cloud | DJI Cloud API | MQTT / Cloud API | 待联调 | 待共建 |
+| unitree | Unitree Robot | SDK / DDS | 待联调 | 待共建 |
+
+## 4. 仓库映射
+
+| 仓库 | 对应站点事实 |
+|---|---|
+| ousif-connector-core | v0.6.0 四通道、两阶段回执、租约与时间窗；Go 核心为规划 |
+| ousif-adapter-dji | `dji-cloud` 待共建，需厂商接口/型号/固件，不声明兼容 |
+| ousif-adapter-ugv | T/SSCIA 001-2023 第一阶段；S1/S2 场景与合规上报口径 |
+| ousif-adapter-robot | `unitree` 待共建；S3 导览，首期不开放高风险能力 |
+| ousif-adapter-usv | 站点设备类型已含无人船；走三条通用通道 |
+| ousif-adapter-uav | S1 机场联动 / S2 物流；DJI Cloud 待联调 |
+| ousif-sdk-go | Go 核心规划，当前参考栈 Node.js 24 + SQLite WAL |
+| ousif-sdk-python | Phase 1 Python 示范代码；契约对齐 |
+| ousif-cli | 接入工具包与设备代理脚本 |
+| ousif-console | v0.6.0 控制台导航与场景运行等级 |
+| ousif-protocol-spec | V1.0 四设计、已发布标准、消息契约 |
+| ousif-manifests | 单节点现状 → K8s/PostgreSQL/EMQX 迁移目标 |
+| ousif-conformance-suite | 已实现/待验证/后续建设三档；软件一致性不等于认证 |
+| ousif-sim-bridge | 模拟代理、测试编码、真实设备验证边界 |
+| ousif-docs | 标准口径、三关键事实、本文档索引 |
+
+## 5. 站点侧待优化项（需站点维护方修改）
+
+1. 站点二「开发者共建」提示语：`当前为项目内共建工作台，尚未关联公开 GitHub / Gitee 仓库。任务不会自动发布到外部平台。`
+   → 建议改为：`共建任务同步归档至 GitHub OUSIF-ose 与 Gitee calvinusys；公开仓库已开放，提交任务即进入社区共建流程。`
+2. 站点二「系统设置 → 开源仓库」显示：`尚未关联外部仓库`。
+   → 建议改为 `https://github.com/OUSIF-ose` 与 `https://gitee.com/calvinusys` 两个可点击链接，并标注镜像关系。
+3. 站点二「系统设置 → 协议与资料依据」建议增加本仓库与 `ousif-protocol-spec` 的直链，避免规范与实现脱节。
+4. 站点一「已发布标准」段落建议补充 V1.0 在编状态与「新老标准桥接」说明，与 `ousif-protocol-spec` 保持一致。
+5. 两个站点建议互链：站点一加运行控制台入口，站点二加企业交流演示入口。
+
+## 6. 本次已执行
+
+- 15/15 GitHub README 按上述事实重写，统一包含定位、双平台链接、站点引用、协议口径、成熟度边界与共建方式。
+- 每次 README 提交触发 `mirror-to-gitee.yml`，用于把 Gitee 侧残留的模板 README 同步为正式内容。
+- 许可维持：13 仓 Apache-2.0，`ousif-docs` CC-BY-4.0，`ousif-protocol-spec` 双许可。
