@@ -27,6 +27,7 @@ OUSIF（开放式无人系统接口标准体系）用适配器把厂商私有协
 - [社区简介](COMMUNITY_OVERVIEW.md)：定位、15 仓库地图与参与方式
 - [调用库简介](LIBRARY_OVERVIEW.md)：Phase 1 参考实现能力与验证结果
 - [站点与仓库对齐清单](SITE_ALIGNMENT.md)：两个在线站点的口径、差异与待办
+- [接入工具包下载（GitHub Releases）](https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip)
 
 ## 标准与协议口径（V1.0 草案）
 
