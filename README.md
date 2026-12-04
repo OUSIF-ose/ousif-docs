@@ -1,54 +1,33 @@
-# ousif-docs
+# OUSIF 文档与社区
 
-> OUSIF 文档中心：架构、接入指南、标准口径与社区流程。
+> 开放式无人系统接口标准体系的技术文档、标准修订、工程证据和社区治理入口。
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+## 快速入口
 
-## 关于 OUSIF
-
-OUSIF（开放式无人系统接口标准体系）用适配器把厂商私有协议翻译为统一开放标准，让设备一次接入、全域互联，平台一次开发、多品牌即插即用。三螺旋：标准组织 + 开源社区 + 商业生态。
-
-- GitHub 国际主站：https://github.com/OUSIF-ose
-- Gitee 国内镜像：https://gitee.com/ousif
-- 运行参考站点：https://152.136.39.242/ousif/ （控制台 v0.6.0）
-- 交流与调研演示：http://43.136.64.97/
-
-## 本仓库定位
-
-| 项目 | 内容 |
+| 文档 | 用途 |
 |---|---|
-| 层级 | 文档与社区流程 |
-| 格式 | Markdown |
-| 责任 SIG | Docs SIG |
-| 许可 | CC-BY-4.0 |
+| [社区简介](COMMUNITY_OVERVIEW.md) | 定位、当前能力、仓库地图与参与方式 |
+| [社区治理说明](COMMUNITY.md) | 变更、双平台、许可与贡献流程 |
+| [技术趋势与标准体系研究](TECHNOLOGY_TRENDS_2026.md) | 世界模型、物理 AI、具身智能、接口与标准趋势 |
+| [标准修订与新版本立项建议](STANDARD_REVIEW_2026-12-04.md) | 旧标准问题、CR 候选和验收门槛 |
+| [站点与仓库对齐清单](SITE_ALIGNMENT.md) | 两个既有站点的定位和待优化项 |
+| [Phase 1 历史模拟器](LIBRARY_OVERVIEW.md) | 早期 Python 参考代码及其非生产边界 |
+| [长期进展报告机制](REPORTING.md) | 每周真实指标、月度工程报告和大会证据链 |
 
-## 文档索引
+## 工程入口
 
-- [社区简介](COMMUNITY_OVERVIEW.md)：定位、15 仓库地图与参与方式
-- [调用库简介](LIBRARY_OVERVIEW.md)：Phase 1 参考实现能力与验证结果
-- [站点与仓库对齐清单](SITE_ALIGNMENT.md)：两个在线站点的口径、差异与待办
-- [接入工具包下载（GitHub Releases）](https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip)
+- 中台核心：[ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core)
+- 机器可读契约：[ousif-protocol-spec](https://github.com/OUSIF-ose/ousif-protocol-spec)
+- 可视化控制台：[ousif-console](https://github.com/OUSIF-ose/ousif-console)
+- 双环境部署：[ousif-manifests](https://github.com/OUSIF-ose/ousif-manifests)
+- 一致性测试：[ousif-conformance-suite](https://github.com/OUSIF-ose/ousif-conformance-suite)
+- 既有运行控制台 v0.6.0：https://152.136.39.242/ousif/
+- 企业交流与调研演示：http://43.136.64.97/
 
-## 标准与协议口径（V1.0 草案）
+## 内容发布纪律
 
-物模型三要素（属性/事件/服务）；能力分级 L1–L5（V1.0 实现到 L4，L5 保留等级号，小设备 L1–L2 即可接入）；六级 Topic 七通道（遥测/指令/事件/请求/状态/实时遥控）；18 位设备编码（2+4+12，厂商 SN 作别名映射）。
+“已实现”“模拟演示”“待联调”“规划中”“已认证”必须分别使用。规划指标不得写成实测结果，模拟结果不得写成厂商实机证据，软件一致性不得写成生产安全认证。涉及法规、保险和认证的内容应由相应专业方复核。
 
-已发布 T/SZUIA 090-2025《全空间无人体系 术语和定义》、T/SSCIA 001-2023《开放式无人系统接口协议指令集（第一阶段）》（覆盖低速无人车）；统一协议 V1.0 在编并内置新老标准桥接。
+## 许可与镜像
 
-## 三个关键事实（企业交流口径）
-
-- 对接成本：M 种设备 × N 个平台 = M×N 套对接，适配器模式降为 M+N。
-- 接入形态：存量设备零改动（我方开发适配器），新机型可原生实现协议。
-- 合规价值：定位 ≤5s 上报、断链 ≥1 万条补传、国密存证；未接入存证平台的事故保险不赔。
-
-## 站点待优化项
-
-站点「开发者共建」与「系统设置」仍显示「尚未关联公开 GitHub / Gitee 仓库」，与当前 15+15 双平台仓库现状不一致；详见 [站点与仓库对齐清单](SITE_ALIGNMENT.md)。
-
-## 参与共建
-
-文档贡献走任一平台 PR，遵循 CLA/DCO 双轨；GitHub/Gitee 通过 `.github/workflows/mirror-to-gitee.yml` 对齐。
-
-## 许可
-
-Creative Commons Attribution 4.0 International (CC-BY-4.0)，见 [LICENSE](LICENSE)。
+文档默认采用 CC BY 4.0；代码以各仓库 LICENSE 为准。GitHub 主站为 [OUSIF-ose](https://github.com/OUSIF-ose)，Gitee 国内镜像为 [ousif](https://gitee.com/ousif)。同步采用非强制推送，分叉时保留双方历史并人工处理。
