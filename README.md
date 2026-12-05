@@ -6,11 +6,13 @@
 
 | 文档 | 用途 |
 |---|---|
+| [修订版蓝本对齐记录](BLUEPRINT_ALIGNMENT_2026-12-05.md) | 架构、社区、中台、标准立项与编制说明的统一口径及后续事项 |
+| [Blueprint Alignment — English](BLUEPRINT_ALIGNMENT_2026-12-05.en.md) | Full English translation of the revised-blueprint alignment record |
 | [社区简介](COMMUNITY_OVERVIEW.md) | 定位、当前能力、仓库地图与参与方式 |
 | [社区治理说明](COMMUNITY.md) | 变更、双平台、许可与贡献流程 |
 | [Community Governance — English](COMMUNITY.en.md) | Full English translation of the OUSIF community governance document |
 | [技术趋势与标准体系研究](TECHNOLOGY_TRENDS_2026.md) | 世界模型、物理 AI、具身智能、接口与标准趋势 |
-| [标准修订与新版本立项建议](STANDARD_REVIEW_2026-12-04.md) | 旧标准问题、CR 候选和验收门槛 |
+| [标准修订与新版本立项建议](STANDARD_REVIEW_2026-12-04.md) | 蓝本批次、旧标准 CR、六阶段编制流程和验收门槛 |
 | [Standards Revision Proposal — English](STANDARD_REVIEW_2026-12-04.en.md) | Full English translation of the standards revision and new-version proposal |
 | [中英文内容覆盖与后续翻译清单](BILINGUAL_COVERAGE.md) | 双语现状、优先级、控制台与 API 国际化建议 |
 | [D1 Ultra 机器狗接口与远遥部署指南](D1_ULTRA_TELEOP_DEPLOYMENT.md) | HighLevel 边界、20 Hz 心跳、双环境模拟部署、实机门禁与回滚 |
@@ -43,7 +45,7 @@
 
 ## 双语同步检查
 
-D1、X2 部署指南和标准立项报告的中英文文件必须成对修改。`scripts/check-bilingual.mjs` 检查双向链接、版本号、网络参数、接口动作、章节覆盖和关键安全语义。后续翻译优先级见[中英文内容覆盖与后续翻译清单](BILINGUAL_COVERAGE.md)。提交前运行：
+D1、X2 部署指南、社区治理、标准立项报告和蓝本对齐记录的中英文文件必须成对修改。`scripts/check-bilingual.mjs` 检查双向链接、版本号、网络参数、接口动作、章节覆盖和关键安全语义。后续翻译优先级见[中英文内容覆盖与后续翻译清单](BILINGUAL_COVERAGE.md)。提交前运行：
 
 ```bash
 npm test
@@ -62,7 +64,7 @@ npm test
 
 **Scope:** Documentation, standard revision records, engineering evidence and community governance entry point for OUSIF.
 
-**Quick map:** [Community overview](COMMUNITY_OVERVIEW.md), [community governance](COMMUNITY.md), [technology trends](TECHNOLOGY_TRENDS_2026.md), [standard review proposal](STANDARD_REVIEW_2026-12-04.md), [D1 Ultra deployment guide](D1_ULTRA_TELEOP_DEPLOYMENT.md), [X2 remote guide deployment guide](X2_REMOTE_GUIDE_DEPLOYMENT.md), [site alignment checklist](SITE_ALIGNMENT.md), [Phase 1 history](LIBRARY_OVERVIEW.md), [reporting mechanism](REPORTING.md), release notes in the repository root and progress reports under `progress/`.
+**Quick map:** [revised-blueprint alignment](BLUEPRINT_ALIGNMENT_2026-12-05.en.md), [community overview](COMMUNITY_OVERVIEW.md), [community governance](COMMUNITY.en.md), [technology trends](TECHNOLOGY_TRENDS_2026.md), [standard review proposal](STANDARD_REVIEW_2026-12-04.en.md), [D1 Ultra deployment guide](D1_ULTRA_TELEOP_DEPLOYMENT.en.md), [X2 remote guide deployment guide](X2_REMOTE_GUIDE_DEPLOYMENT.en.md), [site alignment checklist](SITE_ALIGNMENT.md), [Phase 1 history](LIBRARY_OVERVIEW.md), [reporting mechanism](REPORTING.md), release notes in the repository root and progress reports under `progress/`.
 **Engineering entries:** [connector core](https://github.com/OUSIF-ose/ousif-connector-core), [protocol spec](https://github.com/OUSIF-ose/ousif-protocol-spec), [console](https://github.com/OUSIF-ose/ousif-console), [manifests](https://github.com/OUSIF-ose/ousif-manifests), [conformance suite](https://github.com/OUSIF-ose/ousif-conformance-suite). Reference site: https://152.136.39.242/ousif/ ; industry demo: http://43.136.64.97/ .
 **Publication discipline:** keep *implemented*, *simulated demo*, *pending integration*, *planned* and *certified* strictly separate. Plans are not measurements; simulations are not vendor device evidence; software conformance is not production safety certification.
 **Mirror:** non-force push from GitHub `main` and `v*` tags; a Gitee-side divergence is a manual-merge event, not an overwrite.

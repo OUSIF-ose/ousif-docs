@@ -7,6 +7,8 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const failures = [];
 const check = (condition, message) => { if (!condition) failures.push(message); };
 
+const targetTopic = 'ousif/{tenant_id}/{device_type}/{device_id}/{message_type}/{direction}';
+const legacyTopic = 'ousif/v1/{tenant_id}/{device_id}/{channel}/{direction}';
 const pairs = [
   {
     zh: 'D1_ULTRA_TELEOP_DEPLOYMENT.md', en: 'D1_ULTRA_TELEOP_DEPLOYMENT.en.md', sections: 8,
@@ -22,15 +24,21 @@ const pairs = [
   },
   {
     zh: 'STANDARD_REVIEW_2026-12-04.md', en: 'STANDARD_REVIEW_2026-12-04.en.md',
-    shared: ['T/SSCIA 001-2023', 'T/OUSIF 001—003', 'T/OUSIF 0001—0004', 'V1.0-rc', 'CR-001', 'CR-002', 'CR-003', 'CR-004', 'CR-005', 'CR-006', 'CR-007', 'CR-008', 'CR-009', 'CR-010', 'RSA-1024', 'MD5', 'SHA-256', 'message_id', 'transaction_id', 'correlation_id', 'expires_at', 'SUCCEEDED / FAILED / UNKNOWN', 'CAP-L*', 'DATA-L*', 'CERT-L*', 'RISK-*', 'PICS', 'PIXIT', 'PREPARE→AUTHORIZE→PHYSICAL_TRANSFER→VERIFY→COMMIT'],
-    zhTerms: ['执行摘要', '版本与编号基线', '旧标准需要优先处理的问题', '新增标准方向的优先级', '文码同发的验收门槛', '建议的 CR 流程', '不可撤销', 'Full English version'],
-    enTerms: ['Executive summary', 'Version and numbering baseline', 'Legacy-standard issues requiring priority action', 'Priorities for new standard directions', 'Acceptance gates for synchronized specification and code', 'Recommended CR process', 'certificates that cannot be revoked', 'full English translation'],
+    shared: ['V0.2', '2026-12-05', 'T/SSCIA 001-2023', 'T/OUSIF 001—003', 'T/OUSIF 0001—0004', 'V1.0-rc', 'CR-001', 'CR-002', 'CR-003', 'CR-004', 'CR-005', 'CR-006', 'CR-007', 'CR-008', 'CR-009', 'CR-010', 'CR-011', 'CR-012', 'CR-013', 'RSA-1024', 'MD5', 'SHA-256', '0-RTT', targetTopic, legacyTopic, 'message_id', 'transaction_id', 'correlation_id', 'expires_at', 'SUCCEEDED / FAILED / UNKNOWN', 'CAP-L*', 'DATA-L*', 'CERT-L*', 'RISK-*', 'PICS', 'PIXIT', 'PREPARE→AUTHORIZE→PHYSICAL_TRANSFER→VERIFY→COMMIT'],
+    zhTerms: ['执行摘要', '版本与编号基线', '立项清单与族化归并', '旧标准需要优先处理的问题', '新增标准方向的优先级', '编制说明与六阶段准出', '文码同发的验收门槛', '建议的 CR 流程', '不可撤销', 'Full English version'],
+    enTerms: ['Executive summary', 'Version and numbering baseline', 'Project list and consolidation into standards families', 'Legacy-standard issues requiring priority action', 'Priorities for new standard directions', 'Drafting instructions and six-stage exit criteria', 'Acceptance gates for synchronized specification and code', 'Recommended CR process', 'certificates that cannot be revoked', 'full English translation'],
   },
   {
     zh: 'COMMUNITY.md', en: 'COMMUNITY.en.md',
-    shared: ['V1.1', '2026-12-04', 'CC BY 4.0', 'Apache-2.0', 'DCO', 'CLA', 'OUSIF-ose', 'ousif', '.proto', 'OpenAPI', 'AsyncAPI'],
-    zhTerms: ['社区目标', '技术组织与决策', '双平台与版本', '许可、商标与商业边界', '安全与真实设备', '参与', 'Full English version'],
-    enTerms: ['Community objectives', 'Technical organization and decisions', 'Dual platforms and versions', 'Licensing, trademarks and commercial boundaries', 'Safety and real devices', 'Participation', 'full English translation'],
+    shared: ['V1.2', '2026-12-05', 'CC BY 4.0', 'Apache-2.0', 'DCO', 'CLA', 'OUSIF-ose', 'ousif', '.proto', 'OpenAPI', 'AsyncAPI', 'Open Unmanned Systems Interconnection Framework', 'Open Unmanned Systems Interface Framework', 'User→Contributor→Committer→PMC'],
+    zhTerms: ['社区目标', '技术组织与决策', '双平台与版本', '许可、商标与商业边界', '安全与真实设备', '参与', '三螺旋', '六个 SIG', 'Full English version'],
+    enTerms: ['Community objectives', 'Technical organization and decisions', 'Dual platforms and versions', 'Licensing, trademarks and commercial boundaries', 'Safety and real devices', 'Participation', 'three-helix', 'six SIGs', 'full English translation'],
+  },
+  {
+    zh: 'BLUEPRINT_ALIGNMENT_2026-12-05.md', en: 'BLUEPRINT_ALIGNMENT_2026-12-05.en.md',
+    shared: ['V1.0', '2026-12-05', 'Open Unmanned Systems Interconnection Framework', 'Open Unmanned Systems Interface Framework', 'Open Unmanned Systems Interface Forum', '0.7.0-draft.2', 'Level 1', 'L0', 'CR-013', targetTopic, legacyTopic],
+    zhTerms: ['本次基线与处置原则', '架构与命名统一结果', '开源社区对齐', '连接器中台对齐', '标准立项与编制说明对齐', '本次文件更新范围', '后续可追踪事项', '已确认增强不回退', 'Full English version'],
+    enTerms: ['Baseline and decision principles', 'Architecture and naming decisions', 'Open-source community alignment', 'Connector platform alignment', 'Standards projects and drafting explanations', 'Files updated in this revision', 'Traceable follow-up work', 'Confirmed enhancements are not rolled back', 'full English translation'],
   },
 ];
 
@@ -56,4 +64,4 @@ if (failures.length) {
   console.error(failures.map((item) => `FAIL ${item}`).join('\n'));
   process.exit(1);
 }
-console.log('PASS bilingual device guides: links, versions, network values, actions, section coverage and safety semantics are aligned.');
+console.log('PASS bilingual documentation: device guides, standards, community and blueprint alignment are synchronized.');
