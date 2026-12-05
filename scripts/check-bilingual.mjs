@@ -26,6 +26,12 @@ const pairs = [
     zhTerms: ['执行摘要', '版本与编号基线', '旧标准需要优先处理的问题', '新增标准方向的优先级', '文码同发的验收门槛', '建议的 CR 流程', '不可撤销', 'Full English version'],
     enTerms: ['Executive summary', 'Version and numbering baseline', 'Legacy-standard issues requiring priority action', 'Priorities for new standard directions', 'Acceptance gates for synchronized specification and code', 'Recommended CR process', 'certificates that cannot be revoked', 'full English translation'],
   },
+  {
+    zh: 'COMMUNITY.md', en: 'COMMUNITY.en.md',
+    shared: ['V1.1', '2026-12-04', 'CC BY 4.0', 'Apache-2.0', 'DCO', 'CLA', 'OUSIF-ose', 'ousif', '.proto', 'OpenAPI', 'AsyncAPI'],
+    zhTerms: ['社区目标', '技术组织与决策', '双平台与版本', '许可、商标与商业边界', '安全与真实设备', '参与', 'Full English version'],
+    enTerms: ['Community objectives', 'Technical organization and decisions', 'Dual platforms and versions', 'Licensing, trademarks and commercial boundaries', 'Safety and real devices', 'Participation', 'full English translation'],
+  },
 ];
 
 for (const pair of pairs) {

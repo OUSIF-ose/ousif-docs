@@ -8,13 +8,13 @@
 
 ## 1. 当前覆盖情况
 
-本次盘点基线共发现 51 个 Markdown 文件（不含本清单）：
+本次盘点基线共发现 59 个 Markdown 文件（不含本清单）：
 
 | 类型 | 数量 | 说明 |
 |---|---:|---|
-| 完整中英文对照 | 5 组 | 均有独立 `.en.md` 文件、双向链接和自动检查 |
+| 完整中英文对照 | 13 组 | 均有独立 `.en.md` 文件、双向链接和自动检查 |
 | 带英文伴读标记 | 29 个 | 包含英文摘要、入口链接及以上完整对照文件，不等同于全文翻译 |
-| 尚无完整英文版的中文文档 | 41 个 | 其中只有部分需要补全，不应全部机械翻译 |
+| 尚无完整英文版的中文文档 | 33 个 | 其中只有部分需要补全，不应全部机械翻译 |
 | 已使用英文的机器文件 | 多份 | OpenAPI、AsyncAPI、Protobuf、JSON Schema、Profile、Binding、代码标识符等 |
 
 ### 已有完整中英文对照
@@ -26,23 +26,31 @@
 | [D1 Ultra 部署指南](D1_ULTRA_TELEOP_DEPLOYMENT.md) | [D1_ULTRA_TELEOP_DEPLOYMENT.en.md](D1_ULTRA_TELEOP_DEPLOYMENT.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 | [灵犀 X2 部署指南](X2_REMOTE_GUIDE_DEPLOYMENT.md) | [X2_REMOTE_GUIDE_DEPLOYMENT.en.md](X2_REMOTE_GUIDE_DEPLOYMENT.en.md) | 同上 |
 | [标准修订与新版本立项建议](STANDARD_REVIEW_2026-12-04.md) | [STANDARD_REVIEW_2026-12-04.en.md](STANDARD_REVIEW_2026-12-04.en.md) | 同上 |
+| [贡献指南](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) | [CONTRIBUTING.en.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.en.md) | `.github/scripts/check-bilingual.mjs` |
+| [安全政策](https://github.com/OUSIF-ose/.github/blob/main/SECURITY.md) | [SECURITY.en.md](https://github.com/OUSIF-ose/.github/blob/main/SECURITY.en.md) | 同上 |
+| [开源治理基线](https://github.com/OUSIF-ose/.github/blob/main/GOVERNANCE.md) | [GOVERNANCE.en.md](https://github.com/OUSIF-ose/.github/blob/main/GOVERNANCE.en.md) | 同上 |
+| [社区行为准则](https://github.com/OUSIF-ose/.github/blob/main/CODE_OF_CONDUCT.md) | [CODE_OF_CONDUCT.en.md](https://github.com/OUSIF-ose/.github/blob/main/CODE_OF_CONDUCT.en.md) | 同上 |
+| [社区治理说明](COMMUNITY.md) | [COMMUNITY.en.md](COMMUNITY.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
+| [连接器核心 README](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/README.en.md) | `ousif-connector-core/scripts/check-bilingual.mjs` |
+| [部署清单 README](https://github.com/OUSIF-ose/ousif-manifests/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-manifests/blob/main/README.en.md) | `ousif-manifests/scripts/check-bilingual.mjs` |
+| [一致性套件 README](https://github.com/OUSIF-ose/ousif-conformance-suite/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-conformance-suite/blob/main/README.en.md) | `ousif-conformance-suite/scripts/check-bilingual.mjs` |
 
-## 2. P0：下一批应补全完整英文版
+## 2. P0：已完成完整英文版
 
-这些内容直接影响国际贡献者参与、系统运行、证据解释或安全操作。当前英文伴读可用于快速浏览，但不足以替代完整操作和规范文本。
+P0 的 8 份社区健康、核心运行、部署和一致性文档已于 2026-12-05 全部完成，均已加入双向链接和所属仓库的检查工作流。
 
-| 文件 | 当前情况 | 补全理由与检查重点 |
+| 文件 | 完整英文版 | 检查重点 |
 |---|---|---|
-| `.github/CONTRIBUTING.md` | 英文摘要 | 贡献流程、DCO／CLA、许可、保密和真实设备贡献门禁 |
-| `.github/SECURITY.md` | 英文摘要 | 私密漏洞报告、响应时限、物理安全红线 |
-| `.github/GOVERNANCE.md` | 英文摘要 | 变更分级、非强制镜像、正式角色与商业隔离 |
-| `.github/CODE_OF_CONDUCT.md` | 英文摘要 | 社区行为、证据纪律、投诉与隐私保护 |
-| `ousif-docs/COMMUNITY.md` | 英文摘要 | 治理规划状态、许可、双平台和真实设备责任 |
-| `ousif-connector-core/README.md` | 英文摘要 | 安装、测试、API、存储、远遥会话和生产限制 |
-| `ousif-manifests/README.md` | 英文摘要 | Docker 构建、端口、限流、离线 NAS、备份与回滚 |
-| `ousif-conformance-suite/README.md` | 英文摘要 | 测试范围、证据分级、PICS／PIXIT 和非认证边界 |
+| `.github/CONTRIBUTING.md` | [CONTRIBUTING.en.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.en.md) | 贡献流程、DCO／CLA、许可、保密和真实设备贡献门禁 |
+| `.github/SECURITY.md` | [SECURITY.en.md](https://github.com/OUSIF-ose/.github/blob/main/SECURITY.en.md) | 私密漏洞报告、响应时限、物理安全红线 |
+| `.github/GOVERNANCE.md` | [GOVERNANCE.en.md](https://github.com/OUSIF-ose/.github/blob/main/GOVERNANCE.en.md) | 变更分级、非强制镜像、正式角色与商业隔离 |
+| `.github/CODE_OF_CONDUCT.md` | [CODE_OF_CONDUCT.en.md](https://github.com/OUSIF-ose/.github/blob/main/CODE_OF_CONDUCT.en.md) | 社区行为、证据纪律、投诉与隐私保护 |
+| `ousif-docs/COMMUNITY.md` | [COMMUNITY.en.md](COMMUNITY.en.md) | 治理规划状态、许可、双平台和真实设备责任 |
+| `ousif-connector-core/README.md` | [README.en.md](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/README.en.md) | 安装、测试、API、存储、远遥会话和生产限制 |
+| `ousif-manifests/README.md` | [README.en.md](https://github.com/OUSIF-ose/ousif-manifests/blob/main/README.en.md) | Docker 构建、端口、限流、离线 NAS、备份与回滚 |
+| `ousif-conformance-suite/README.md` | [README.en.md](https://github.com/OUSIF-ose/ousif-conformance-suite/blob/main/README.en.md) | 测试范围、证据分级、PICS／PIXIT 和非认证边界 |
 
-建议全部使用“中文源文＋`.en.md`＋双向链接＋自动检查”的成对结构，不再追加新的简短英文摘要替代全文。
+后续完整英文版继续使用“中文源文＋`.en.md`＋双向链接＋自动检查”的成对结构，不再追加新的简短英文摘要替代全文。
 
 ## 3. P1：面向开发、适配与大会展示的重点文档
 
@@ -112,9 +120,9 @@
 <!-- OUSIF-ENGLISH-SECTION -->
 ## English summary
 
-The baseline inventory contains 51 Markdown files, excluding this checklist, and five complete Chinese-English pairs. Twenty-nine files carry an English companion marker, but these markers are not substitutes for full translations. Forty-one Chinese documents have no complete English counterpart and are prioritized below rather than translated indiscriminately.
+The baseline inventory contains 59 Markdown files, excluding this checklist, and thirteen complete Chinese-English pairs. Twenty-nine files carry an English companion marker, but these markers are not substitutes for full translations. Thirty-three Chinese documents have no complete English counterpart and are prioritized below rather than translated indiscriminately.
 
-**Next full translations (P0):** `.github/CONTRIBUTING.md`, `.github/SECURITY.md`, `.github/GOVERNANCE.md`, `.github/CODE_OF_CONDUCT.md`, `ousif-docs/COMMUNITY.md`, `ousif-connector-core/README.md`, `ousif-manifests/README.md`, and `ousif-conformance-suite/README.md`.
+**Completed P0 translations:** `.github/CONTRIBUTING.md`, `.github/SECURITY.md`, `.github/GOVERNANCE.md`, `.github/CODE_OF_CONDUCT.md`, `ousif-docs/COMMUNITY.md`, `ousif-connector-core/README.md`, `ousif-manifests/README.md`, and `ousif-conformance-suite/README.md`. All eight now have full English versions, reciprocal links and repository-specific checks.
 
 **Next documentation and presentation work (P1):** the Robot, DJI, UGV and Console READMEs; community overview, developer guide, reporting rules, technology trends, the current release and the S4 progress report; support and organization profile pages; and a real language switch for the console UI.
 

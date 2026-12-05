@@ -8,6 +8,7 @@
 |---|---|
 | [社区简介](COMMUNITY_OVERVIEW.md) | 定位、当前能力、仓库地图与参与方式 |
 | [社区治理说明](COMMUNITY.md) | 变更、双平台、许可与贡献流程 |
+| [Community Governance — English](COMMUNITY.en.md) | Full English translation of the OUSIF community governance document |
 | [技术趋势与标准体系研究](TECHNOLOGY_TRENDS_2026.md) | 世界模型、物理 AI、具身智能、接口与标准趋势 |
 | [标准修订与新版本立项建议](STANDARD_REVIEW_2026-12-04.md) | 旧标准问题、CR 候选和验收门槛 |
 | [Standards Revision Proposal — English](STANDARD_REVIEW_2026-12-04.en.md) | Full English translation of the standards revision and new-version proposal |
