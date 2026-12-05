@@ -61,3 +61,8 @@
 提出问题时同时提交实际报文、影响分析和目标版本。工作组先裁决 A／B／C 等级：A 类安全或互操作缺陷进入最近 Release 的勘误／修订；B 类形成明确迁移表；C 类进入编辑性勘误。通过后先修改机器可读契约，再生成正文和测试，最后由设备厂商、平台方、场景方与检测方共同复核。紧急安全问题可以走私密修复和事后公开流程，但不能省略记录。
 
 本报告用于工程与标准讨论，不构成法律、认证或保险意见；涉及法规适用、保险责任和认证效力的事项，应由归口机构及相应专业方审查确认。
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## Full English version
+
+[Read the complete English translation](STANDARD_REVIEW_2026-12-04.en.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.

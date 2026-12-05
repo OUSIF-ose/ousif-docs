@@ -10,6 +10,8 @@
 | [社区治理说明](COMMUNITY.md) | 变更、双平台、许可与贡献流程 |
 | [技术趋势与标准体系研究](TECHNOLOGY_TRENDS_2026.md) | 世界模型、物理 AI、具身智能、接口与标准趋势 |
 | [标准修订与新版本立项建议](STANDARD_REVIEW_2026-12-04.md) | 旧标准问题、CR 候选和验收门槛 |
+| [Standards Revision Proposal — English](STANDARD_REVIEW_2026-12-04.en.md) | Full English translation of the standards revision and new-version proposal |
+| [中英文内容覆盖与后续翻译清单](BILINGUAL_COVERAGE.md) | 双语现状、优先级、控制台与 API 国际化建议 |
 | [D1 Ultra 机器狗接口与远遥部署指南](D1_ULTRA_TELEOP_DEPLOYMENT.md) | HighLevel 边界、20 Hz 心跳、双环境模拟部署、实机门禁与回滚 |
 | [D1 Ultra Guide — English](D1_ULTRA_TELEOP_DEPLOYMENT.en.md) | Full English translation of the D1 interface and teleoperation deployment guide |
 | [灵犀 X2 接口与远程导览部署指南](X2_REMOTE_GUIDE_DEPLOYMENT.md) | 低频 RPC、导览／讲解、双环境模拟部署、现场接管与回滚 |
@@ -40,7 +42,7 @@
 
 ## 双语同步检查
 
-D1 与 X2 部署指南的中英文文件必须成对修改。`scripts/check-bilingual.mjs` 检查双向链接、版本号、网络参数、接口动作、章节覆盖和关键安全语义。提交前运行：
+D1、X2 部署指南和标准立项报告的中英文文件必须成对修改。`scripts/check-bilingual.mjs` 检查双向链接、版本号、网络参数、接口动作、章节覆盖和关键安全语义。后续翻译优先级见[中英文内容覆盖与后续翻译清单](BILINGUAL_COVERAGE.md)。提交前运行：
 
 ```bash
 npm test

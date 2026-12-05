@@ -20,6 +20,12 @@ const pairs = [
     zhTerms: ['按年订阅', 'L1+R1+创建键', '全身关节卸力瘫倒', 'APP 暂停', '遥控器接管', '连续 100 次', '自动重试为 0', 'Full English version'],
     enTerms: ['Technical approach', 'Interface files', 'Local simulated deployment', 'Tencent Cloud Lighthouse simulated environment', 'NAS simulated debugging environment', 'Live-device admission gates', 'On-site safety and takeover', 'Rollback', 'Acceptance record template', 'subscribed annually', 'L1+R1+Create (创建键)', 'full-body joint power loss and collapse', 'APP pause', 'remote-controller takeover', '100 consecutive', 'zero automatic retries', 'full English translation'],
   },
+  {
+    zh: 'STANDARD_REVIEW_2026-12-04.md', en: 'STANDARD_REVIEW_2026-12-04.en.md',
+    shared: ['T/SSCIA 001-2023', 'T/OUSIF 001—003', 'T/OUSIF 0001—0004', 'V1.0-rc', 'CR-001', 'CR-002', 'CR-003', 'CR-004', 'CR-005', 'CR-006', 'CR-007', 'CR-008', 'CR-009', 'CR-010', 'RSA-1024', 'MD5', 'SHA-256', 'message_id', 'transaction_id', 'correlation_id', 'expires_at', 'SUCCEEDED / FAILED / UNKNOWN', 'CAP-L*', 'DATA-L*', 'CERT-L*', 'RISK-*', 'PICS', 'PIXIT', 'PREPARE→AUTHORIZE→PHYSICAL_TRANSFER→VERIFY→COMMIT'],
+    zhTerms: ['执行摘要', '版本与编号基线', '旧标准需要优先处理的问题', '新增标准方向的优先级', '文码同发的验收门槛', '建议的 CR 流程', '不可撤销', 'Full English version'],
+    enTerms: ['Executive summary', 'Version and numbering baseline', 'Legacy-standard issues requiring priority action', 'Priorities for new standard directions', 'Acceptance gates for synchronized specification and code', 'Recommended CR process', 'certificates that cannot be revoked', 'full English translation'],
+  },
 ];
 
 for (const pair of pairs) {
@@ -36,9 +42,9 @@ for (const pair of pairs) {
   for (const term of pair.enTerms) check(en.includes(term), `${pair.en}: required section, safety or translation term missing: ${term}`);
   const zhSections = (zh.match(/^## \d+\./gm) || []).length;
   const enSections = (en.match(/^## \d+\./gm) || []).length;
-  check(zhSections === pair.sections && enSections === pair.sections, `${pair.zh}/${pair.en}: expected ${pair.sections} numbered sections, found ${zhSections}/${enSections}`);
+  if (pair.sections) check(zhSections === pair.sections && enSections === pair.sections, `${pair.zh}/${pair.en}: expected ${pair.sections} numbered sections, found ${zhSections}/${enSections}`);
   check(!zh.includes('L0–D3') && !en.includes('L0–D3'), `${pair.zh}/${pair.en}: invalid range L0–D3 found`);
-  console.log(`CHECKED ${pair.zh} <-> ${pair.en}: ${pair.shared.length} shared tokens, ${pair.sections} sections`);
+  console.log(`CHECKED ${pair.zh} <-> ${pair.en}: ${pair.shared.length} shared tokens, ${pair.sections ? `${pair.sections} numbered sections` : 'topic sections'}`);
 }
 if (failures.length) {
   console.error(failures.map((item) => `FAIL ${item}`).join('\n'));
