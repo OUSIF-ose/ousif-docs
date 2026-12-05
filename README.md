@@ -39,3 +39,21 @@
 ## 许可与镜像
 
 文档默认采用 CC BY 4.0；代码以各仓库 LICENSE 为准。GitHub 主站为 [OUSIF-ose](https://github.com/OUSIF-ose)，Gitee 国内镜像为 [ousif](https://gitee.com/ousif)。同步采用非强制推送，分叉时保留双方历史并人工处理。
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## English
+
+> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
+
+**Scope:** Documentation, standard revision records, engineering evidence and community governance entry point for OUSIF.
+
+**Quick map:** [Community overview](COMMUNITY_OVERVIEW.md), [community governance](COMMUNITY.md), [technology trends](TECHNOLOGY_TRENDS_2026.md), [standard review proposal](STANDARD_REVIEW_2026-12-04.md), [D1 Ultra deployment guide](D1_ULTRA_TELEOP_DEPLOYMENT.md), [X2 remote guide deployment guide](X2_REMOTE_GUIDE_DEPLOYMENT.md), [site alignment checklist](SITE_ALIGNMENT.md), [Phase 1 history](LIBRARY_OVERVIEW.md), [reporting mechanism](REPORTING.md), release notes and progress reports under `progress/`.
+**Engineering entries:** [connector core](https://github.com/OUSIF-ose/ousif-connector-core), [protocol spec](https://github.com/OUSIF-ose/ousif-protocol-spec), [console](https://github.com/OUSIF-ose/ousif-console), [manifests](https://github.com/OUSIF-ose/ousif-manifests), [conformance suite](https://github.com/OUSIF-ose/ousif-conformance-suite). Reference site: https://152.136.39.242/ousif/ ; industry demo: http://43.136.64.97/ .
+**Publication discipline:** keep *implemented*, *simulated demo*, *pending integration*, *planned* and *certified* strictly separate. Plans are not measurements; simulations are not vendor device evidence; software conformance is not production safety certification.
+**Mirror:** non-force push from GitHub `main` and `v*` tags; a Gitee-side divergence is a manual-merge event, not an overwrite.
+
+**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
+
+**License:** CC BY 4.0 for documentation.
+
+**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
