@@ -37,3 +37,21 @@ OUSIF 商标、兼容性标识、培训、托管和认证规则应独立公示�
 
 主站：https://github.com/OUSIF-ose
 镜像：https://gitee.com/ousif
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## English
+
+> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
+
+**Scope:** OUSIF community governance: change process, dual-platform policy, licensing and contribution workflow.
+
+**Scope:** the community organizes work through the standard working group and topic SIGs; formal membership, terms and voting rules are published separately.
+**Change process:** editorial changes, backward-compatible changes, breaking changes and emergency security fixes follow different review paths; breaking changes require a change request and migration plan.
+**Dual-platform:** GitHub is the international primary site; Gitee is the China mirror and collaboration entry. Mirroring is non-force; divergence is resolved manually while preserving both histories.
+**Licensing and evidence:** code is Apache-2.0, documentation is CC BY 4.0; implemented, simulated, planned, pending integration and certified states must be kept distinct.
+
+**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
+
+**License:** CC BY 4.0.
+
+**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
