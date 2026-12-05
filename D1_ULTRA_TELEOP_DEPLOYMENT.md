@@ -1,6 +1,6 @@
 # 智元 D1 Ultra 机器狗接口与远遥部署指南
 
-> 版本：0.7.0-draft.1
+> 版本：0.7.0-draft.2
 >
 > 当前结论：**模拟接口、远遥会话、控制台和双环境部署可验收；真实机器人控制未接入、未验收。**
 >
@@ -22,7 +22,7 @@
 未实现或不支持：
 
 - 官方 ROS、建图、导航、航点、自动巡检和自动回充接口。
-- LowLevel 关节／电机控制、跳跃、后空翻和无人值守。
+- LowLevel 关节／电机控制、未经厂商审核的实机跳跃／后空翻和无人值守。S4 中的跳跃、后空翻及其他表演仅为模拟编排，不改变此边界。
 - 厂商 C++ SDK 的真实函数绑定、云端直连实机、生产级边缘安全通道和硬件急停。
 
 `vendor_method=null` 是有意的安全边界：未取得并审核官方函数签名前，不猜测 SDK 调用。
@@ -123,7 +123,7 @@ Windows Git Bash 如发生路径转换，可使用：
 MSYS_NO_PATHCONV=1 VITE_BASE=/ousif-lab/ npm run build
 ```
 
-`build-local.sh` 必须完成打包后适配器动态导入检查，并包含 `agibot-d1-ultra.js`。将 `.build/`、`compose.dev.yml` 和必要的环境变量模板复制到云端 `/opt/ousif-connector/releases/0.7.0-draft.1/`。不要把本机 `.env`、TOKEN、SSH 密码或真实设备配置复制到公开仓库。
+`build-local.sh` 必须完成打包后适配器动态导入检查，并包含 `agibot-d1-ultra.js`。将 `.build/`、`compose.dev.yml` 和必要的环境变量模板复制到云端 `/opt/ousif-connector/releases/0.7.0-draft.2/`。不要把本机 `.env`、TOKEN、SSH 密码或真实设备配置复制到公开仓库。
 
 ### 4.2 云端启动与验证
 
@@ -138,7 +138,7 @@ curl --fail http://127.0.0.1:18080/connector/v1/demo/adapters
 健康结果应包含：
 
 ```json
-{ "ok": true, "version": "0.7.0-draft.1", "simulation_only": true, "storage_mode": "json-snapshot" }
+{ "ok": true, "version": "0.7.0-draft.2", "simulation_only": true, "storage_mode": "json-snapshot" }
 ```
 
 确认 `agibot-d1-ultra` 和 `agibot-aimrt` 均已加载，再验证公网入口。Compose 中普通写入 `OUSIF_RATE_LIMIT=600`，心跳使用独立的 `OUSIF_TELEOP_RATE_LIMIT=1800`；不要把二者重新合并为 600，否则持续 20 Hz 心跳会被限流。
@@ -152,19 +152,19 @@ curl --fail http://127.0.0.1:18080/connector/v1/demo/adapters
 在云端最终镜像通过健康检查后导出：
 
 ```bash
-docker save ousif-connector:0.7.0-draft.1 | gzip > ousif-connector-0.7.0-draft.1.tar.gz
+docker save ousif-connector:0.7.0-draft.2 | gzip > ousif-connector-0.7.0-draft.2.tar.gz
 ```
 
-将镜像、`.build/`、`compose.dev.yml` 和环境变量模板复制到 NAS `/volume1/docker/ousif-connector/releases/0.7.0-draft.1/`。使用群晖兼容 SCP 时：
+将镜像、`.build/`、`compose.dev.yml` 和环境变量模板复制到 NAS `/volume1/docker/ousif-connector/releases/0.7.0-draft.2/`。使用群晖兼容 SCP 时：
 
 ```bash
-scp -O -P 7177 ousif-connector-0.7.0-draft.1.tar.gz <nas-user>@<nas-host>:/volume1/docker/ousif-connector/releases/0.7.0-draft.1/
+scp -O -P 7177 ousif-connector-0.7.0-draft.2.tar.gz <nas-user>@<nas-host>:/volume1/docker/ousif-connector/releases/0.7.0-draft.2/
 ```
 
 在 NAS 执行：
 
 ```bash
-docker load -i ousif-connector-0.7.0-draft.1.tar.gz
+docker load -i ousif-connector-0.7.0-draft.2.tar.gz
 /usr/local/bin/docker-compose -p ousif-lab -f compose.dev.yml up -d --no-build
 curl --fail http://127.0.0.1:18080/healthz
 ```
@@ -207,7 +207,7 @@ NAS 不应重新联网构建；云端和 NAS 使用同一镜像内容。两端�
 ### 模拟环境
 
 1. 停止建立新会话，保存健康接口、审计和容器日志。
-2. 切回上一镜像 `ousif-connector:0.7.0-draft.0` 和对应 Compose 配置。
+2. 切回上一镜像 `ousif-connector:0.7.0-draft.1` 和对应 Compose 配置。
 3. 用 `docker compose ... up -d --no-build` 启动旧镜像；需要时恢复升级前的数据卷备份。
 4. 验证旧版本健康接口和原首页，再分析新版本问题。
 

@@ -1,6 +1,6 @@
 # 智元灵犀 X2 具身机器人接口与远程导览部署指南
 
-> 版本：0.7.0-draft.1
+> 版本：0.7.0-draft.2
 >
 > 当前结论：**低频远程导览接口、模拟 RPC、控制台和双环境部署可验收；实际 RPC 路径／方法和真实机器人执行未接入、未验收。**
 >
@@ -15,7 +15,7 @@
 - **本地安全面**：本体避障、联锁、APP、遥控器和真实急停优先于平台。
 - **开发与生产隔离**：开发模式可能覆盖官方业务，必须能够回到 `Ready` 或重启恢复官方应用。
 
-当前不采用 RPC 做实时运动，不接入社区 `/cmd_vel` 导航增强，不做无人值守、多机调度或自动回充承诺。
+当前不采用 RPC 做实时运动，不接入社区 `/cmd_vel` 导航增强，不做无人值守或自动回充承诺。S4 马戏表演中的多机角色、场地探查、语音和预设姿势仅为模拟编排，不构成实机群控或自主建图声明。
 
 ## 2. 接口文件
 
@@ -102,7 +102,7 @@ bash build-local.sh
 
 Windows Git Bash 可使用 `MSYS_NO_PATHCONV=1 VITE_BASE=/ousif-lab/ npm run build`。
 
-将 `.build/`、`compose.dev.yml` 和环境变量模板复制到 `/opt/ousif-connector/releases/0.7.0-draft.1/`，在发布目录执行：
+将 `.build/`、`compose.dev.yml` 和环境变量模板复制到 `/opt/ousif-connector/releases/0.7.0-draft.2/`，在发布目录执行：
 
 ```bash
 docker compose -p ousif-lab -f compose.dev.yml up -d --build
@@ -110,7 +110,7 @@ curl --fail http://127.0.0.1:18080/healthz
 curl --fail http://127.0.0.1:18080/connector/v1/demo/adapters
 ```
 
-健康结果应为 `version=0.7.0-draft.1`、`simulation_only=true`、`storage_mode=json-snapshot`。确认 `agibot-aimrt` 的 `version=0.2.0-draft.0`、`live=false`，动作中包含导览暂停／继续／停止和讲解。
+健康结果应为 `version=0.7.0-draft.2`、`simulation_only=true`、`storage_mode=json-snapshot`。确认 `agibot-aimrt` 的 `version=0.2.0-draft.0`、`live=false`，动作中包含导览暂停／继续／停止和讲解。
 
 ## 5. NAS 模拟调试环境
 
@@ -119,19 +119,19 @@ curl --fail http://127.0.0.1:18080/connector/v1/demo/adapters
 在云端验证最终镜像后导出：
 
 ```bash
-docker save ousif-connector:0.7.0-draft.1 | gzip > ousif-connector-0.7.0-draft.1.tar.gz
+docker save ousif-connector:0.7.0-draft.2 | gzip > ousif-connector-0.7.0-draft.2.tar.gz
 ```
 
-复制镜像和发布文件到 NAS `/volume1/docker/ousif-connector/releases/0.7.0-draft.1/`。群晖兼容 SCP 示例：
+复制镜像和发布文件到 NAS `/volume1/docker/ousif-connector/releases/0.7.0-draft.2/`。群晖兼容 SCP 示例：
 
 ```bash
-scp -O -P 7177 ousif-connector-0.7.0-draft.1.tar.gz <nas-user>@<nas-host>:/volume1/docker/ousif-connector/releases/0.7.0-draft.1/
+scp -O -P 7177 ousif-connector-0.7.0-draft.2.tar.gz <nas-user>@<nas-host>:/volume1/docker/ousif-connector/releases/0.7.0-draft.2/
 ```
 
 在 NAS 发布目录执行：
 
 ```bash
-docker load -i ousif-connector-0.7.0-draft.1.tar.gz
+docker load -i ousif-connector-0.7.0-draft.2.tar.gz
 /usr/local/bin/docker-compose -p ousif-lab -f compose.dev.yml up -d --no-build
 curl --fail http://127.0.0.1:18080/healthz
 ```
@@ -187,7 +187,7 @@ NAS 使用云端同一最终镜像，不重新联网构建。分别在两端执�
 ### 模拟环境
 
 1. 保存容器日志、健康回读、事务和审计。
-2. 恢复上一镜像 `ousif-connector:0.7.0-draft.0` 和对应 Compose 配置。
+2. 恢复上一镜像 `ousif-connector:0.7.0-draft.1` 和对应 Compose 配置。
 3. 启动旧镜像并验证健康接口、控制台和原站点；需要时恢复数据卷备份。
 
 ### 实机试验
