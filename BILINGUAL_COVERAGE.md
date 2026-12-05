@@ -8,13 +8,13 @@
 
 ## 1. 当前覆盖情况
 
-本次盘点基线共发现 59 个 Markdown 文件（不含本清单）：
+本次盘点基线共发现 60 个 Markdown 文件（不含本清单）：
 
 | 类型 | 数量 | 说明 |
 |---|---:|---|
-| 完整中英文对照 | 13 组 | 均有独立 `.en.md` 文件、双向链接和自动检查 |
+| 完整中英文对照 | 14 组 | 均有独立 `.en.md` 文件、双向链接和自动检查 |
 | 带英文伴读标记 | 29 个 | 包含英文摘要、入口链接及以上完整对照文件，不等同于全文翻译 |
-| 尚无完整英文版的中文文档 | 33 个 | 其中只有部分需要补全，不应全部机械翻译 |
+| 尚无完整英文版的中文文档 | 32 个 | 其中只有部分需要补全，不应全部机械翻译 |
 | 已使用英文的机器文件 | 多份 | OpenAPI、AsyncAPI、Protobuf、JSON Schema、Profile、Binding、代码标识符等 |
 
 ### 已有完整中英文对照
@@ -34,6 +34,7 @@
 | [连接器核心 README](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/README.en.md) | `ousif-connector-core/scripts/check-bilingual.mjs` |
 | [部署清单 README](https://github.com/OUSIF-ose/ousif-manifests/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-manifests/blob/main/README.en.md) | `ousif-manifests/scripts/check-bilingual.mjs` |
 | [一致性套件 README](https://github.com/OUSIF-ose/ousif-conformance-suite/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-conformance-suite/blob/main/README.en.md) | `ousif-conformance-suite/scripts/check-bilingual.mjs` |
+| [机器人适配器 README](https://github.com/OUSIF-ose/ousif-adapter-robot/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-adapter-robot/blob/main/README.en.md) | `ousif-adapter-robot/scripts/check-bilingual.mjs` |
 
 ## 2. P0：已完成完整英文版
 
@@ -56,7 +57,7 @@ P0 的 8 份社区健康、核心运行、部署和一致性文档已于 2026-12
 
 | 文件或内容 | 当前情况 | 建议 |
 |---|---|---|
-| `ousif-adapter-robot/README.md` | 英文摘要 | 补全 D1／X2 文件地图、示例、S4 和实机门禁；与两份设备指南共享参数检查 |
+| `ousif-adapter-robot/README.md` | **已完成**：[完整英文版](https://github.com/OUSIF-ose/ousif-adapter-robot/blob/main/README.en.md) | 已覆盖 D1／X2 文件地图、示例、S4、实机门禁，并纳入适配器测试与双语检查 |
 | `ousif-adapter-dji/README.md` | 英文摘要 | 补全 Topic、受理与终态、只读映射及实机门槛 |
 | `ousif-adapter-ugv/README.md` | 英文摘要 | 补全配送工作流、交接证据、VDA 5050 版本边界 |
 | `ousif-console/README.md` | 英文摘要 | 补全开发、构建、质量门禁、部署和图片来源说明 |
@@ -120,11 +121,13 @@ P0 的 8 份社区健康、核心运行、部署和一致性文档已于 2026-12
 <!-- OUSIF-ENGLISH-SECTION -->
 ## English summary
 
-The baseline inventory contains 59 Markdown files, excluding this checklist, and thirteen complete Chinese-English pairs. Twenty-nine files carry an English companion marker, but these markers are not substitutes for full translations. Thirty-three Chinese documents have no complete English counterpart and are prioritized below rather than translated indiscriminately.
+The baseline inventory contains 60 Markdown files, excluding this checklist, and fourteen complete Chinese-English pairs. Twenty-nine files carry an English companion marker, but these markers are not substitutes for full translations. Thirty-two Chinese documents have no complete English counterpart and are prioritized below rather than translated indiscriminately.
 
 **Completed P0 translations:** `.github/CONTRIBUTING.md`, `.github/SECURITY.md`, `.github/GOVERNANCE.md`, `.github/CODE_OF_CONDUCT.md`, `ousif-docs/COMMUNITY.md`, `ousif-connector-core/README.md`, `ousif-manifests/README.md`, and `ousif-conformance-suite/README.md`. All eight now have full English versions, reciprocal links and repository-specific checks.
 
-**Next documentation and presentation work (P1):** the Robot, DJI, UGV and Console READMEs; community overview, developer guide, reporting rules, technology trends, the current release and the S4 progress report; support and organization profile pages; and a real language switch for the console UI.
+**Completed P1 milestone:** the `ousif-adapter-robot/README.md` full English version now covers D1/X2 examples, S4, live-device gates and safety semantics, with checks integrated into the adapter test workflow.
+
+**Next documentation and presentation work (P1):** the DJI, UGV and Console READMEs; community overview, developer guide, reporting rules, technology trends, the current release and the S4 progress report; support and organization profile pages; and a real language switch for the console UI.
 
 **Do not prioritize full translation for:** historical Phase 1 material, internal checklists, machine-generated weekly archives, older releases, and machine-readable contracts that are already written in English. These should receive short archival English notes and links to current authoritative documentation when required.
 
