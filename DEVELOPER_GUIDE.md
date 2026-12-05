@@ -73,3 +73,21 @@ python cli.py audit
 - Commit：`feat(scope): subject` / `fix(scope): subject` / `docs: subject`。
 - PR 必须包含：变更说明、测试结果、对 `.proto` 的影响说明。
 - 所有新动词必须同步更新 `UNIVERSAL_VERBS`、`DIALECTS`、`proto/ousif_v1.proto` 与文档（文码同发）。
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## English
+
+> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
+
+**Scope:** OUSIF developer guide (Phase 1): zero-dependency Python reference workflow and its non-production boundaries.
+
+**Purpose:** Phase 1 examples demonstrate the connector platform, protocol adapters, common command pool, capability pool, RDP risk reduction and TISA trusted-security concepts without third-party runtime dependencies.
+**Quick start:** `cd ousif-connector-core/phase1 && python conformance.py && python cli.py run`.
+**Contract:** telemetry uses unique `message_id`, `boot_id` plus increasing `sequence` and UTC ISO 8601; commands validate lease generation, state version and expiry before two-phase receipts; uncertain outcomes become `UNKNOWN` with resources retained.
+**Boundary:** the running site uses Node.js 24 + React + SQLite WAL. Phase 1 Python code is an open-contract reference for local integration and does not replace production device agents.
+
+**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
+
+**License:** CC BY 4.0.
+
+**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
