@@ -210,3 +210,8 @@ NAS 使用云端同一最终镜像，不重新联网构建。分别在两端执�
 | 现场 | 官方基线、异常通知、APP／遥控接管、真实急停演练 | **待签字记录；当前未完成** |
 
 “模拟导览任务受理”不等于机器人已到达点位，“软件停止”不等于硬件急停，“接口草案”不等于厂商兼容或安全认证。
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## Full English version
+
+[Read the complete English translation](X2_REMOTE_GUIDE_DEPLOYMENT.en.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.

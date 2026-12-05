@@ -11,7 +11,9 @@
 | [技术趋势与标准体系研究](TECHNOLOGY_TRENDS_2026.md) | 世界模型、物理 AI、具身智能、接口与标准趋势 |
 | [标准修订与新版本立项建议](STANDARD_REVIEW_2026-12-04.md) | 旧标准问题、CR 候选和验收门槛 |
 | [D1 Ultra 机器狗接口与远遥部署指南](D1_ULTRA_TELEOP_DEPLOYMENT.md) | HighLevel 边界、20 Hz 心跳、双环境模拟部署、实机门禁与回滚 |
+| [D1 Ultra Guide — English](D1_ULTRA_TELEOP_DEPLOYMENT.en.md) | Full English translation of the D1 interface and teleoperation deployment guide |
 | [灵犀 X2 接口与远程导览部署指南](X2_REMOTE_GUIDE_DEPLOYMENT.md) | 低频 RPC、导览／讲解、双环境模拟部署、现场接管与回滚 |
+| [Lingxi X2 Guide — English](X2_REMOTE_GUIDE_DEPLOYMENT.en.md) | Full English translation of the X2 interface and remote-guide deployment guide |
 | [站点与仓库对齐清单](SITE_ALIGNMENT.md) | 两个既有站点的定位和待优化项 |
 | [Phase 1 历史模拟器](LIBRARY_OVERVIEW.md) | 早期 Python 参考代码及其非生产边界 |
 | [长期进展报告机制](REPORTING.md) | 每周真实指标、月度工程报告和大会证据链 |
@@ -35,6 +37,16 @@
 ## 内容发布纪律
 
 “已实现”“模拟演示”“待联调”“规划中”“已认证”必须分别使用。规划指标不得写成实测结果，模拟结果不得写成厂商实机证据，软件一致性不得写成生产安全认证。涉及法规、保险和认证的内容应由相应专业方复核。
+
+## 双语同步检查
+
+D1 与 X2 部署指南的中英文文件必须成对修改。`scripts/check-bilingual.mjs` 检查双向链接、版本号、网络参数、接口动作、章节覆盖和关键安全语义。提交前运行：
+
+```bash
+npm test
+```
+
+`check-bilingual.yml` 会在 push、pull request 和手动触发时执行同一检查，防止只更新一种语言。
 
 ## 许可与镜像
 

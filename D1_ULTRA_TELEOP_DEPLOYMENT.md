@@ -233,3 +233,8 @@ NAS 不应重新联网构建；云端和 NAS 使用同一镜像内容。两端�
 | 实机 | SDK 绑定、看门狗、控制权、低电、接管、急停演练 | **待授权实机报告；当前未完成** |
 
 任何模拟证据都不得改写为“实机兼容”“自主巡检”或“安全认证”。
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## Full English version
+
+[Read the complete English translation](D1_ULTRA_TELEOP_DEPLOYMENT.en.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.
