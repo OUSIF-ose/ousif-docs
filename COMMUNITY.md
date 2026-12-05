@@ -45,7 +45,7 @@ OUSIF 商标、兼容性标识、培训、托管和认证规则应独立公示�
 
 **Scope:** OUSIF community governance: change process, dual-platform policy, licensing and contribution workflow.
 
-**Scope:** the community organizes work through the standard working group and topic SIGs; formal membership, terms and voting rules are published separately.
+**Organization:** the community organizes work through the standard working group and topic SIGs; formal membership, terms and voting rules are subject to separate publication and are not assumed before publication.
 **Change process:** editorial changes, backward-compatible changes, breaking changes and emergency security fixes follow different review paths; breaking changes require a change request and migration plan.
 **Dual-platform:** GitHub is the international primary site; Gitee is the China mirror and collaboration entry. Mirroring is non-force; divergence is resolved manually while preserving both histories.
 **Licensing and evidence:** code is Apache-2.0, documentation is CC BY 4.0; implemented, simulated, planned, pending integration and certified states must be kept distinct.

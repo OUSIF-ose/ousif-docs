@@ -110,7 +110,7 @@ curl --fail http://127.0.0.1:18080/healthz
 curl --fail http://127.0.0.1:18080/connector/v1/demo/adapters
 ```
 
-健康结果应为 `version=0.7.0-draft.2`、`simulation_only=true`、`storage_mode=json-snapshot`。确认 `agibot-aimrt` 的 `version=0.2.0-draft.0`、`live=false`，动作中包含导览暂停／继续／停止和讲解。
+健康结果应为 `version=0.7.0-draft.2`、`simulation_only=true`、`storage_mode=json-snapshot`。确认 `agibot-aimrt` 的 `version=0.3.0-draft.0`、`live=false`，动作中包含场地探查、导览暂停／继续／停止、讲解与预设姿势。
 
 ## 5. NAS 模拟调试环境
 

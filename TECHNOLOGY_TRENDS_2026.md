@@ -36,7 +36,7 @@ Gemini Robotics 2／ER 2 则进一步展示了高层具身推理、工具调用�
 
 MCP 的 2026-07-28 规范强化授权、发行方校验、无状态服务和扩展机制，并明确 HTTP 授权中的令牌使用要求。A2A 则在 Linux Foundation 生态下推进智能体之间的任务委托与协作。它们适合承担模型到工具、智能体到智能体的发现与协作，但不会自动提供无人设备所需的安全域、控制租约、最小风险状态和现场验收。[MCP](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) [Linux Foundation](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year)
 
-OUSIF 可以提供只读 MCP 工具，例如设备能力查询、运行状态、任务证据和仿真结果检索；对高层任务建议，可以使用带人体审批的工具调用。但任何真实物理动作仍须经过 OUSIF 授权上下文、门禁、有效期、控制租约和设备本地安全面。AI 生成的映射和适配器代码也必须通过人工审查、沙箱、负向测试和灰度发布，不能因为模型置信度高就直接控制设备。
+OUSIF 可以提供只读 MCP 工具，例如设备能力查询、运行状态、任务证据和仿真结果检索；对高层任务建议，可以使用带人工审批的工具调用。但任何真实物理动作仍须经过 OUSIF 授权上下文、门禁、有效期、控制租约和设备本地安全面。AI 生成的映射和适配器代码也必须通过人工审查、沙箱、负向测试和灰度发布，不能因为模型置信度高就直接控制设备。
 
 ## 四、标准与合规：从“引用名称”走向条款级证据
 
