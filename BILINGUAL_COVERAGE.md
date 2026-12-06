@@ -74,7 +74,7 @@ P0 的 8 份社区健康、核心运行、部署和一致性文档已于 2026-12
 | `ousif-docs/TECHNOLOGY_TRENDS_2026.md` | 仅中文正文 | 面向国际读者补全；保留来源、日期、适用法域和“研究不等于合规意见” |
 | `ousif-docs/RELEASE_0.7.0-draft.2.md` | 仅中文正文 | 补全当前版本能力、双环境证据、S4 和实机限制 |
 | `ousif-docs/progress/2026-12-05-circus.md` | 仅中文正文 | 补全大会演示流程、图片版权、事务链和模拟边界 |
-| `ousif-docs/X2_D1_CIRCUS_DEMO_MANUAL.md` | 中文正文＋正式 DOCX | 面向国际大会前优先补全安全、部署、S4 操作和异常处置；保持实机边界一致 |
+| `ousif-docs/X2_D1_CIRCUS_DEMO_MANUAL.md` | V1.1 中文正文＋正式 DOCX，新增设备启动、配对、联网与首次对接 | 面向国际大会前优先补全设备安全、部署、S4 操作和异常处置；保持实机边界一致 |
 | `.github/SUPPORT.md` | 英文摘要 | 补全问题、协议、适配器、安全和在线演示的支持入口 |
 | `.github/profile/README.md` | 英文摘要 | 可升级为完整组织主页；保持仓库数量、当前版本和许可证同步 |
 

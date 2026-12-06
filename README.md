@@ -12,7 +12,7 @@
 | [Brand and Ownership — English](BRAND.en.md) | Full English translation of the OUSIF brand and ownership guide |
 | [通用设备 Profile 与接入自检规范（CR-014）](DEVICE_PROFILE_ONBOARDING.md) | 设备声明、受控发现、线上／离线自检、动态参数、协同调试和实机六环节 |
 | [Device Profile and Onboarding — English](DEVICE_PROFILE_ONBOARDING.en.md) | Full English translation of the CR-014 device Profile and onboarding specification |
-| [灵犀 X2 与 D1 Ultra 接入部署及马戏表演示范操作说明书](X2_D1_CIRCUS_DEMO_MANUAL.md) | 本地／云端／NAS 部署、双机接入、S4 操作、远遥／导览、验收与回退；[正式 DOCX](OUSIF灵犀X2与D1Ultra接入部署及马戏表演示范操作说明书.docx) |
+| [灵犀 X2 与 D1 Ultra 接入部署及马戏表演示范操作说明书](X2_D1_CIRCUS_DEMO_MANUAL.md) | V1.1 保姆级：设备启动／关机、配对、联网、厂商开发环境、本地／云端／NAS 部署、S4 操作、验收与回退；[正式 DOCX](OUSIF灵犀X2与D1Ultra接入部署及马戏表演示范操作说明书.docx) |
 | [社区简介](COMMUNITY_OVERVIEW.md) | 定位、当前能力、仓库地图与参与方式 |
 | [社区治理说明](COMMUNITY.md) | 变更、双平台、许可与贡献流程 |
 | [Community Governance — English](COMMUNITY.en.md) | Full English translation of the OUSIF community governance document |
