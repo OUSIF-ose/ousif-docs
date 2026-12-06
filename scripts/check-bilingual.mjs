@@ -46,6 +46,12 @@ const pairs = [
     zhTerms: ['问题描述', '变更目的', '范围与非范围', '规范性修改要求', '通道映射表', '参考映射流程', '测试与证据', '灰度与回退原则', '评审与追踪', '尚未取得', 'Full English version'],
     enTerms: ['Problem statement', 'Objectives', 'Scope and exclusions', 'Normative change requirements', 'Channel mapping', 'Reference mapping procedure', 'Tests and evidence', 'Rollout and rollback principles', 'Review and traceability', 'not yet approved', 'full English translation'],
   },
+  {
+    zh: 'BRAND.md', en: 'BRAND.en.md',
+    shared: ['V1.0', '2026-12-06', 'USYS Research', 'Copyright © 2026', 'Apache-2.0', 'CC BY 4.0', '#4653A2', '#192350', '#009FAD', '#158CC8', '#33ACAC', '#192548', '#F1AB3F', 'ousif-logo.png', 'ousif-mark.png', 'usys-research-logo.png'],
+    zhTerms: ['发起方与统筹方', '权威素材来源', '标志使用规则', '标准色与应用映射', '当前应用位置', '公开文件', 'Full English version'],
+    enTerms: ['Initiator and coordinator', 'Authoritative sources', 'Logo-use rules', 'Standard colors and application mapping', 'Current placements', 'Public files', 'full English translation'],
+  },
 ];
 
 for (const pair of pairs) {

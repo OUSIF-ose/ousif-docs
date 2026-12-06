@@ -8,6 +8,8 @@
 |---|---|
 | [修订版蓝本对齐记录](BLUEPRINT_ALIGNMENT_2026-12-05.md) | 架构、社区、中台、标准立项与编制说明的统一口径及后续事项 |
 | [Blueprint Alignment — English](BLUEPRINT_ALIGNMENT_2026-12-05.en.md) | Full English translation of the revised-blueprint alignment record |
+| [品牌、标志与产权说明](BRAND.md) | OUSIF／USYS Research 标志、标准色、发起方、版权和许可边界 |
+| [Brand and Ownership — English](BRAND.en.md) | Full English translation of the OUSIF brand and ownership guide |
 | [社区简介](COMMUNITY_OVERVIEW.md) | 定位、当前能力、仓库地图与参与方式 |
 | [社区治理说明](COMMUNITY.md) | 变更、双平台、许可与贡献流程 |
 | [Community Governance — English](COMMUNITY.en.md) | Full English translation of the OUSIF community governance document |
