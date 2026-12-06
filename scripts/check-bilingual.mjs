@@ -24,7 +24,7 @@ const pairs = [
   },
   {
     zh: 'STANDARD_REVIEW_2026-12-04.md', en: 'STANDARD_REVIEW_2026-12-04.en.md',
-    shared: ['V0.2', '2026-12-05', 'T/SSCIA 001-2023', 'T/OUSIF 001—003', 'T/OUSIF 0001—0004', 'V1.0-rc', 'CR-001', 'CR-002', 'CR-003', 'CR-004', 'CR-005', 'CR-006', 'CR-007', 'CR-008', 'CR-009', 'CR-010', 'CR-011', 'CR-012', 'CR-013', 'RSA-1024', 'MD5', 'SHA-256', '0-RTT', targetTopic, legacyTopic, 'message_id', 'transaction_id', 'correlation_id', 'expires_at', 'SUCCEEDED / FAILED / UNKNOWN', 'CAP-L*', 'DATA-L*', 'CERT-L*', 'RISK-*', 'PICS', 'PIXIT', 'PREPARE→AUTHORIZE→PHYSICAL_TRANSFER→VERIFY→COMMIT'],
+    shared: ['V0.2', '2026-12-05', 'T/SSCIA 001-2023', 'T/OUSIF 001—003', 'T/OUSIF 0001—0004', 'V1.0-rc', 'CR-001', 'CR-002', 'CR-003', 'CR-004', 'CR-005', 'CR-006', 'CR-007', 'CR-008', 'CR-009', 'CR-010', 'CR-011', 'CR-012', 'CR-013', 'CR-014', 'RSA-1024', 'MD5', 'SHA-256', '0-RTT', targetTopic, legacyTopic, 'message_id', 'transaction_id', 'correlation_id', 'expires_at', 'SUCCEEDED / FAILED / UNKNOWN', 'CAP-L*', 'DATA-L*', 'CERT-L*', 'RISK-*', 'PICS', 'PIXIT', 'PREPARE→AUTHORIZE→PHYSICAL_TRANSFER→VERIFY→COMMIT'],
     zhTerms: ['执行摘要', '版本与编号基线', '立项清单与族化归并', '旧标准需要优先处理的问题', '新增标准方向的优先级', '编制说明与六阶段准出', '文码同发的验收门槛', '建议的 CR 流程', '不可撤销', 'Full English version'],
     enTerms: ['Executive summary', 'Version and numbering baseline', 'Project list and consolidation into standards families', 'Legacy-standard issues requiring priority action', 'Priorities for new standard directions', 'Drafting instructions and six-stage exit criteria', 'Acceptance gates for synchronized specification and code', 'Recommended CR process', 'certificates that cannot be revoked', 'full English translation'],
   },
@@ -63,6 +63,18 @@ const pairs = [
     shared: ['0.7.0-draft.4', '2026-12-06', 'USYS Research', 'Copyright © 2026', 'OUSIF × USYS Research', '53', '111', '7303ed5bc5580f5a8729ee853aefbbc7556053f8339f4bfe52659948822a1e2f', '2ff5f17b322b3154493f1cfd756952250dca471c2b92fbd95dab71ee1a95c90e', '/ousif-lab/', 'ousif-lab_ousif-data', '0.7.0-draft.3', 'BRAND.md'],
     zhTerms: ['更新内容', '发起方与产权', '验证结果', '部署与回退', '边界', '四色', 'Full English version'],
     enTerms: ['Updates', 'Initiator and ownership', 'Verification results', 'Deployment and rollback', 'Boundaries', 'distinct', 'full English translation'],
+  },
+  {
+    zh: 'DEVICE_PROFILE_ONBOARDING.md', en: 'DEVICE_PROFILE_ONBOARDING.en.md',
+    shared: ['CR-014', 'V1.0', '2026-12-06', '0.7.0-draft.5', '/etc/ousif/device-profile.json', 'ousif://local/device-profile.json', 'application/ousif-device-profile+json', 'SIMULATED_UNTRUSTED', 'UNSIGNED_SIMULATION', 'TECH_IDENTIFIED', 'CAPABILITY_VERIFIED', 'REGULATORY_READY', 'SCENE_AUTHORIZED', 'OPERATION_READY', 'custom.<name>', 'self-check', 'connectivity', 'scenario-check', 'PICS', 'PIXIT'],
+    zhTerms: ['目的与范围', 'Profile 分层与发现位置', 'Device Profile 规范性结构', '启动自检与线上／离线机制', '门禁状态与功能池联动', '设备类型与动态参数规则', '可视化接入与协同调试流程', 'step-by-step 工作流', '一致性与验收要求', 'CR-014 修改请求与准出条件', 'Full English version'],
+    enTerms: ['Purpose and scope', 'Profile layers and discovery locations', 'Normative Device Profile structure', 'Startup self-check and online / offline behavior', 'Admission gates and function-pool interaction', 'Device types and dynamic-parameter rules', 'Visual onboarding and collaborative debugging', 'Step-by-step workflow into a real application', 'Conformance and acceptance requirements', 'CR-014 change request and exit criteria', 'full English translation'],
+  },
+  {
+    zh: 'RELEASE_0.7.0-draft.5.md', en: 'RELEASE_0.7.0-draft.5.en.md',
+    shared: ['0.7.0-draft.5', '2026-12-06', 'CR-014', '/etc/ousif/device-profile.json', 'SIMULATED_UNTRUSTED', '67', '120', '9413203e3eea2c1a0fe5d322b9f8a499f10a6f8789688a5539343a8f80896715', '2368752cf848fdae4464b37df8bccd72891642bab57964f22458aed113fe4bd5', '/ousif-lab/', 'ousif-lab_ousif-data', '0.7.0-draft.4', 'DEVICE_PROFILE_ONBOARDING'],
+    zhTerms: ['更新内容', '机器可读契约与持久化', '验证结果', '部署与回退', '边界与后续', 'Full English version'],
+    enTerms: ['Updates', 'Machine-readable contracts and persistence', 'Verification results', 'Deployment and rollback', 'Boundaries and next steps', 'full English translation'],
   },
 ];
 

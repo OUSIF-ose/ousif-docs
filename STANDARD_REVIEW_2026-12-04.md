@@ -83,6 +83,7 @@ T/SSCIA 001-2023 提供了低速无人车接入的产业基础，也保留了早
 | CR-011 | A | 修订版中台方案个别表格仍复制“FTPS＋MD5”，安全段仍笼统允许 TLS 1.3 0-RTT | 蓝本目标与已确认安全基线冲突，可能引入重放或弱完整性 | 删除 MD5 和报文口令要求；上传改用受控安全通道与 SHA-256 系列摘要；L3 控制与安全关键消息禁用 0-RTT，所有衍生文档同步修订 |
 | CR-012 | A | 蓝本目标 Topic 为 `ousif/{tenant_id}/{device_type}/{device_id}/{message_type}/{direction}`，既有工程候选为 `ousif/v1/{tenant_id}/{device_id}/{channel}/{direction}` | 路由分叉、重复投递或版本判断错误 | 以蓝本形式为目标；`spec_version` 承载协议版本；旧 Topic 仅经显式映射，保留事务与原始时间，控制命令禁止新旧双写。映射、样例和测试见[专项评审包](CR-012_TOPIC_MIGRATION.md) |
 | CR-013 | C | 蓝本英文名称在 `System` 与 `Systems` 间漂移 | 国际材料名称不一致 | 统一为 `Open Unmanned Systems Interconnection Framework` 与 `Open Unmanned Systems Interface Framework`；论坛名为 `Open Unmanned Systems Interface Forum` |
+| CR-014 | A | 设备能力、性能、协作接口和安全授权缺少统一的实例 Profile 与启动自检入口；设备自述可能被误当可信授权 | 未验证能力进入功能池、离线越权或自检失效后仍被调度 | 新增通用 Device Profile、受控发现位置、线上／离线自检、动态类型参数、门禁联动和正负向测试；Profile 与摘要不构成授权。见[通用设备 Profile 与接入自检规范](DEVICE_PROFILE_ONBOARDING.md) |
 
 ## 四、新增标准方向的优先级
 
