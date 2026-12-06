@@ -1,0 +1,90 @@
+{
+  "x2-device": {
+    "file": "x2-device.png",
+    "width": 540,
+    "height": 980,
+    "type": "png",
+    "source": "智元《导览导购导引解决方案》P12（用户提供）",
+    "caption": "灵犀 X2 演示用机（厂商材料产品图）"
+  },
+  "d1-device": {
+    "file": "d1-device.png",
+    "width": 1100,
+    "height": 825,
+    "type": "png",
+    "source": "智元《安防巡检解决方案》P17（用户提供）",
+    "caption": "D1 Ultra 演示用机（厂商材料产品图）"
+  },
+  "circus-overview": {
+    "file": "circus-overview.png",
+    "width": 1192,
+    "height": 1800,
+    "type": "png",
+    "source": "draft.5 实际浏览器验收截图",
+    "caption": "S4 马戏表演：双机连接、虚拟围栏、节目单与语音／姿势联动"
+  },
+  "onboarding-self-check": {
+    "file": "onboarding-self-check.png",
+    "width": 1192,
+    "height": 1796,
+    "type": "png",
+    "source": "draft.5 实际浏览器验收截图",
+    "caption": "启动自检：逐项证据、故障阻断与模拟可信状态"
+  },
+  "onboarding-connectivity": {
+    "file": "onboarding-connectivity.png",
+    "width": 1192,
+    "height": 1180,
+    "type": "png",
+    "source": "draft.5 实际浏览器验收截图",
+    "caption": "连通验证：设备—适配器—中台三节点拓扑"
+  },
+  "onboarding-scene": {
+    "file": "onboarding-scene.png",
+    "width": 1192,
+    "height": 1336,
+    "type": "png",
+    "source": "draft.5 实际浏览器验收截图",
+    "caption": "协同调试：选择 S4、角色与既有设备"
+  },
+  "onboarding-final": {
+    "file": "onboarding-final.png",
+    "width": 1192,
+    "height": 1468,
+    "type": "png",
+    "source": "draft.5 实际浏览器验收截图",
+    "caption": "准入与运行：模拟证据和实机门禁差距"
+  },
+  "d1-teleop": {
+    "file": "d1-teleop.png",
+    "width": 1192,
+    "height": 820,
+    "type": "png",
+    "source": "draft.5 实际浏览器验收截图",
+    "caption": "D1 Ultra 远遥示范：站立门禁、方向输入、20 Hz 心跳与软件停止"
+  },
+  "x2-guide": {
+    "file": "x2-guide.png",
+    "width": 1192,
+    "height": 817,
+    "type": "png",
+    "source": "draft.5 实际浏览器验收截图",
+    "caption": "灵犀 X2 远程导览：低频 RPC、讲解和现场接管登记"
+  },
+  "ousif-logo": {
+    "file": "ousif-logo.png",
+    "width": 3005,
+    "height": 674,
+    "type": "png",
+    "source": "用户提供的 OUSIF／USYS Research VI",
+    "caption": "OUSIF／USYS Research 正式标志"
+  },
+  "usys-logo": {
+    "file": "usys-research-logo.png",
+    "width": 1588,
+    "height": 411,
+    "type": "png",
+    "source": "用户提供的 OUSIF／USYS Research VI",
+    "caption": "OUSIF／USYS Research 正式标志"
+  }
+}
