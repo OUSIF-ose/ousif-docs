@@ -52,6 +52,12 @@ const pairs = [
     zhTerms: ['发起方与统筹方', '权威素材来源', '标志使用规则', '标准色与应用映射', '当前应用位置', '公开文件', 'Full English version'],
     enTerms: ['Initiator and coordinator', 'Authoritative sources', 'Logo-use rules', 'Standard colors and application mapping', 'Current placements', 'Public files', 'full English translation'],
   },
+  {
+    zh: 'RELEASE_0.7.0-draft.3.md', en: 'RELEASE_0.7.0-draft.3.en.md',
+    shared: ['0.7.0-draft.3', '2026-12-06', 'USYS Research', 'Copyright © 2026', '#192350', '#009FAD', '#4653A2', '51', '111', 'c58a2494c9df7718cd7963abd2251e333330bd3b97ae5c51deeeb8dd5f530eb1', '4e01c0fb5200fd40d4498b11203ce5a281f3765b8e8500f92859a284b4c1eb8e', '/ousif-lab/', 'ousif-lab_ousif-data', 'CR-012', 'BRAND.md'],
+    zhTerms: ['更新内容', '发起方与产权', '验证结果', '部署与回退', '边界', 'Full English version'],
+    enTerms: ['Updates', 'Initiator and ownership', 'Verification results', 'Deployment and rollback', 'Boundaries', 'full English translation'],
+  },
 ];
 
 for (const pair of pairs) {

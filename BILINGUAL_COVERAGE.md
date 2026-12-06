@@ -8,12 +8,12 @@
 
 ## 1. 当前覆盖情况
 
-本次盘点基线共发现 67 个 Markdown 文件（不含本清单）：
+本次盘点基线共发现 69 个 Markdown 文件（不含本清单）：
 
 | 类型 | 数量 | 说明 |
 |---|---:|---|
-| 完整中英文对照 | 17 组 | 均有独立 `.en.md` 文件、双向链接和自动检查 |
-| 带英文伴读标记 | 32 个 | 包含英文摘要、入口链接及以上完整对照文件，不等同于全文翻译 |
+| 完整中英文对照 | 18 组 | 均有独立 `.en.md` 文件、双向链接和自动检查 |
+| 带英文伴读标记 | 33 个 | 包含英文摘要、入口链接及以上完整对照文件，不等同于全文翻译 |
 | 尚无完整英文版的中文文档 | 33 个 | 其中只有部分需要补全，不应全部机械翻译 |
 | 已使用英文的机器文件 | 多份 | OpenAPI、AsyncAPI、Protobuf、JSON Schema、Profile、Binding、代码标识符等 |
 
@@ -38,6 +38,7 @@
 | [修订版蓝本对齐记录](BLUEPRINT_ALIGNMENT_2026-12-05.md) | [BLUEPRINT_ALIGNMENT_2026-12-05.en.md](BLUEPRINT_ALIGNMENT_2026-12-05.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 | [CR-012 Topic 迁移评审包](CR-012_TOPIC_MIGRATION.md) | [CR-012_TOPIC_MIGRATION.en.md](CR-012_TOPIC_MIGRATION.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 | [品牌、标志与产权说明](BRAND.md) | [BRAND.en.md](BRAND.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
+| [0.7.0-draft.3 发布说明](RELEASE_0.7.0-draft.3.md) | [RELEASE_0.7.0-draft.3.en.md](RELEASE_0.7.0-draft.3.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 
 ## 2. P0：已完成完整英文版
 
@@ -124,13 +125,13 @@ P0 的 8 份社区健康、核心运行、部署和一致性文档已于 2026-12
 <!-- OUSIF-ENGLISH-SECTION -->
 ## English summary
 
-The baseline inventory contains 67 Markdown files, excluding this checklist, and seventeen complete Chinese-English pairs. Thirty-two files carry an English companion marker, but these markers are not substitutes for full translations. Thirty-three Chinese documents have no complete English counterpart and are prioritized below rather than translated indiscriminately.
+The baseline inventory contains 69 Markdown files, excluding this checklist, and eighteen complete Chinese-English pairs. Thirty-three files carry an English companion marker, but these markers are not substitutes for full translations. Thirty-three Chinese documents have no complete English counterpart and are prioritized below rather than translated indiscriminately.
 
 **Completed P0 translations:** `.github/CONTRIBUTING.md`, `.github/SECURITY.md`, `.github/GOVERNANCE.md`, `.github/CODE_OF_CONDUCT.md`, `ousif-docs/COMMUNITY.md`, `ousif-connector-core/README.md`, `ousif-manifests/README.md`, and `ousif-conformance-suite/README.md`. All eight now have full English versions, reciprocal links and repository-specific checks.
 
-**Completed P1 milestones:** the `ousif-adapter-robot/README.md` full English version covers D1/X2 examples, S4, live-device gates and safety semantics; the revised-blueprint alignment record and the CR-012 topic-migration review package have complete English versions and automated checks; the bilingual brand and ownership guide documents the initiator, logo assets, standard colors and copyright boundaries.
+**Completed P1 milestones:** the `ousif-adapter-robot/README.md` full English version covers D1/X2 examples, S4, live-device gates and safety semantics; the revised-blueprint alignment record and the CR-012 topic-migration review package have complete English versions and automated checks; the bilingual brand and ownership guide and the draft.3 release notes document the initiator, logo assets, standard colors, copyright boundaries and dual-environment evidence.
 
-**Next documentation and presentation work (P1):** the DJI, UGV and Console READMEs; community overview, developer guide, reporting rules, technology trends, the current release and the S4 progress report; support and organization profile pages; and a real language switch for the console UI.
+**Next documentation and presentation work (P1):** the DJI, UGV and Console READMEs; community overview, developer guide, reporting rules, technology trends and the S4 progress report; support and organization profile pages; and a real language switch for the console UI.
 
 **Do not prioritize full translation for:** historical Phase 1 material, internal checklists, machine-generated weekly archives, older releases, and machine-readable contracts that are already written in English. These should receive short archival English notes and links to current authoritative documentation when required.
 
