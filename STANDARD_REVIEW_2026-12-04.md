@@ -81,7 +81,7 @@ T/SSCIA 001-2023 提供了低速无人车接入的产业基础，也保留了早
 | CR-009 | B | “L1–L5”同时可能被理解为能力、数据、风险和认证等级 | 认证声明范围不清 | 正文采用 Level 1–3 能力等级、L0–L3 数据保护和 L1–L4 认证分级；机器声明可使用 `CAP-L*`、`DATA-L*`、`CERT-L*` 与 `RISK-*` 命名空间，每项声明链接到独立 Profile |
 | CR-010 | C | 表格序号重复、章节引用漂移、“请示／申请／应答”混用及多处复制残留 | 降低标准可审查性 | 建立编辑性勘误包，自动检查表号、字段名、引用、术语与中英文一致性 |
 | CR-011 | A | 修订版中台方案个别表格仍复制“FTPS＋MD5”，安全段仍笼统允许 TLS 1.3 0-RTT | 蓝本目标与已确认安全基线冲突，可能引入重放或弱完整性 | 删除 MD5 和报文口令要求；上传改用受控安全通道与 SHA-256 系列摘要；L3 控制与安全关键消息禁用 0-RTT，所有衍生文档同步修订 |
-| CR-012 | A | 蓝本目标 Topic 为 `ousif/{tenant_id}/{device_type}/{device_id}/{message_type}/{direction}`，既有工程候选为 `ousif/v1/{tenant_id}/{device_id}/{channel}/{direction}` | 路由分叉、重复投递或版本判断错误 | 以蓝本形式为目标；`spec_version` 承载协议版本；旧 Topic 仅经显式映射，保留事务与原始时间，控制命令禁止新旧双写 |
+| CR-012 | A | 蓝本目标 Topic 为 `ousif/{tenant_id}/{device_type}/{device_id}/{message_type}/{direction}`，既有工程候选为 `ousif/v1/{tenant_id}/{device_id}/{channel}/{direction}` | 路由分叉、重复投递或版本判断错误 | 以蓝本形式为目标；`spec_version` 承载协议版本；旧 Topic 仅经显式映射，保留事务与原始时间，控制命令禁止新旧双写。映射、样例和测试见[专项评审包](CR-012_TOPIC_MIGRATION.md) |
 | CR-013 | C | 蓝本英文名称在 `System` 与 `Systems` 间漂移 | 国际材料名称不一致 | 统一为 `Open Unmanned Systems Interconnection Framework` 与 `Open Unmanned Systems Interface Framework`；论坛名为 `Open Unmanned Systems Interface Forum` |
 
 ## 四、新增标准方向的优先级

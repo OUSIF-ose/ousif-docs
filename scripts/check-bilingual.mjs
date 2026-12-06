@@ -40,6 +40,12 @@ const pairs = [
     zhTerms: ['本次基线与处置原则', '架构与命名统一结果', '开源社区对齐', '连接器中台对齐', '标准立项与编制说明对齐', '本次文件更新范围', '后续可追踪事项', '已确认增强不回退', 'Full English version'],
     enTerms: ['Baseline and decision principles', 'Architecture and naming decisions', 'Open-source community alignment', 'Connector platform alignment', 'Standards projects and drafting explanations', 'Files updated in this revision', 'Traceable follow-up work', 'Confirmed enhancements are not rolled back', 'full English translation'],
   },
+  {
+    zh: 'CR-012_TOPIC_MIGRATION.md', en: 'CR-012_TOPIC_MIGRATION.en.md',
+    shared: ['CR-012', 'V1.0', '2026-12-06', 'REVIEW_CANDIDATE', 'R26.1', targetTopic, legacyTopic, '0.1.0-draft.0', 'TELEMETRY', 'COMMAND', 'COMMAND_RESULT', 'PROPERTY', 'READ_ONLY', 'CONTROL_PREVIEW', 'CHANNEL_PROFILE_REQUIRED', 'DRC_SEPARATE_PROFILE_REQUIRED', 'spec_version', 'mapping_version', 'mapping_digest', 'envelope_digest', 'publication_allowed', 'UNKNOWN', '59', '22', '25', '111'],
+    zhTerms: ['问题描述', '变更目的', '范围与非范围', '规范性修改要求', '通道映射表', '参考映射流程', '测试与证据', '灰度与回退原则', '评审与追踪', '尚未取得', 'Full English version'],
+    enTerms: ['Problem statement', 'Objectives', 'Scope and exclusions', 'Normative change requirements', 'Channel mapping', 'Reference mapping procedure', 'Tests and evidence', 'Rollout and rollback principles', 'Review and traceability', 'not yet approved', 'full English translation'],
+  },
 ];
 
 for (const pair of pairs) {

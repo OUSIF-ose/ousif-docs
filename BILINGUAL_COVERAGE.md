@@ -8,13 +8,13 @@
 
 ## 1. 当前覆盖情况
 
-本次盘点基线共发现 62 个 Markdown 文件（不含本清单）：
+本次盘点基线共发现 65 个 Markdown 文件（不含本清单）：
 
 | 类型 | 数量 | 说明 |
 |---|---:|---|
-| 完整中英文对照 | 15 组 | 均有独立 `.en.md` 文件、双向链接和自动检查 |
-| 带英文伴读标记 | 30 个 | 包含英文摘要、入口链接及以上完整对照文件，不等同于全文翻译 |
-| 尚无完整英文版的中文文档 | 32 个 | 其中只有部分需要补全，不应全部机械翻译 |
+| 完整中英文对照 | 16 组 | 均有独立 `.en.md` 文件、双向链接和自动检查 |
+| 带英文伴读标记 | 31 个 | 包含英文摘要、入口链接及以上完整对照文件，不等同于全文翻译 |
+| 尚无完整英文版的中文文档 | 33 个 | 其中只有部分需要补全，不应全部机械翻译 |
 | 已使用英文的机器文件 | 多份 | OpenAPI、AsyncAPI、Protobuf、JSON Schema、Profile、Binding、代码标识符等 |
 
 ### 已有完整中英文对照
@@ -36,6 +36,7 @@
 | [一致性套件 README](https://github.com/OUSIF-ose/ousif-conformance-suite/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-conformance-suite/blob/main/README.en.md) | `ousif-conformance-suite/scripts/check-bilingual.mjs` |
 | [机器人适配器 README](https://github.com/OUSIF-ose/ousif-adapter-robot/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-adapter-robot/blob/main/README.en.md) | `ousif-adapter-robot/scripts/check-bilingual.mjs` |
 | [修订版蓝本对齐记录](BLUEPRINT_ALIGNMENT_2026-12-05.md) | [BLUEPRINT_ALIGNMENT_2026-12-05.en.md](BLUEPRINT_ALIGNMENT_2026-12-05.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
+| [CR-012 Topic 迁移评审包](CR-012_TOPIC_MIGRATION.md) | [CR-012_TOPIC_MIGRATION.en.md](CR-012_TOPIC_MIGRATION.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 
 ## 2. P0：已完成完整英文版
 
@@ -122,11 +123,11 @@ P0 的 8 份社区健康、核心运行、部署和一致性文档已于 2026-12
 <!-- OUSIF-ENGLISH-SECTION -->
 ## English summary
 
-The baseline inventory contains 62 Markdown files, excluding this checklist, and fifteen complete Chinese-English pairs. Thirty files carry an English companion marker, but these markers are not substitutes for full translations. Thirty-two Chinese documents have no complete English counterpart and are prioritized below rather than translated indiscriminately.
+The baseline inventory contains 65 Markdown files, excluding this checklist, and sixteen complete Chinese-English pairs. Thirty-one files carry an English companion marker, but these markers are not substitutes for full translations. Thirty-three Chinese documents have no complete English counterpart and are prioritized below rather than translated indiscriminately.
 
 **Completed P0 translations:** `.github/CONTRIBUTING.md`, `.github/SECURITY.md`, `.github/GOVERNANCE.md`, `.github/CODE_OF_CONDUCT.md`, `ousif-docs/COMMUNITY.md`, `ousif-connector-core/README.md`, `ousif-manifests/README.md`, and `ousif-conformance-suite/README.md`. All eight now have full English versions, reciprocal links and repository-specific checks.
 
-**Completed P1 milestones:** the `ousif-adapter-robot/README.md` full English version covers D1/X2 examples, S4, live-device gates and safety semantics; the revised-blueprint alignment record now has a complete English version and automated checks for architecture, topics, standards and evidence boundaries.
+**Completed P1 milestones:** the `ousif-adapter-robot/README.md` full English version covers D1/X2 examples, S4, live-device gates and safety semantics; the revised-blueprint alignment record and the CR-012 topic-migration review package now have complete English versions and automated checks for architecture, topics, standards, mappings and evidence boundaries.
 
 **Next documentation and presentation work (P1):** the DJI, UGV and Console READMEs; community overview, developer guide, reporting rules, technology trends, the current release and the S4 progress report; support and organization profile pages; and a real language switch for the console UI.
 

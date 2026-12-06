@@ -14,6 +14,8 @@
 | [技术趋势与标准体系研究](TECHNOLOGY_TRENDS_2026.md) | 世界模型、物理 AI、具身智能、接口与标准趋势 |
 | [标准修订与新版本立项建议](STANDARD_REVIEW_2026-12-04.md) | 蓝本批次、旧标准 CR、六阶段编制流程和验收门槛 |
 | [Standards Revision Proposal — English](STANDARD_REVIEW_2026-12-04.en.md) | Full English translation of the standards revision and new-version proposal |
+| [CR-012 Topic 迁移评审包](CR-012_TOPIC_MIGRATION.md) | 映射规则、迁移样例、参考实现、正负向测试、灰度与回退原则 |
+| [CR-012 Topic Migration — English](CR-012_TOPIC_MIGRATION.en.md) | Full English translation of the CR-012 engineering review package |
 | [中英文内容覆盖与后续翻译清单](BILINGUAL_COVERAGE.md) | 双语现状、优先级、控制台与 API 国际化建议 |
 | [D1 Ultra 机器狗接口与远遥部署指南](D1_ULTRA_TELEOP_DEPLOYMENT.md) | HighLevel 边界、20 Hz 心跳、双环境模拟部署、实机门禁与回滚 |
 | [D1 Ultra Guide — English](D1_ULTRA_TELEOP_DEPLOYMENT.en.md) | Full English translation of the D1 interface and teleoperation deployment guide |
@@ -22,6 +24,7 @@
 | [站点与仓库对齐清单](SITE_ALIGNMENT.md) | 两个既有站点的定位和待优化项 |
 | [Phase 1 历史模拟器](LIBRARY_OVERVIEW.md) | 早期 Python 参考代码及其非生产边界 |
 | [长期进展报告机制](REPORTING.md) | 每周真实指标、月度工程报告和大会证据链 |
+| [2026-12-06 CR-012 进展](progress/2026-12-06.md) | Topic 映射、参考实现、111 项回归和 TSG 评审边界 |
 | [0.7.0-draft.2 发布说明](RELEASE_0.7.0-draft.2.md) | 双设备图片、S4 马戏表演、141 项浏览器检查与实机限制 |
 | [2026-12-05 马戏表演追加进展](progress/2026-12-05-circus.md) | 双机连接、虚拟围栏、5 组联动、双环境同源镜像 |
 | [0.7.0-draft.1 发布说明](RELEASE_0.7.0-draft.1.md) | D1 远遥、X2 导览、双环境证据与实机限制 |
@@ -45,7 +48,7 @@
 
 ## 双语同步检查
 
-D1、X2 部署指南、社区治理、标准立项报告和蓝本对齐记录的中英文文件必须成对修改。`scripts/check-bilingual.mjs` 检查双向链接、版本号、网络参数、接口动作、章节覆盖和关键安全语义。后续翻译优先级见[中英文内容覆盖与后续翻译清单](BILINGUAL_COVERAGE.md)。提交前运行：
+D1、X2 部署指南、社区治理、标准立项报告、蓝本对齐记录和 CR-012 评审包的中英文文件必须成对修改。`scripts/check-bilingual.mjs` 检查双向链接、版本号、网络参数、接口动作、章节覆盖和关键安全语义。后续翻译优先级见[中英文内容覆盖与后续翻译清单](BILINGUAL_COVERAGE.md)。提交前运行：
 
 ```bash
 npm test
@@ -64,7 +67,7 @@ npm test
 
 **Scope:** Documentation, standard revision records, engineering evidence and community governance entry point for OUSIF.
 
-**Quick map:** [revised-blueprint alignment](BLUEPRINT_ALIGNMENT_2026-12-05.en.md), [community overview](COMMUNITY_OVERVIEW.md), [community governance](COMMUNITY.en.md), [technology trends](TECHNOLOGY_TRENDS_2026.md), [standard review proposal](STANDARD_REVIEW_2026-12-04.en.md), [D1 Ultra deployment guide](D1_ULTRA_TELEOP_DEPLOYMENT.en.md), [X2 remote guide deployment guide](X2_REMOTE_GUIDE_DEPLOYMENT.en.md), [site alignment checklist](SITE_ALIGNMENT.md), [Phase 1 history](LIBRARY_OVERVIEW.md), [reporting mechanism](REPORTING.md), release notes in the repository root and progress reports under `progress/`.
+**Quick map:** [revised-blueprint alignment](BLUEPRINT_ALIGNMENT_2026-12-05.en.md), [CR-012 topic-migration package](CR-012_TOPIC_MIGRATION.en.md), [community overview](COMMUNITY_OVERVIEW.md), [community governance](COMMUNITY.en.md), [technology trends](TECHNOLOGY_TRENDS_2026.md), [standard review proposal](STANDARD_REVIEW_2026-12-04.en.md), [D1 Ultra deployment guide](D1_ULTRA_TELEOP_DEPLOYMENT.en.md), [X2 remote guide deployment guide](X2_REMOTE_GUIDE_DEPLOYMENT.en.md), [site alignment checklist](SITE_ALIGNMENT.md), [Phase 1 history](LIBRARY_OVERVIEW.md), [reporting mechanism](REPORTING.md), the [2026-12-06 CR-012 progress report](progress/2026-12-06.md), release notes in the repository root and progress reports under `progress/`.
 **Engineering entries:** [connector core](https://github.com/OUSIF-ose/ousif-connector-core), [protocol spec](https://github.com/OUSIF-ose/ousif-protocol-spec), [console](https://github.com/OUSIF-ose/ousif-console), [manifests](https://github.com/OUSIF-ose/ousif-manifests), [conformance suite](https://github.com/OUSIF-ose/ousif-conformance-suite). Reference site: https://152.136.39.242/ousif/ ; industry demo: http://43.136.64.97/ .
 **Publication discipline:** keep *implemented*, *simulated demo*, *pending integration*, *planned* and *certified* strictly separate. Plans are not measurements; simulations are not vendor device evidence; software conformance is not production safety certification.
 **Mirror:** non-force push from GitHub `main` and `v*` tags; a Gitee-side divergence is a manual-merge event, not an overwrite.

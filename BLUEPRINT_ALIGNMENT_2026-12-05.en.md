@@ -108,7 +108,7 @@ This revision updates documentation and draft contracts. It does not modify onli
 | Priority | Item | Exit evidence |
 |---|---|---|
 | P0 | Secretariat confirmation of proposed numbers, dual names and actual milestone status | Responsible-body confirmation, numbering table and meeting minutes; public material cites only confirmed results |
-| P0 | Resolve level-A issues CR-001 through CR-007, CR-011 and CR-012 | Contract diffs, migration tables, positive / negative tests and corrigenda or revisions in the nearest release |
+| P0 | Resolve level-A issues CR-001 through CR-007, CR-011 and CR-012 | Contract diffs, migration tables, positive / negative tests and corrigenda or revisions in the nearest release; the [dedicated CR-012 review package](CR-012_TOPIC_MIGRATION.en.md) is complete, while actual routing still requires approval and a separate release |
 | P0 | Build a traceability matrix across standards prose, Proto, Schema, reference implementation and tests | Every normative clause is retrievable; unimplemented automatic generation is explicitly labelled |
 | P1 | Freeze the three scenario volumes into versioned schemas and PICS / PIXIT | Scenario cases, exception matrices, device definitions and test reports share a release |
 | P1 | Advance eight built-in adapters and D1 / X2 live-device gates | Vendor authorization, model and firmware, interface versions, on-site safety and device-terminal evidence |
