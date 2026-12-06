@@ -58,6 +58,12 @@ const pairs = [
     zhTerms: ['更新内容', '发起方与产权', '验证结果', '部署与回退', '边界', 'Full English version'],
     enTerms: ['Updates', 'Initiator and ownership', 'Verification results', 'Deployment and rollback', 'Boundaries', 'full English translation'],
   },
+  {
+    zh: 'RELEASE_0.7.0-draft.4.md', en: 'RELEASE_0.7.0-draft.4.en.md',
+    shared: ['0.7.0-draft.4', '2026-12-06', 'USYS Research', 'Copyright © 2026', 'OUSIF × USYS Research', '53', '111', '7303ed5bc5580f5a8729ee853aefbbc7556053f8339f4bfe52659948822a1e2f', '2ff5f17b322b3154493f1cfd756952250dca471c2b92fbd95dab71ee1a95c90e', '/ousif-lab/', 'ousif-lab_ousif-data', '0.7.0-draft.3', 'BRAND.md'],
+    zhTerms: ['更新内容', '发起方与产权', '验证结果', '部署与回退', '边界', '四色', 'Full English version'],
+    enTerms: ['Updates', 'Initiator and ownership', 'Verification results', 'Deployment and rollback', 'Boundaries', 'distinct', 'full English translation'],
+  },
 ];
 
 for (const pair of pairs) {
