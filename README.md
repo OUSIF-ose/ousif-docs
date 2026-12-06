@@ -6,6 +6,10 @@
 
 | 文档 | 用途 |
 |---|---|
+| [CR-015 多设备授权、离线协同与风险减量接口](AUTHORIZATION_RISK_REDUCTION.md) | 南北向适配、授权时限、撤销、防重放、风险事件、减量措施与模拟保险预核对 |
+| [CR-015 Authorization and Risk Reduction — English](AUTHORIZATION_RISK_REDUCTION.en.md) | Full English translation of the authorization, offline coordination and risk-reduction candidate |
+| [0.8.0-draft.0 发布说明](RELEASE_0.8.0-draft.0.md) | 授权、离线协同、独立风险库、模拟保险接口与双环境验收 |
+| [0.8.0-draft.0 Release Notes — English](RELEASE_0.8.0-draft.0.en.md) | Full English translation of the authorization and risk-reduction release notes |
 | [修订版蓝本对齐记录](BLUEPRINT_ALIGNMENT_2026-12-05.md) | 架构、社区、中台、标准立项与编制说明的统一口径及后续事项 |
 | [Blueprint Alignment — English](BLUEPRINT_ALIGNMENT_2026-12-05.en.md) | Full English translation of the revised-blueprint alignment record |
 | [品牌、标志与产权说明](BRAND.md) | OUSIF／USYS Research 标志、标准色、发起方、版权和许可边界 |
@@ -48,6 +52,7 @@
 - 中台核心：[ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core)
 - 机器可读契约：[ousif-protocol-spec](https://github.com/OUSIF-ose/ousif-protocol-spec)
 - 可视化控制台：[ousif-console](https://github.com/OUSIF-ose/ousif-console)
+- 独立风险减量库：[ousif-risk-reduction](https://github.com/OUSIF-ose/ousif-risk-reduction)
 - 双环境部署：[ousif-manifests](https://github.com/OUSIF-ose/ousif-manifests)
 - 一致性测试：[ousif-conformance-suite](https://github.com/OUSIF-ose/ousif-conformance-suite)
 - 既有运行控制台 v0.6.0：https://152.136.39.242/ousif/
@@ -78,7 +83,7 @@ npm test
 
 **Scope:** Documentation, standard revision records, engineering evidence and community governance entry point for OUSIF.
 
-**Quick map:** [draft.5 Device Profile and onboarding release notes](RELEASE_0.7.0-draft.5.en.md), [CR-014 Device Profile and onboarding specification](DEVICE_PROFILE_ONBOARDING.en.md), [Chinese X2 / D1 deployment and circus-operation field manual](X2_D1_CIRCUS_DEMO_MANUAL.md), [draft.4 homepage branding and deployment release notes](RELEASE_0.7.0-draft.4.en.md), [brand and ownership guide](BRAND.en.md), [revised-blueprint alignment](BLUEPRINT_ALIGNMENT_2026-12-05.en.md), [CR-012 topic-migration package](CR-012_TOPIC_MIGRATION.en.md), [community overview](COMMUNITY_OVERVIEW.md), [community governance](COMMUNITY.en.md), [technology trends](TECHNOLOGY_TRENDS_2026.md), [standard review proposal](STANDARD_REVIEW_2026-12-04.en.md), [D1 Ultra deployment guide](D1_ULTRA_TELEOP_DEPLOYMENT.en.md), [X2 remote guide deployment guide](X2_REMOTE_GUIDE_DEPLOYMENT.en.md), [site alignment checklist](SITE_ALIGNMENT.md), [Phase 1 history](LIBRARY_OVERVIEW.md), [reporting mechanism](REPORTING.md), the [2026-12-06 engineering and branding progress report](progress/2026-12-06.md), release notes in the repository root and progress reports under `progress/`.
+**Quick map:** [0.8.0-draft.0 authorization and risk-reduction release notes](RELEASE_0.8.0-draft.0.en.md), [CR-015 authorization, offline coordination and risk-reduction candidate](AUTHORIZATION_RISK_REDUCTION.en.md), [draft.5 Device Profile and onboarding release notes](RELEASE_0.7.0-draft.5.en.md), [CR-014 Device Profile and onboarding specification](DEVICE_PROFILE_ONBOARDING.en.md), [Chinese X2 / D1 deployment and circus-operation field manual](X2_D1_CIRCUS_DEMO_MANUAL.md), [draft.4 homepage branding and deployment release notes](RELEASE_0.7.0-draft.4.en.md), [brand and ownership guide](BRAND.en.md), [revised-blueprint alignment](BLUEPRINT_ALIGNMENT_2026-12-05.en.md), [CR-012 topic-migration package](CR-012_TOPIC_MIGRATION.en.md), [community overview](COMMUNITY_OVERVIEW.md), [community governance](COMMUNITY.en.md), [technology trends](TECHNOLOGY_TRENDS_2026.md), [standard review proposal](STANDARD_REVIEW_2026-12-04.en.md), [D1 Ultra deployment guide](D1_ULTRA_TELEOP_DEPLOYMENT.en.md), [X2 remote guide deployment guide](X2_REMOTE_GUIDE_DEPLOYMENT.en.md), [site alignment checklist](SITE_ALIGNMENT.md), [Phase 1 history](LIBRARY_OVERVIEW.md), [reporting mechanism](REPORTING.md), the [2026-12-06 engineering and branding progress report](progress/2026-12-06.md), release notes in the repository root and progress reports under `progress/`.
 **Engineering entries:** [connector core](https://github.com/OUSIF-ose/ousif-connector-core), [protocol spec](https://github.com/OUSIF-ose/ousif-protocol-spec), [console](https://github.com/OUSIF-ose/ousif-console), [manifests](https://github.com/OUSIF-ose/ousif-manifests), [conformance suite](https://github.com/OUSIF-ose/ousif-conformance-suite). Reference site: https://152.136.39.242/ousif/ ; industry demo: http://43.136.64.97/ .
 **Publication discipline:** keep *implemented*, *simulated demo*, *pending integration*, *planned* and *certified* strictly separate. Plans are not measurements; simulations are not vendor device evidence; software conformance is not production safety certification.
 **Mirror:** non-force push from GitHub `main` and `v*` tags; a Gitee-side divergence is a manual-merge event, not an overwrite.

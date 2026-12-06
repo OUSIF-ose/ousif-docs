@@ -24,7 +24,7 @@ const pairs = [
   },
   {
     zh: 'STANDARD_REVIEW_2026-12-04.md', en: 'STANDARD_REVIEW_2026-12-04.en.md',
-    shared: ['V0.2', '2026-12-05', 'T/SSCIA 001-2023', 'T/OUSIF 001—003', 'T/OUSIF 0001—0004', 'V1.0-rc', 'CR-001', 'CR-002', 'CR-003', 'CR-004', 'CR-005', 'CR-006', 'CR-007', 'CR-008', 'CR-009', 'CR-010', 'CR-011', 'CR-012', 'CR-013', 'CR-014', 'RSA-1024', 'MD5', 'SHA-256', '0-RTT', targetTopic, legacyTopic, 'message_id', 'transaction_id', 'correlation_id', 'expires_at', 'SUCCEEDED / FAILED / UNKNOWN', 'CAP-L*', 'DATA-L*', 'CERT-L*', 'RISK-*', 'PICS', 'PIXIT', 'PREPARE→AUTHORIZE→PHYSICAL_TRANSFER→VERIFY→COMMIT'],
+    shared: ['V0.2', '2026-12-05', 'T/SSCIA 001-2023', 'T/OUSIF 001—003', 'T/OUSIF 0001—0004', 'V1.0-rc', 'CR-001', 'CR-002', 'CR-003', 'CR-004', 'CR-005', 'CR-006', 'CR-007', 'CR-008', 'CR-009', 'CR-010', 'CR-011', 'CR-012', 'CR-013', 'CR-014', 'CR-015', 'RSA-1024', 'MD5', 'SHA-256', '0-RTT', targetTopic, legacyTopic, 'message_id', 'transaction_id', 'correlation_id', 'expires_at', 'SUCCEEDED / FAILED / UNKNOWN', 'CAP-L*', 'DATA-L*', 'CERT-L*', 'RISK-*', 'PICS', 'PIXIT', 'PREPARE→AUTHORIZE→PHYSICAL_TRANSFER→VERIFY→COMMIT'],
     zhTerms: ['执行摘要', '版本与编号基线', '立项清单与族化归并', '旧标准需要优先处理的问题', '新增标准方向的优先级', '编制说明与六阶段准出', '文码同发的验收门槛', '建议的 CR 流程', '不可撤销', 'Full English version'],
     enTerms: ['Executive summary', 'Version and numbering baseline', 'Project list and consolidation into standards families', 'Legacy-standard issues requiring priority action', 'Priorities for new standard directions', 'Drafting instructions and six-stage exit criteria', 'Acceptance gates for synchronized specification and code', 'Recommended CR process', 'certificates that cannot be revoked', 'full English translation'],
   },
@@ -75,6 +75,18 @@ const pairs = [
     shared: ['0.7.0-draft.5', '2026-12-06', 'CR-014', '/etc/ousif/device-profile.json', 'SIMULATED_UNTRUSTED', '67', '120', '9413203e3eea2c1a0fe5d322b9f8a499f10a6f8789688a5539343a8f80896715', '2368752cf848fdae4464b37df8bccd72891642bab57964f22458aed113fe4bd5', '/ousif-lab/', 'ousif-lab_ousif-data', '0.7.0-draft.4', 'DEVICE_PROFILE_ONBOARDING'],
     zhTerms: ['更新内容', '机器可读契约与持久化', '验证结果', '部署与回退', '边界与后续', 'Full English version'],
     enTerms: ['Updates', 'Machine-readable contracts and persistence', 'Verification results', 'Deployment and rollback', 'Boundaries and next steps', 'full English translation'],
+  },
+  {
+    zh: 'AUTHORIZATION_RISK_REDUCTION.md', en: 'AUTHORIZATION_RISK_REDUCTION.en.md',
+    shared: ['0.8.0-draft.0', '2026-12-06', 'REVIEW_CANDIDATE', 'CR-015', 'SIMULATED_AUTHORIZATION', 'SIMULATED_UNTRUSTED', 'CONNECTOR_RELAY', 'REVIEW_REQUIRED', 'max_clock_skew_ms', 'revocation_cache_max_age_ms', 'REPLAY_DETECTED', 'live_devices_connected=false', 'verified_on_device=false', 'OUSIF-DEMO-RISK@1.0.0', 'SIM-INSURER-01', 'SIMULATED_UNVERIFIED', 'coverage_determined=false', 'PENDING_INSURER_REVIEW', 'PENDING_HUMAN_REVIEW', '78', '9', '85'],
+    zhTerms: ['目的与适用范围', '角色与方向', '模拟授权记录', '离线判定与拒绝规则', '协同域', '多入口与生产安全门禁', '独立风险减量库', '模拟保险接口', '一致性验收', '与既有标准的关系', 'Full English version'],
+    enTerms: ['Purpose and scope', 'Roles and directions', 'Simulated authorization record', 'Offline decisions and refusal', 'Coordination domains', 'Multi-entry and production gates', 'Independent risk-reduction library', 'Simulated insurance interfaces', 'Conformance acceptance', 'Relationship to existing standards', 'full English translation'],
+  },
+  {
+    zh: 'RELEASE_0.8.0-draft.0.md', en: 'RELEASE_0.8.0-draft.0.en.md',
+    shared: ['0.8.0-draft.0', '2026-12-06', 'CR-015', 'SIMULATED_AUTHORIZATION', 'CONNECTOR_RELAY', 'SIM-INSURER-01', 'PENDING_INSURER_REVIEW', '139', '85', '42', '52', '5000', 'f1be41ebb6e0292e6785f8daf7fda01bfa68a9efe05b3869dca98972e52cbbf7', '0976e4f2cfc2f6994c4610cdf89fba36a8987428055d4364a1071d244a33a9d0', '/ousif-lab/', 'ousif-lab_ousif-data', '0.7.0-draft.5', 'AUTHORIZATION_RISK_REDUCTION'],
+    zhTerms: ['更新内容', '机器可读契约与持久化', '验证结果', '部署与回退', '边界与后续', 'Full English version'],
+    enTerms: ['Updates', 'Machine-readable contracts and persistence', 'Verification results', 'Deployment and rollback', 'Boundaries and next steps', 'full English translation', 'working source of truth'],
   },
 ];
 

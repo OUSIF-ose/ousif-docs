@@ -14,12 +14,13 @@ OUSIF 用版本化契约和厂商适配器，将 M 类设备接入 N 个平台�
 
 | 项目 | 当前状态 |
 |---|---|
-| 双平台 | GitHub `OUSIF-ose` 与 Gitee `ousif`，15 个主题仓库＋社区配置仓库 |
-| 中台初稿 | `0.7.0-draft.5`；Node.js 24＋SQLite／显式 JSON 快照，设备、遥测、适配器、租约、幂等事务和审计 |
-| 控制台 | 首页 OUSIF × USYS Research 联合品牌区与四色实时统计；CR-014 六步接入联调、九类设备、自定义类型、线上／离线自检、连接拓扑和 S1–S4 协同证据；保留 D1 远遥、X2 导览、S4 双机马戏表演与审计 |
-| 适配器 | DJI Cloud 只读映射、配送工作流、D1／X2 模拟接口与双机编排；均为模拟演示 |
-| 软件测试 | 跨仓库 120 项测试（含核心 68、CR-012 契约级 25 和 CR-014 新增 9 项）；统一运行器可重复执行 |
-| 契约 | Protobuf、Device Profile／Envelope JSON Schema、OpenAPI、AsyncAPI、CR-014 与迁移说明 |
+| 双平台 | GitHub `OUSIF-ose` 与 Gitee `ousif`，16 个主题仓库＋社区配置仓库 |
+| 中台初稿 | `0.8.0-draft.0`；Node.js 24＋SQLite／显式 JSON 快照，设备、遥测、适配器、租约、幂等事务、模拟授权、离线协同和审计 |
+| 控制台 | 保留联合品牌、CR-014 接入联调、D1／X2 与 S4；新增授权与离线协同、北向计划、风险减量及模拟保险页面 |
+| 适配器 | DJI Cloud 只读映射、配送工作流、D1／X2 模拟接口与双机编排；新型号候选适配器默认待审核且禁止执行 |
+| 风险减量 | 独立 `ousif-risk-reduction` 保存风险事件、演示评分、减量措施和保险材料；只有模拟保险方，不作承保或理赔判断 |
+| 软件测试 | 跨仓库 139 项测试：核心 78、独立风险库 9、DJI 4、配送 3、机器人 20、CR-012 契约级 25，另有协议文档与制品检查；浏览器每环境 85 项 |
+| 契约 | Protobuf、Device Profile／Envelope JSON Schema、OpenAPI、AsyncAPI、CR-014／CR-015 与迁移说明 |
 | 部署 | 腾讯云与群晖共用容器化初稿；以实际健康检查和发布记录为准 |
 
 既有 `phase1` Python 代码仍可作为零依赖历史模拟器运行。其旧数据分级、任务状态和适配器结果不作为新版标准语义；新版以 `ousif-protocol-spec` 与 Node 中台为工程基线。蓝本中的 Go／Kubernetes／EMQX、8 款内置适配器、万级并发、99.9% 可用性和正式认证属于目标或计划，须由独立证据验收，不计入上述当前能力。
@@ -33,6 +34,7 @@ OUSIF 用版本化契约和厂商适配器，将 M 类设备接入 N 个平台�
 | SDK 与工具 | `ousif-sdk-python`、`ousif-sdk-go`、`ousif-cli` |
 | 契约与部署 | `ousif-protocol-spec`、`ousif-manifests` |
 | 质量与仿真 | `ousif-conformance-suite`、`ousif-sim-bridge` |
+| 风险减量与保险材料 | `ousif-risk-reduction` |
 | 文档 | `ousif-docs` |
 
 ## 参与路径

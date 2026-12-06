@@ -1,6 +1,6 @@
 # OUSIF 中英文内容覆盖与后续翻译清单
 
-> 盘点日期：2026-12-06（新增 CR-014、draft.5 与双机示范说明书）
+> 盘点日期：2026-12-06（新增 CR-015、独立风险减量库与 0.8.0-draft.0）
 >
 > 范围：16 个公开仓库的 Markdown 文档，以及控制台、在线站点和 API 的人读信息。
 >
@@ -8,13 +8,13 @@
 
 ## 1. 当前覆盖情况
 
-本次盘点基线共发现 76 个 Markdown 文件（不含本清单）：
+本次盘点共发现 83 个 Markdown 文件（含本清单）：
 
 | 类型 | 数量 | 说明 |
 |---|---:|---|
-| 完整中英文对照 | 21 组 | 均有独立 `.en.md` 文件、双向链接和自动检查 |
-| 带英文伴读标记 | 36 个 | 包含英文摘要、入口链接及以上完整对照文件，不等同于全文翻译 |
-| 尚无完整英文版的中文文档 | 34 个 | 其中只有部分需要补全，不应全部机械翻译 |
+| 完整中英文对照 | 24 组 | 均有独立 `.en.md` 文件和双向链接；关键规范、发布说明与核心 README 纳入自动检查 |
+| 带英文伴读标记 | 40 个 | 包含英文摘要、入口链接及以上完整对照文件，不等同于全文翻译 |
+| 尚无完整英文版的中文文档 | 35 个 | 其中只有部分需要补全，不应全部机械翻译 |
 | 已使用英文的机器文件 | 多份 | OpenAPI、AsyncAPI、Protobuf、JSON Schema、Profile、Binding、代码标识符等 |
 
 ### 已有完整中英文对照
@@ -42,6 +42,9 @@
 | [0.7.0-draft.4 发布说明](RELEASE_0.7.0-draft.4.md) | [RELEASE_0.7.0-draft.4.en.md](RELEASE_0.7.0-draft.4.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 | [通用设备 Profile 与接入自检规范](DEVICE_PROFILE_ONBOARDING.md) | [DEVICE_PROFILE_ONBOARDING.en.md](DEVICE_PROFILE_ONBOARDING.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 | [0.7.0-draft.5 发布说明](RELEASE_0.7.0-draft.5.md) | [RELEASE_0.7.0-draft.5.en.md](RELEASE_0.7.0-draft.5.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
+| [CR-015 授权、离线协同与风险减量规范](AUTHORIZATION_RISK_REDUCTION.md) | [AUTHORIZATION_RISK_REDUCTION.en.md](AUTHORIZATION_RISK_REDUCTION.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
+| [0.8.0-draft.0 发布说明](RELEASE_0.8.0-draft.0.md) | [RELEASE_0.8.0-draft.0.en.md](RELEASE_0.8.0-draft.0.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
+| [独立风险减量库 README](https://github.com/OUSIF-ose/ousif-risk-reduction/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-risk-reduction/blob/main/README.en.md) | 双向链接、9 项独立测试与镜像内加载验收 |
 
 ## 2. P0：已完成完整英文版
 

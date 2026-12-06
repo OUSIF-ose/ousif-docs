@@ -84,6 +84,7 @@ T/SSCIA 001-2023 提供了低速无人车接入的产业基础，也保留了早
 | CR-012 | A | 蓝本目标 Topic 为 `ousif/{tenant_id}/{device_type}/{device_id}/{message_type}/{direction}`，既有工程候选为 `ousif/v1/{tenant_id}/{device_id}/{channel}/{direction}` | 路由分叉、重复投递或版本判断错误 | 以蓝本形式为目标；`spec_version` 承载协议版本；旧 Topic 仅经显式映射，保留事务与原始时间，控制命令禁止新旧双写。映射、样例和测试见[专项评审包](CR-012_TOPIC_MIGRATION.md) |
 | CR-013 | C | 蓝本英文名称在 `System` 与 `Systems` 间漂移 | 国际材料名称不一致 | 统一为 `Open Unmanned Systems Interconnection Framework` 与 `Open Unmanned Systems Interface Framework`；论坛名为 `Open Unmanned Systems Interface Forum` |
 | CR-014 | A | 设备能力、性能、协作接口和安全授权缺少统一的实例 Profile 与启动自检入口；设备自述可能被误当可信授权 | 未验证能力进入功能池、离线越权或自检失效后仍被调度 | 新增通用 Device Profile、受控发现位置、线上／离线自检、动态类型参数、门禁联动和正负向测试；Profile 与摘要不构成授权。见[通用设备 Profile 与接入自检规范](DEVICE_PROFILE_ONBOARDING.md) |
+| CR-015 | A | 多设备离线授权缺少时限、撤销缓存、防重放、成员角色和恢复复核约束；风险事件与保险材料缺少设备、操作员和证据关联 | 离线越权、跨入口重放、未适配设备绕过中台、风险或保险结论缺少证据 | 冻结离线窗口、时钟误差、撤销缓存、动作白名单和持久化防重放；北向计划不授予执行，新型号先审核；风险评分仅演示，保险仅人工预核对。见[授权、离线协同与风险减量规范候选](AUTHORIZATION_RISK_REDUCTION.md) |
 
 ## 四、新增标准方向的优先级
 
