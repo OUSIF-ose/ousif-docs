@@ -1,6 +1,6 @@
 # OUSIF 中英文内容覆盖与后续翻译清单
 
-> 盘点日期：2026-12-07（新增 2027 年 18 份标准草案、6 份完整英文草案及会议材料）
+> 盘点日期：2026-12-07（新增 2027 年标准草案、会议材料及 X2／D1 V1.2 官网修订文档）
 >
 > 范围：17 个公开仓库的 Markdown 文档，以及控制台、在线站点和 API 的人读信息。
 >
@@ -8,13 +8,13 @@
 
 ## 1. 当前覆盖情况
 
-本次盘点共发现 113 个 Markdown 文件（含本清单）：
+本次按当前文件集重新运行清单脚本，共发现 115 个 Markdown 文件（含本清单）：
 
 | 类型 | 数量 | 说明 |
 |---|---:|---|
 | 完整中英文对照 | 31 组 | 均有独立 `.en.md` 文件和双向链接；关键规范、发布说明、核心 README 与 2027 标准族纳入自动检查 |
-| 带英文伴读标记 | 40 个 | 包含英文摘要、入口链接及以上完整对照文件，不等同于全文翻译 |
-| 尚无完整英文版的中文文档 | 51 个 | 其中只有部分需要补全，不应全部机械翻译 |
+| 带英文伴读标记 | 41 个 | 包含英文摘要、入口链接及以上完整对照文件，不等同于全文翻译 |
+| 尚无完整英文版的中文文档 | 53 个 | 其中只有部分需要补全，不应全部机械翻译；V1.2 手册与官网修订记录仍属于待全文翻译内容 |
 | 已使用英文的机器文件 | 多份 | OpenAPI、AsyncAPI、Protobuf、JSON Schema、Profile、Binding、代码标识符等 |
 
 ### 已有完整中英文对照
@@ -78,7 +78,7 @@ P0 的 8 份社区健康、核心运行、部署和一致性文档已于 2026-12
 | `ousif-docs/TECHNOLOGY_TRENDS_2026.md` | 仅中文正文 | 面向国际读者补全；保留来源、日期、适用法域和“研究不等于合规意见” |
 | `ousif-docs/RELEASE_0.7.0-draft.2.md` | 仅中文正文 | 补全当前版本能力、双环境证据、S4 和实机限制 |
 | `ousif-docs/progress/2026-12-05-circus.md` | 仅中文正文 | 补全大会演示流程、图片版权、事务链和模拟边界 |
-| `ousif-docs/X2_D1_CIRCUS_DEMO_MANUAL.md` | V1.1 中文正文＋正式 DOCX，新增设备启动、配对、联网与首次对接 | 面向国际大会前优先补全设备安全、部署、S4 操作和异常处置；保持实机边界一致 |
+| [`ousif-docs/X2_D1_CIRCUS_DEMO_MANUAL_V1.2.md`](X2_D1_CIRCUS_DEMO_MANUAL_V1.2.md) | V1.2 中文正文＋正式 DOCX，已按智元官网修订设备启动、模式迁移、SDK、控制权和异常处置 | 面向国际大会前优先补全设备安全、部署、S4 操作和异常处置；保持实机边界一致；[官网修订记录](VENDOR_DOC_REVIEW_2026-12-07.md) 同为中文工作稿，翻译时须同步 R-01～R-20 |
 | `.github/SUPPORT.md` | 英文摘要 | 补全问题、协议、适配器、安全和在线演示的支持入口 |
 | `.github/profile/README.md` | 英文摘要 | 可升级为完整组织主页；保持仓库数量、当前版本和许可证同步 |
 
@@ -133,11 +133,11 @@ P0 的 8 份社区健康、核心运行、部署和一致性文档已于 2026-12
 <!-- OUSIF-ENGLISH-SECTION -->
 ## English summary
 
-The baseline inventory contains 76 Markdown files, excluding this checklist, and twenty-one complete Chinese-English pairs. Thirty-six files carry an English companion marker, but these markers are not substitutes for full translations. Thirty-four Chinese documents have no complete English counterpart and are prioritized below rather than translated indiscriminately.
+The regenerated inventory contains 115 Markdown files, including this checklist, and 31 complete Chinese-English pairs. Forty-one files carry an English companion marker, but these markers are not substitutes for full translations. Fifty-three Chinese documents have no complete English counterpart and are prioritized below rather than translated indiscriminately. The V1.2 field manual and its official-document review record remain pending full translation.
 
 **Completed P0 translations:** `.github/CONTRIBUTING.md`, `.github/SECURITY.md`, `.github/GOVERNANCE.md`, `.github/CODE_OF_CONDUCT.md`, `ousif-docs/COMMUNITY.md`, `ousif-connector-core/README.md`, `ousif-manifests/README.md`, and `ousif-conformance-suite/README.md`. All eight now have full English versions, reciprocal links and repository-specific checks.
 
-**Completed P1 milestones:** the `ousif-adapter-robot/README.md` full English version covers D1/X2 examples, S4, live-device gates and safety semantics; the revised-blueprint alignment record and the CR-012 topic-migration review package have complete English versions and automated checks; the bilingual brand and ownership guide and the draft.3 / draft.4 releases document brand and homepage evidence; the CR-014 Device Profile specification and draft.5 release notes add online / offline self-checks, dynamic device types, six-step visual onboarding and synchronized dual-environment acceptance evidence. The X2 / D1 deployment and circus-operation manual is now available in Chinese Markdown and formal DOCX, with sourced images and explicit live-device boundaries.
+**Completed P1 milestones:** the `ousif-adapter-robot/README.md` full English version covers D1/X2 examples, S4, live-device gates and safety semantics; the revised-blueprint alignment record and the CR-012 topic-migration review package have complete English versions and automated checks; the bilingual brand and ownership guide and the draft.3 / draft.4 releases document brand and homepage evidence; the CR-014 Device Profile specification and draft.5 release notes add online / offline self-checks, dynamic device types, six-step visual onboarding and synchronized dual-environment acceptance evidence. The V1.2 X2 / D1 deployment and circus-operation manual is now available in Chinese Markdown and formal DOCX, with sourced images, official-document corrections and explicit live-device boundaries; the V1.1 originals remain archived.
 
 **Next documentation and presentation work (P1):** the DJI, UGV and Console READMEs; community overview, developer guide, reporting rules, technology trends and the S4 progress report; the X2 / D1 field-manual translation; support and organization profile pages; and a real language switch for the console UI.
 
