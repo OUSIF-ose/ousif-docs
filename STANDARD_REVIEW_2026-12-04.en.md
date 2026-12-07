@@ -14,6 +14,8 @@ This revision uses the revised *OUSIF System Architecture Plan*, *OUSIF Connecto
 
 Previously confirmed D1 / X2 / S4 demonstrations, evidence grading, negative tests and automated Chinese-English checks are retained. They are not rolled back to the blueprint's lower-maturity wording.
 
+Added on 2026-12-07: the [2027 standards meeting-review package](standards/2027/README.en.md) contains 18 drafts covering the 15 second-batch subdivisions, Level 1 / 2 and the adapter specification, plus six complete English drafts for OUSIF-0 / 1 / 2. These remain meeting-review drafts and do not replace project justification, responsible-body confirmation or the formal publication process.
+
 T/SSCIA 001-2023 provides an industrial foundation for connecting low-speed unmanned ground vehicles, while retaining early-protocol issues in security, transactions, field types and editorial consistency. A purely editorial cleanup is therefore insufficient. A new version should proceed through change requests (CRs): first freeze the unified envelope, command state machine, safety baseline and compatibility mappings, then include the reference implementation, negative tests and PICS / PIXIT in the same release.
 
 All modifications proposed in this report are **review recommendations**. They do not indicate approval by the responsible standards organization, nor do they invalidate the existing standard. T/OUSIF numbers, batches, dates and proposed participants are blueprint plans. Actual project approval, submission and publication must be supported by evidence from the responsible organization; completion must not be inferred from a planned date.

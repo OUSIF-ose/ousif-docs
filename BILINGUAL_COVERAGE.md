@@ -1,20 +1,20 @@
 # OUSIF 中英文内容覆盖与后续翻译清单
 
-> 盘点日期：2026-12-06（新增 CR-015、独立风险减量库与 0.8.0-draft.0）
+> 盘点日期：2026-12-07（新增 2027 年 18 份标准草案、6 份完整英文草案及会议材料）
 >
-> 范围：16 个公开仓库的 Markdown 文档，以及控制台、在线站点和 API 的人读信息。
+> 范围：17 个公开仓库的 Markdown 文档，以及控制台、在线站点和 API 的人读信息。
 >
 > 原则：优先覆盖国际贡献者必须使用的内容、操作与安全关键内容、长期维护的契约和指南。历史材料、内部清单和已经使用英文的机器文件不重复翻译。
 
 ## 1. 当前覆盖情况
 
-本次盘点共发现 83 个 Markdown 文件（含本清单）：
+本次盘点共发现 113 个 Markdown 文件（含本清单）：
 
 | 类型 | 数量 | 说明 |
 |---|---:|---|
-| 完整中英文对照 | 24 组 | 均有独立 `.en.md` 文件和双向链接；关键规范、发布说明与核心 README 纳入自动检查 |
+| 完整中英文对照 | 31 组 | 均有独立 `.en.md` 文件和双向链接；关键规范、发布说明、核心 README 与 2027 标准族纳入自动检查 |
 | 带英文伴读标记 | 40 个 | 包含英文摘要、入口链接及以上完整对照文件，不等同于全文翻译 |
-| 尚无完整英文版的中文文档 | 35 个 | 其中只有部分需要补全，不应全部机械翻译 |
+| 尚无完整英文版的中文文档 | 51 个 | 其中只有部分需要补全，不应全部机械翻译 |
 | 已使用英文的机器文件 | 多份 | OpenAPI、AsyncAPI、Protobuf、JSON Schema、Profile、Binding、代码标识符等 |
 
 ### 已有完整中英文对照
@@ -45,6 +45,7 @@
 | [CR-015 授权、离线协同与风险减量规范](AUTHORIZATION_RISK_REDUCTION.md) | [AUTHORIZATION_RISK_REDUCTION.en.md](AUTHORIZATION_RISK_REDUCTION.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 | [0.8.0-draft.0 发布说明](RELEASE_0.8.0-draft.0.md) | [RELEASE_0.8.0-draft.0.en.md](RELEASE_0.8.0-draft.0.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 | [独立风险减量库 README](https://github.com/OUSIF-ose/ousif-risk-reduction/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-risk-reduction/blob/main/README.en.md) | 双向链接、9 项独立测试与镜像内加载验收 |
+| [2027 年标准草案索引](standards/2027/README.md) | [README.en.md](standards/2027/README.en.md) | OUSIF-0／1／2 六个分册的完整英文版；要求编号、测试编号、双向链接与本地链接由 `check-2027-standards.mjs` 检查 |
 
 ## 2. P0：已完成完整英文版
 
