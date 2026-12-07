@@ -364,5 +364,14 @@
     "visual_rendering": "NOT_RUN_NO_LIBREOFFICE"
   },
   "normative_requirements": 145,
-  "test_designs": 72
+  "test_designs": 72,
+  "supporting_files": [
+    {
+      "path": "OUSIF-2027标准任务分工与验收清单.xlsx",
+      "sha256": "713f48049343407f5cef950559569b584a6165dc2ff0fda4e8a6d4a2d36d08be",
+      "bytes": 97715,
+      "purpose": "18 个工作包、145 条要求、72 个测试设计的任务分工、逐项验收、现场证据和会议复核",
+      "validation": "Excel 16.0 native recalculation; 239 formulas; zero errors; independent raw-data QA passed"
+    }
+  ]
 }

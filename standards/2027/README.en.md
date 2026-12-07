@@ -16,4 +16,6 @@ The package contains 18 standards drafts: 15 second-batch subdivisions, Level 1 
 | OUSIF-2.2 | Common capability clusters (C-07 to C-12) | [Complete English draft](OUSIF-2.2.en.md) |
 
 
+The [task-allocation and acceptance workbook](OUSIF-2027标准任务分工与验收清单.xlsx) provides 18 work packages, 145 requirement-level tasks and 72 test designs, with live Excel formulas, status tracking, field evidence and meeting-review registers.
+
 The Chinese review volume, drafting explanation and Level 3 pre-research report define the meeting procedure, decision items, evidence boundaries and further translation work. Formal DOCX files are under `docx/`.
