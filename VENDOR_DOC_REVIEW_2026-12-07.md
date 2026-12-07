@@ -79,7 +79,7 @@
 
 ## 七、V1.2 交付与验证记录
 
-- [V1.2 Markdown](X2_D1_CIRCUS_DEMO_MANUAL_V1.2.md)，SHA-256：`ef077351d7c3d1a7351e00ee32547995d4239fd2712aa7b518082dbcd30b4f82`。
+- [V1.2 Markdown](X2_D1_CIRCUS_DEMO_MANUAL_V1.2.md)，SHA-256：`f168430a991bc3d5ed89fda99db68ac560bb6f8d7a1988c2118180f4cd1d4b73`。
 - [V1.2 正式 DOCX](OUSIF灵犀X2与D1Ultra接入部署及马戏表演示范操作说明书V1.2.docx)，SHA-256：`945c059d92fec4f3d4fcc1f3b305e44fc4df57e641c6d6429f580c52c75d99ea`。
 - V1.1 原始 Markdown、DOCX 和正式文件名均保留，未覆盖历史基线。
 - Word 原基线对比及全文件门禁均通过：20 个 XML 部件通过 XSD 与语义检查，完整门禁的生成内容检查为 6 项通过；基线校验仅执行了 1 处目录制表符机械修复，无遗留结构错误或警告。
