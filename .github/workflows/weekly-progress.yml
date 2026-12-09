@@ -7,12 +7,16 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
+  actions: write
 
 jobs:
   report:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -20,7 +24,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/weekly-report.mjs
-      - name: Commit only when the report changed
+      - name: Create a reviewed pull request only when the report changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           git config user.name "ousif-report-bot"
@@ -30,5 +37,16 @@ jobs:
             echo "No report change"
             exit 0
           fi
+          BRANCH="automation/weekly-$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$BRANCH"
           git commit -m "docs: weekly public community snapshot"
-          git push origin HEAD:main
+          git push origin "HEAD:refs/heads/${BRANCH}"
+          PR=$(gh pr create --base main --head "$BRANCH" \
+            --title "docs: weekly public community snapshot" \
+            --body "Automated public metrics only. Review the current mainline and the complete diff before approval. No direct main update, automatic merge or force-push is permitted.")
+          gh api "repos/${GH_REPO}/pulls/${PR##*/}/requested_reviewers" \
+            -f 'reviewers[]=chinesecalvin8282' -f 'reviewers[]=Kiell7'
+          # GITHUB_TOKEN-created pull requests do not reliably trigger a second
+          # workflow. Dispatch the existing check explicitly on the same commit.
+          gh workflow run check-bilingual.yml --ref "$BRANCH"
+          echo "Review required before merge: ${PR}"
