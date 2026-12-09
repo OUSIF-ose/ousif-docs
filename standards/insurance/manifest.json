@@ -1,0 +1,134 @@
+{
+  "version": "V0.1",
+  "date": "2026-12-09",
+  "status": "MEETING_REVIEW_WORKING_DRAFT",
+  "standards": 3,
+  "normative_requirements": 38,
+  "test_designs": 28,
+  "documents": [
+    {
+      "code": "OUSIF-WD-RD-01-2027",
+      "title": "OUSIF 风险减量与保险中台通用要求",
+      "role": "standard",
+      "source": "OUSIF-RD-01.md",
+      "docx": "docx/OUSIF-RD-01_风险减量与保险中台通用要求_会议审议稿.docx",
+      "requirements": 12,
+      "tests": 8,
+      "sha256": "56e57e4b8a39f36e5cf63ac2229252340d45f68b400772fff3a2fcfc89375ba2",
+      "bytes": 180855,
+      "source_sha256": "c2ac41a74dfd386c5b9a1241003012e2f9a5d4bc13582698799b07db0cf50c4c",
+      "validation": "PASSED_DOCX_OOXML_GATE",
+      "visual_validation": {
+        "engine": "doc-k final view",
+        "reviewed_contact_sheet": true,
+        "pages": 9,
+        "rendered": 9,
+        "near_blank_pages": 0,
+        "content_loss": 0,
+        "fidelity": "degraded",
+        "note": "No content loss or near-blank pages. The preview reports compatibility degradation for the TOC content control and selected low-level formatting properties; this is not a Word validation failure."
+      }
+    },
+    {
+      "code": "OUSIF-WD-RD-02-2027",
+      "title": "OUSIF 无人系统保险协同数据规范——整机、零部件、运行、操作者、维保与残值",
+      "role": "standard",
+      "source": "OUSIF-RD-02.md",
+      "docx": "docx/OUSIF-RD-02_无人系统保险协同数据规范_会议审议稿.docx",
+      "requirements": 12,
+      "tests": 10,
+      "sha256": "a2a8d27158d70dbe891ba3fda93e8422751b030508a8aa3bdffd4443eb95b1eb",
+      "bytes": 182745,
+      "source_sha256": "ce7d2b3c24ab2fd3c374bc0cf139689c92e7019991da5e0bc635cdf6b9db2e64",
+      "validation": "PASSED_DOCX_OOXML_GATE",
+      "visual_validation": {
+        "engine": "doc-k final view",
+        "reviewed_contact_sheet": true,
+        "pages": 10,
+        "rendered": 10,
+        "near_blank_pages": 0,
+        "content_loss": 0,
+        "fidelity": "degraded",
+        "note": "No content loss or near-blank pages. The preview reports compatibility degradation for the TOC content control and selected low-level formatting properties; this is not a Word validation failure."
+      }
+    },
+    {
+      "code": "OUSIF-WD-RD-03-2027",
+      "title": "OUSIF 检测认证、服务权益与保险合作材料接口规范",
+      "role": "standard",
+      "source": "OUSIF-RD-03.md",
+      "docx": "docx/OUSIF-RD-03_检测认证服务权益与保险合作材料接口规范_会议审议稿.docx",
+      "requirements": 14,
+      "tests": 10,
+      "sha256": "8c47947fd9d1ee1632d8aadf0276f393e34c6a60a690fd1d1da7b13dfbcf05a1",
+      "bytes": 181647,
+      "source_sha256": "e0012f0b14e126035b8c89b81b825e5cebbf80e40d08f765611dfbf1bbeb6279",
+      "validation": "PASSED_DOCX_OOXML_GATE",
+      "visual_validation": {
+        "engine": "doc-k final view",
+        "reviewed_contact_sheet": true,
+        "pages": 10,
+        "rendered": 10,
+        "near_blank_pages": 0,
+        "content_loss": 0,
+        "fidelity": "degraded",
+        "note": "No content loss or near-blank pages. The preview reports compatibility degradation for the TOC content control and selected low-level formatting properties; this is not a Word validation failure."
+      }
+    },
+    {
+      "code": "OUSIF-STD-INS-DRAFTING",
+      "title": "OUSIF 风险减量与保险中台标准工作稿编制说明",
+      "role": "drafting_explanation",
+      "source": "00-DRAFTING.md",
+      "docx": "docx/OUSIF-风险减量与保险中台标准工作稿编制说明.docx",
+      "requirements": 0,
+      "tests": 0,
+      "sha256": "7c46624f7dd9a860a99e4014f779eb5c9bf449eab9cc5d7fae2ef8af98241a55",
+      "bytes": 179522,
+      "source_sha256": "0f04c718e0d975019378b7b61e5940f4d8f1019aebac310a1dccb5cc74c469de",
+      "validation": "PASSED_DOCX_OOXML_GATE",
+      "visual_validation": {
+        "engine": "doc-k final view",
+        "reviewed_contact_sheet": true,
+        "pages": 8,
+        "rendered": 8,
+        "near_blank_pages": 0,
+        "content_loss": 0,
+        "fidelity": "degraded",
+        "note": "No content loss or near-blank pages. The preview reports compatibility degradation for the TOC content control and selected low-level formatting properties; this is not a Word validation failure."
+      }
+    }
+  ],
+  "participant_guide": {
+    "code": "OUSIF-GUIDE-INS-001",
+    "title": "OUSIF 保险中台各方参与者操作指南",
+    "role": "participant_guide",
+    "source": "../../INSURANCE_PARTICIPANT_GUIDE.md",
+    "docx": "../../OUSIF保险中台各方参与者操作指南.docx",
+    "requirements": 0,
+    "tests": 0,
+    "sha256": "dab79fee85094a689f86cfab6eda24c334e4a992c970e3fa168e00895ee8b644",
+    "bytes": 181154,
+    "source_sha256": "20358d1858c076f7e058e2ce87174d7aa85ef65b05880adee45ac18bcc2970d9",
+    "validation": "PASSED_DOCX_OOXML_GATE",
+    "visual_validation": {
+      "engine": "doc-k final view",
+      "reviewed_contact_sheet": true,
+      "pages": 10,
+      "rendered": 10,
+      "near_blank_pages": 0,
+      "content_loss": 0,
+      "fidelity": "degraded",
+      "note": "No content loss or near-blank pages. The preview reports compatibility degradation for the TOC content control and selected low-level formatting properties; this is not a Word validation failure."
+    }
+  },
+  "validation": {
+    "passed": 5,
+    "failed": 0,
+    "visual_rendering": "DOC_K_FINAL_VIEW_REVIEWED",
+    "total_pages": 47,
+    "content_loss": 0,
+    "near_blank_pages": 0,
+    "note": "All five DOCX files passed the full no-baseline OOXML gate. All rendered pages and contact sheets were reviewed. Degraded fidelity categories are disclosed per document."
+  }
+}
