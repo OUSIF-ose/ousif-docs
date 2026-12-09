@@ -88,13 +88,45 @@ const pairs = [
     zhTerms: ['更新内容', '机器可读契约与持久化', '验证结果', '部署与回退', '边界与后续', 'Full English version'],
     enTerms: ['Updates', 'Machine-readable contracts and persistence', 'Verification results', 'Deployment and rollback', 'Boundaries and next steps', 'full English translation', 'working source of truth'],
   },
+  {
+    zh: 'INSURANCE_PLATFORM.md', en: 'INSURANCE_PLATFORM.en.md',
+    shared: ['0.9.0-draft.0', '0.2.0-draft.0', 'SIM-INSURER-01', '65', '89', '37', '16', '12', 'dry_run=true', 'VALIDATED', 'COMPLETED', 'PARTIAL', 'FAILED', 'regulatory_filing_state=NOT_VERIFIED', 'automatic_pricing=false', 'automatic_underwriting=false', 'OUSIF-DEMO-RISK@1.0.0', '/ousif-lab/', '18081'],
+    zhTerms: ['定位与分层', '十六张投影表', '单机档案', '风险减量联动', '腾讯云与 NAS 部署约定', '安全与合规清单', 'Read the complete English translation'],
+    enTerms: ['Position and layers', 'Sixteen projection tables', 'Single-asset dossier', 'Risk-reduction linkage', 'Tencent Cloud and NAS deployment convention', 'Security and compliance checklist', 'working source of truth'],
+  },
+  {
+    zh: 'INSURANCE_PARTICIPANT_GUIDE.md', en: 'INSURANCE_PARTICIPANT_GUIDE.en.md',
+    shared: ['0.9.0-draft.0', '0.2.0-draft.0', 'DEMO-ADMIN', 'DEMO-ASSET-001', 'sim-dji-m30-01', 'DEMO-OP', 'SIM-INSURER-01', 'VALIDATED', 'COMPLETED', 'PARTIAL', 'FAILED', 'DEVICE_NOT_FOUND', 'PRIVATE', 'PUBLIC_APPROVED', 'PENDING_INSURER_REVIEW', 'RECEIVED_SIMULATED', 'PENDING_HUMAN_REVIEW', '18081'],
+    zhTerms: ['先明确自己能做什么', '十二类数据一次跑通', '主机厂操作', '零部件企业操作', '维保机构操作', '检测与认证机构操作', '保险公司与经纪公司操作', '参与者验收清单', 'Read the complete English translation'],
+    enTerms: ['Roles and boundaries', 'all twelve import resources', 'OEM procedures', 'Component-supplier procedures', 'Maintenance-provider procedures', 'Testing and certification procedures', 'Insurer and broker procedures', 'Participant acceptance checklist', 'working source of truth'],
+  },
+  {
+    zh: 'INSURANCE_RESEARCH_2026-12-09.md', en: 'INSURANCE_RESEARCH_2026-12-09.en.md',
+    shared: ['2026-12-09', 'GB 42590-2023', 'GB/T 47575-2026', 'GB/Z 261-2026', 'ISO 14224:2016', 'ISO 13374-2:2007', 'ISO 13482:2014', 'ISO 3691-4:2023', 'OUSIF-DEMO-RISK@1.0.0', 'DECLARED', 'VERIFIED', 'PRIVATE', 'PUBLIC_APPROVED'],
+    zhTerms: ['监管与标准边界', '苹果、大疆、华为服务体系对照', '数据库与接口参考', '对建设方案的纠偏', '工程落地映射', 'Read the English companion'],
+    enTerms: ['Regulatory and standards boundaries', 'Service-system comparison', 'Data and interface references', 'Corrections applied to the implementation', 'Traceability and next review', 'working source of truth'],
+  },
+  {
+    zh: 'standards/insurance/README.md', en: 'standards/insurance/README.en.md',
+    shared: ['V0.1', '2026-12-09', 'RD-01', 'RD-02', 'RD-03', '38', '28', 'manifest.json', 'OUSIF-3.2', '6.1', '6.2', 'ADP'],
+    zhTerms: ['会议审议工作稿', '编制说明', '审议纪律'],
+    enTerms: ['meeting-review working draft', 'Drafting explanation', 'working source of truth'],
+  },
+  {
+    zh: 'RELEASE_0.9.0-draft.0.md', en: 'RELEASE_0.9.0-draft.0.en.md',
+    shared: ['0.9.0-draft.0', '0.2.0-draft.0', '2026-12-09', 'USYS Research', '16', '65', '89', '37', '17', '80', '18', '85', '11', '47', '38', '28', 'OUSIF-DEMO-RISK@1.0.0', '3500a73c3ccf4c46291c0386a82f0e98ac8551283a62121bb2475b51521d2905', '8f496155fbfa7a0fb48b6b4d95298d4beaba95bb1178e58b86a20911ddb1255d', '0.8.0-draft.0', '18081', '18080', '5.4', '0.3', 'CLOCK_SKEW_EXCEEDED', '/ousif-lab/'],
+    zhTerms: ['更新内容', '验证结果', '双环境部署与同源镜像', '审核与同步', '边界与后续', 'Read the complete English translation'],
+    enTerms: ['Updates', 'Verification results', 'Dual-environment deployment and identical image', 'Review and synchronization', 'Boundaries and next work', 'working source of truth'],
+  },
 ];
 
 for (const pair of pairs) {
   const zh = read(pair.zh);
   const en = read(pair.en);
-  check(zh.includes(`](${pair.en})`), `${pair.zh}: reciprocal link to ${pair.en} is missing`);
-  check(en.includes(`](${pair.zh})`), `${pair.en}: reciprocal link to ${pair.zh} is missing`);
+  const zhLink = path.dirname(pair.zh) === path.dirname(pair.en) ? path.basename(pair.en) : pair.en;
+  const enLink = path.dirname(pair.zh) === path.dirname(pair.en) ? path.basename(pair.zh) : pair.zh;
+  check(zh.includes(`](${pair.en})`) || zh.includes(`](${zhLink})`), `${pair.zh}: reciprocal link to ${pair.en} is missing`);
+  check(en.includes(`](${pair.zh})`) || en.includes(`](${enLink})`), `${pair.en}: reciprocal link to ${pair.zh} is missing`);
   check(en.includes('working source of truth'), `${pair.en}: source-of-truth statement is missing`);
   for (const token of pair.shared) {
     check(zh.includes(token), `${pair.zh}: shared token missing: ${token}`);
