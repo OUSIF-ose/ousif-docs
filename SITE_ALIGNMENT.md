@@ -56,6 +56,8 @@
 
 ## 4. 仓库映射
 
+下表只记录站点功能与仓库的对应关系，不代表仓库中已有实现。其中 `ousif-adapter-uav`、`ousif-adapter-usv`、`ousif-sdk-go`、`ousif-sdk-python`、`ousif-sim-bridge`、`ousif-cli` 目前没有代码；站点 v0.6.0 的设备代理、HTTP JSON／MQTT 5／Modbus TCP 桥接脚本源码也不在任何 OUSIF-ose 仓库中。
+
 | 仓库 | 对应站点事实 |
 |---|---|
 | ousif-connector-core | v0.6.0 四通道、两阶段回执、租约与时间窗；Go 核心为规划 |
