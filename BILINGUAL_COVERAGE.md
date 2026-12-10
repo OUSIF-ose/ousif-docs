@@ -31,10 +31,10 @@
 | [开源治理基线](https://github.com/OUSIF-ose/.github/blob/main/GOVERNANCE.md) | [GOVERNANCE.en.md](https://github.com/OUSIF-ose/.github/blob/main/GOVERNANCE.en.md) | 同上 |
 | [社区行为准则](https://github.com/OUSIF-ose/.github/blob/main/CODE_OF_CONDUCT.md) | [CODE_OF_CONDUCT.en.md](https://github.com/OUSIF-ose/.github/blob/main/CODE_OF_CONDUCT.en.md) | 同上 |
 | [社区治理说明](COMMUNITY.md) | [COMMUNITY.en.md](COMMUNITY.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
-| [连接器核心 README](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/README.en.md) | `ousif-connector-core/scripts/check-bilingual.mjs` |
-| [部署清单 README](https://github.com/OUSIF-ose/ousif-manifests/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-manifests/blob/main/README.en.md) | `ousif-manifests/scripts/check-bilingual.mjs` |
+| [连接器核心 README](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/core/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/core/README.en.md) | `ousif-connector-core/packages/core/scripts/check-bilingual.mjs` |
+| [部署清单 README](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/deploy/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/deploy/README.en.md) | `ousif-connector-core/deploy/scripts/check-bilingual.mjs` |
 | [一致性套件 README](https://github.com/OUSIF-ose/ousif-conformance-suite/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-conformance-suite/blob/main/README.en.md) | `ousif-conformance-suite/scripts/check-bilingual.mjs` |
-| [机器人适配器 README](https://github.com/OUSIF-ose/ousif-adapter-robot/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-adapter-robot/blob/main/README.en.md) | `ousif-adapter-robot/scripts/check-bilingual.mjs` |
+| [机器人适配器 README](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/README.en.md) | `ousif-connector-core/adapters/agibot/scripts/check-bilingual.mjs` |
 | [修订版蓝本对齐记录](BLUEPRINT_ALIGNMENT_2026-12-05.md) | [BLUEPRINT_ALIGNMENT_2026-12-05.en.md](BLUEPRINT_ALIGNMENT_2026-12-05.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 | [CR-012 Topic 迁移评审包](CR-012_TOPIC_MIGRATION.md) | [CR-012_TOPIC_MIGRATION.en.md](CR-012_TOPIC_MIGRATION.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 | [品牌、标志与产权说明](BRAND.md) | [BRAND.en.md](BRAND.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
@@ -44,7 +44,7 @@
 | [0.7.0-draft.5 发布说明](RELEASE_0.7.0-draft.5.md) | [RELEASE_0.7.0-draft.5.en.md](RELEASE_0.7.0-draft.5.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 | [CR-015 授权、离线协同与风险减量规范](AUTHORIZATION_RISK_REDUCTION.md) | [AUTHORIZATION_RISK_REDUCTION.en.md](AUTHORIZATION_RISK_REDUCTION.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 | [0.8.0-draft.0 发布说明](RELEASE_0.8.0-draft.0.md) | [RELEASE_0.8.0-draft.0.en.md](RELEASE_0.8.0-draft.0.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
-| [独立风险减量库 README](https://github.com/OUSIF-ose/ousif-risk-reduction/blob/main/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-risk-reduction/blob/main/README.en.md) | 双向链接、9 项独立测试与镜像内加载验收 |
+| [独立风险减量库 README](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/risk-reduction/README.md) | [README.en.md](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/risk-reduction/README.en.md) | 双向链接、9 项独立测试与镜像内加载验收 |
 | [2027 年标准草案索引](standards/2027/README.md) | [README.en.md](standards/2027/README.en.md) | OUSIF-0／1／2 六个分册的完整英文版；要求编号、测试编号、双向链接与本地链接由 `check-2027-standards.mjs` 检查 |
 
 ## 2. P0：已完成完整英文版
@@ -58,8 +58,8 @@ P0 的 8 份社区健康、核心运行、部署和一致性文档已于 2026-12
 | `.github/GOVERNANCE.md` | [GOVERNANCE.en.md](https://github.com/OUSIF-ose/.github/blob/main/GOVERNANCE.en.md) | 变更分级、非强制镜像、正式角色与商业隔离 |
 | `.github/CODE_OF_CONDUCT.md` | [CODE_OF_CONDUCT.en.md](https://github.com/OUSIF-ose/.github/blob/main/CODE_OF_CONDUCT.en.md) | 社区行为、证据纪律、投诉与隐私保护 |
 | `ousif-docs/COMMUNITY.md` | [COMMUNITY.en.md](COMMUNITY.en.md) | 治理规划状态、许可、双平台和真实设备责任 |
-| `ousif-connector-core/README.md` | [README.en.md](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/README.en.md) | 安装、测试、API、存储、远遥会话和生产限制 |
-| `ousif-manifests/README.md` | [README.en.md](https://github.com/OUSIF-ose/ousif-manifests/blob/main/README.en.md) | Docker 构建、端口、限流、离线 NAS、备份与回滚 |
+| `ousif-connector-core/packages/core/README.md` | [README.en.md](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/core/README.en.md) | 安装、测试、API、存储、远遥会话和生产限制 |
+| `ousif-connector-core/deploy/README.md` | [README.en.md](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/deploy/README.en.md) | Docker 构建、端口、限流、离线 NAS、备份与回滚 |
 | `ousif-conformance-suite/README.md` | [README.en.md](https://github.com/OUSIF-ose/ousif-conformance-suite/blob/main/README.en.md) | 测试范围、证据分级、PICS／PIXIT 和非认证边界 |
 
 后续完整英文版继续使用“中文源文＋`.en.md`＋双向链接＋自动检查”的成对结构，不再追加新的简短英文摘要替代全文。
@@ -68,10 +68,10 @@ P0 的 8 份社区健康、核心运行、部署和一致性文档已于 2026-12
 
 | 文件或内容 | 当前情况 | 建议 |
 |---|---|---|
-| `ousif-adapter-robot/README.md` | **已完成**：[完整英文版](https://github.com/OUSIF-ose/ousif-adapter-robot/blob/main/README.en.md) | 已覆盖 D1／X2 文件地图、示例、S4、实机门禁，并纳入适配器测试与双语检查 |
-| `ousif-adapter-dji/README.md` | 英文摘要 | 补全 Topic、受理与终态、只读映射及实机门槛 |
-| `ousif-adapter-ugv/README.md` | 英文摘要 | 补全配送工作流、交接证据、VDA 5050 版本边界 |
-| `ousif-console/README.md` | 英文摘要 | 补全开发、构建、质量门禁、部署和图片来源说明 |
+| `ousif-connector-core/adapters/agibot/README.md` | **已完成**：[完整英文版](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/README.en.md) | 已覆盖 D1／X2 文件地图、示例、S4、实机门禁，并纳入适配器测试与双语检查 |
+| `ousif-connector-core/adapters/dji-cloud/README.md` | 英文摘要 | 补全 Topic、受理与终态、只读映射及实机门槛 |
+| `ousif-connector-core/adapters/delivery-workflow/README.md` | 英文摘要 | 补全配送工作流、交接证据、VDA 5050 版本边界 |
+| `ousif-connector-core/apps/console/README.md` | 英文摘要 | 补全开发、构建、质量门禁、部署和图片来源说明 |
 | `ousif-docs/COMMUNITY_OVERVIEW.md` | 仅中文正文 | 补全社区定位、当前能力、仓库地图和参与路径；版本和测试数字纳入检查 |
 | `ousif-docs/DEVELOPER_GUIDE.md` | 英文摘要 | 补全 Phase 1 开发步骤，同时醒目标注其历史定位，避免与 Node.js 当前栈混淆 |
 | `ousif-docs/REPORTING.md` | 仅中文正文 | 补全长期报告、证据分级和失败披露要求 |
@@ -92,7 +92,7 @@ P0 的 8 份社区健康、核心运行、部署和一致性文档已于 2026-12
 | `ousif-sdk-python/README.md`、`ousif-sdk-go/README.md` | Python 可补充 Phase 1 历史说明；Go 在规划期不必制作完整操作指南 |
 | `ousif-cli/README.md`、`ousif-sim-bridge/README.md` | 工具包和模拟代理流程稳定后补全命令与安全说明 |
 | `.github/README.md`、`ousif-docs/README.md` | 属于索引页，维护完整链接比全文翻译更重要 |
-| `ousif-console/CREDITS.md` | 已是英文；可为中文读者补一段来源与版权摘要，无需完整逐段翻译 |
+| `ousif-connector-core/apps/console/CREDITS.md` | 已是英文；可为中文读者补一段来源与版权摘要，无需完整逐段翻译 |
 | Issue／PR 模板 | 建议增加中英双语的标准 CR、适配器提案、实机证据和安全报告模板 |
 | API 人读错误信息 | 错误码保持英文和稳定；如需国际化，新增英文消息或 locale 映射，不直接替换中文导致客户端依赖变化 |
 
@@ -135,9 +135,9 @@ P0 的 8 份社区健康、核心运行、部署和一致性文档已于 2026-12
 
 The regenerated inventory contains 115 Markdown files, including this checklist, and 31 complete Chinese-English pairs. Forty-one files carry an English companion marker, but these markers are not substitutes for full translations. Fifty-three Chinese documents have no complete English counterpart and are prioritized below rather than translated indiscriminately. The V1.2 field manual and its official-document review record remain pending full translation.
 
-**Completed P0 translations:** `.github/CONTRIBUTING.md`, `.github/SECURITY.md`, `.github/GOVERNANCE.md`, `.github/CODE_OF_CONDUCT.md`, `ousif-docs/COMMUNITY.md`, `ousif-connector-core/README.md`, `ousif-manifests/README.md`, and `ousif-conformance-suite/README.md`. All eight now have full English versions, reciprocal links and repository-specific checks.
+**Completed P0 translations:** `.github/CONTRIBUTING.md`, `.github/SECURITY.md`, `.github/GOVERNANCE.md`, `.github/CODE_OF_CONDUCT.md`, `ousif-docs/COMMUNITY.md`, `ousif-connector-core/packages/core/README.md`, `ousif-manifests/README.md`, and `ousif-conformance-suite/README.md`. All eight now have full English versions, reciprocal links and repository-specific checks.
 
-**Completed P1 milestones:** the `ousif-adapter-robot/README.md` full English version covers D1/X2 examples, S4, live-device gates and safety semantics; the revised-blueprint alignment record and the CR-012 topic-migration review package have complete English versions and automated checks; the bilingual brand and ownership guide and the draft.3 / draft.4 releases document brand and homepage evidence; the CR-014 Device Profile specification and draft.5 release notes add online / offline self-checks, dynamic device types, six-step visual onboarding and synchronized dual-environment acceptance evidence. The V1.2 X2 / D1 deployment and circus-operation manual is now available in Chinese Markdown and formal DOCX, with sourced images, official-document corrections and explicit live-device boundaries; the V1.1 originals remain archived.
+**Completed P1 milestones:** the `ousif-connector-core/adapters/agibot/README.md` full English version covers D1/X2 examples, S4, live-device gates and safety semantics; the revised-blueprint alignment record and the CR-012 topic-migration review package have complete English versions and automated checks; the bilingual brand and ownership guide and the draft.3 / draft.4 releases document brand and homepage evidence; the CR-014 Device Profile specification and draft.5 release notes add online / offline self-checks, dynamic device types, six-step visual onboarding and synchronized dual-environment acceptance evidence. The V1.2 X2 / D1 deployment and circus-operation manual is now available in Chinese Markdown and formal DOCX, with sourced images, official-document corrections and explicit live-device boundaries; the V1.1 originals remain archived.
 
 **Next documentation and presentation work (P1):** the DJI, UGV and Console READMEs; community overview, developer guide, reporting rules, technology trends and the S4 progress report; the X2 / D1 field-manual translation; support and organization profile pages; and a real language switch for the console UI.
 

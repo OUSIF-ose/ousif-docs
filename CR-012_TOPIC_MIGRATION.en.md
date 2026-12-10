@@ -112,8 +112,8 @@ The second example produces a control preview only. It does not indicate that th
 | Mapping schema | [`schemas/topic-migration.schema.json`](https://github.com/OUSIF-ose/ousif-protocol-spec/blob/main/schemas/topic-migration.schema.json) | Validate mapping structure and accept / reject rules |
 | Full messages | [`examples/cr012/messages.json`](https://github.com/OUSIF-ose/ousif-protocol-spec/blob/main/examples/cr012/messages.json) | Five positive complete envelopes and registry records |
 | Positive and negative cases | [`examples/cr012/cases.json`](https://github.com/OUSIF-ose/ousif-protocol-spec/blob/main/examples/cr012/cases.json) | Five positive + 18 negative cases |
-| Reference mapper | [`ousif-connector-core/src/topic-migration.js`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/src/topic-migration.js) | Deterministic mapping without I/O |
-| Core unit tests | [`test/topic-migration.test.js`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/test/topic-migration.test.js) | Twenty-two new core tests |
+| Reference mapper | [`ousif-connector-core/src/topic-migration.js`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/core/src/topic-migration.js) | Deterministic mapping without I/O |
+| Core unit tests | [`test/topic-migration.test.js`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/core/test/topic-migration.test.js) | Twenty-two new core tests |
 | Contract-level tests | [`ousif-conformance-suite/test/cr012-topic-migration.test.js`](https://github.com/OUSIF-ose/ousif-conformance-suite/blob/main/test/cr012-topic-migration.test.js) | Twenty-five tests executing the normative examples and channel-coverage checks |
 
 ### 7.2 Executed results

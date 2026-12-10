@@ -54,6 +54,8 @@ DELETE /connector/v1/{tenant}/teleop/sessions/{id}
 
 ## 3. Local simulated deployment
 
+> Layout change (2026-12-11): `ousif-console`, `ousif-risk-reduction`, `ousif-manifests` and the adapter repositories have been merged into `ousif-connector-core`, and `build-local.sh` has been removed. This section and the build and deployment steps after it keep the multi-repository procedure from the time of writing; for the current build and deployment, see the root README and `deploy/README.en.md` of `ousif-connector-core`.
+
 ### 3.1 Preparation
 
 Install Node.js 24+ and npm. Place the following repositories under the same parent directory:
