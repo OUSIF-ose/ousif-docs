@@ -104,8 +104,8 @@ ousif/v1/city_demo/device-001/commands/down
 | 映射 Schema | [`schemas/topic-migration.schema.json`](https://github.com/OUSIF-ose/ousif-protocol-spec/blob/main/schemas/topic-migration.schema.json) | 校验映射文件结构和接受／拒绝规则 |
 | 完整报文 | [`examples/cr012/messages.json`](https://github.com/OUSIF-ose/ousif-protocol-spec/blob/main/examples/cr012/messages.json) | 5 个正向完整信封及注册档案 |
 | 正负向场景 | [`examples/cr012/cases.json`](https://github.com/OUSIF-ose/ousif-protocol-spec/blob/main/examples/cr012/cases.json) | 5 个正向＋18 个负向场景 |
-| 参考映射器 | [`ousif-connector-core/src/topic-migration.js`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/src/topic-migration.js) | 无 I/O 的确定性映射实现 |
-| 核心单元测试 | [`test/topic-migration.test.js`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/test/topic-migration.test.js) | 22 项新增核心测试 |
+| 参考映射器 | [`ousif-connector-core/src/topic-migration.js`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/core/src/topic-migration.js) | 无 I/O 的确定性映射实现 |
+| 核心单元测试 | [`test/topic-migration.test.js`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/core/test/topic-migration.test.js) | 22 项新增核心测试 |
 | 契约级测试 | [`ousif-conformance-suite/test/cr012-topic-migration.test.js`](https://github.com/OUSIF-ose/ousif-conformance-suite/blob/main/test/cr012-topic-migration.test.js) | 25 项测试，直接执行规范样例和通道覆盖检查 |
 
 ### 7.2 已执行结果

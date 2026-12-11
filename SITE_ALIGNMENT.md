@@ -61,17 +61,17 @@
 | 仓库 | 对应站点事实 |
 |---|---|
 | ousif-connector-core | v0.6.0 四通道、两阶段回执、租约与时间窗；Go 核心为规划 |
-| ousif-adapter-dji | `dji-cloud` 待共建，需厂商接口/型号/固件，不声明兼容 |
-| ousif-adapter-ugv | T/SSCIA 001-2023 第一阶段；S1/S2 场景与合规上报口径 |
-| ousif-adapter-robot | `unitree` 待共建；S3 导览，首期不开放高风险能力 |
+| ousif-adapter-dji（已并入 ousif-connector-core `adapters/dji-cloud`） | `dji-cloud` 待共建，需厂商接口/型号/固件，不声明兼容 |
+| ousif-adapter-ugv（已并入 ousif-connector-core `adapters/delivery-workflow`） | T/SSCIA 001-2023 第一阶段；S1/S2 场景与合规上报口径 |
+| ousif-adapter-robot（已并入 ousif-connector-core `adapters/agibot`） | `unitree` 待共建；S3 导览，首期不开放高风险能力 |
 | ousif-adapter-usv | 站点设备类型已含无人船；走三条通用通道 |
 | ousif-adapter-uav | S1 机场联动 / S2 物流；DJI Cloud 待联调 |
 | ousif-sdk-go | Go 核心规划，当前参考栈 Node.js 24 + SQLite WAL |
 | ousif-sdk-python | Phase 1 Python 示范代码；契约对齐 |
 | ousif-cli | 接入工具包与设备代理脚本；Release 附件：[ousif-adapter-kit.zip](https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip) |
-| ousif-console | v0.6.0 控制台导航与场景运行等级 |
+| ousif-console（已并入 ousif-connector-core `apps/console`） | v0.6.0 控制台导航与场景运行等级 |
 | ousif-protocol-spec | V1.0 四设计、已发布标准、消息契约 |
-| ousif-manifests | 单节点现状 → K8s/PostgreSQL/EMQX 迁移目标 |
+| ousif-manifests（已并入 ousif-connector-core `deploy/`） | 单节点现状 → K8s/PostgreSQL/EMQX 迁移目标 |
 | ousif-conformance-suite | 已实现/待验证/后续建设三档；软件一致性不等于认证 |
 | ousif-sim-bridge | 模拟代理、测试编码、真实设备验证边界 |
 | ousif-docs | 标准口径、三关键事实、本文档索引 |

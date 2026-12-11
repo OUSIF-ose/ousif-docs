@@ -42,7 +42,7 @@ Prepare a stable identifier, the responsible-operator ID (for example `DEMO-ADMI
 
 ## 3. First demonstration: all twelve import resources
 
-Use `ousif-risk-reduction/examples/insurance/`. The files contain 18 synthetic rows: seven organizations and one row for each of the other eleven resources.
+Use `ousif-connector-core/packages/risk-reduction/examples/insurance/`. The files contain 18 synthetic rows: seven organizations and one row for each of the other eleven resources.
 
 ### 3.1 Import organizations
 

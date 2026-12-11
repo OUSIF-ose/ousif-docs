@@ -471,6 +471,8 @@ make -j6
 
 ## 六、本地模拟部署
 
+> 结构变更说明（2026-12-11）：`ousif-console`、`ousif-risk-reduction`、`ousif-manifests` 和各适配器仓库已并入 `ousif-connector-core`，`build-local.sh` 已移除。本节及后续构建、部署步骤保留编写时的多仓库历史做法；按当前结构构建和部署，请见 `ousif-connector-core` 根目录的 README 和 `deploy/README.md`。
+
 以下命令在同级仓库父目录执行。首次安装依赖后，先运行测试再启动页面，避免用旧进程结果冒充当前版本。
 
 ```text

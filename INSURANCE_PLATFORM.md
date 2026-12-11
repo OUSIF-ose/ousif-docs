@@ -26,19 +26,19 @@
 
 | 仓库／模块 | 责任 |
 | --- | --- |
-| `ousif-risk-reduction/src/index.js` | 既有风险事件、演示评分、减量措施、模拟保单、范围预核对和报案材料 |
-| `ousif-risk-reduction/src/insurance-platform.js` | 机构、资产、零部件、操作者、运行、检测、维保、服务、产品、合作、导入及联动领域服务 |
-| `ousif-risk-reduction/examples/insurance/` | 12 类 UTF-8 CSV 合成示例、机器可读 `manifest.json` 和中英文使用说明 |
-| `ousif-connector-core/src/insurance-store.js` | 16 张规范化 SQL 投影表、外键、租户主键、索引、计数和记录投影 |
-| `ousif-connector-core/src/store.js` | 同一事务内保存权威领域记录和投影；JSON 快照及恢复后投影重建 |
-| `ousif-connector-core/src/risk-runtime.js` | 开发同级模块与镜像 vendor 模块加载；缺少保险模块时明确失败 |
-| `ousif-connector-core/src/server.js` | 显式 HTTP 路由、聚合 bootstrap、限流、安全头和静态控制台托管 |
-| `ousif-console/src/InsurancePlatform.tsx` | 六个工作区、真实 API 写入、CSV 两阶段导入、单机档案导出和责任人标识 |
+| `ousif-connector-core/packages/risk-reduction/src/index.js` | 既有风险事件、演示评分、减量措施、模拟保单、范围预核对和报案材料 |
+| `ousif-connector-core/packages/risk-reduction/src/insurance-platform.js` | 机构、资产、零部件、操作者、运行、检测、维保、服务、产品、合作、导入及联动领域服务 |
+| `ousif-connector-core/packages/risk-reduction/examples/insurance/` | 12 类 UTF-8 CSV 合成示例、机器可读 `manifest.json` 和中英文使用说明 |
+| `ousif-connector-core/packages/core/src/insurance-store.js` | 16 张规范化 SQL 投影表、外键、租户主键、索引、计数和记录投影 |
+| `ousif-connector-core/packages/core/src/store.js` | 同一事务内保存权威领域记录和投影；JSON 快照及恢复后投影重建 |
+| `ousif-connector-core/packages/core/src/risk-runtime.js` | 通过 npm workspaces 加载 `@ousif/risk-reduction`；缺少保险模块时明确失败 |
+| `ousif-connector-core/packages/core/src/server.js` | 显式 HTTP 路由、聚合 bootstrap、限流、安全头和静态控制台托管 |
+| `ousif-connector-core/apps/console/src/InsurancePlatform.tsx` | 六个工作区、真实 API 写入、CSV 两阶段导入、单机档案导出和责任人标识 |
 | `ousif-protocol-spec/openapi.yaml` | 65 个路径、89 个操作；其中保险平台 23 个路径、37 个操作 |
 | `ousif-protocol-spec/schemas/insurance-platform.schema.json` | 请求字段、枚举、必填项、日期时间、导入限制和安全注释 |
-| `ousif-manifests` | 同源容器打包、双环境 Compose、Nginx 路径和回滚基线 |
+| `ousif-connector-core/Dockerfile`、`ousif-connector-core/deploy/` | 从同一仓库构建镜像、双环境 Compose、Nginx 路径和回滚基线 |
 
-`RiskRuntime` 同时加载 `RiskReductionService` 与 `InsurancePlatformService`。开发环境优先读取同级 `ousif-risk-reduction`；容器读取 `vendor/risk-reduction/`。`build-local.sh` 复制完整 `src/`、逐个执行语法检查，并实际动态导入两个服务类。
+`RiskRuntime` 同时加载 `RiskReductionService` 与 `InsurancePlatformService`。开发环境和容器都通过 npm workspaces 解析 `@ousif/risk-reduction`，使用同一份代码；缺少 `insurance-platform.js` 或服务类导出时，启动即失败。
 
 ## 3. 数据库设计
 
@@ -113,22 +113,21 @@ CSV 导入资源为 `organizations、models、assets、component_models、compon
 
 ## 6. 本地构建
 
-要求 Node.js 24 或更高版本，同级放置核心、控制台、适配器、风险库和部署清单仓库。
+要求 Node.js 24 或更高版本。核心、风险库、适配器、控制台和部署清单都在 `ousif-connector-core` 中；协议校验另需同级的 `ousif-protocol-spec`。
 
 ```bash
-cd ousif-risk-reduction && npm test
-cd ../ousif-connector-core && npm test
-cd ../ousif-console && npm ci && npm run lint && MSYS_NO_PATHCONV=1 VITE_BASE=/ousif-lab/ npm run build
+cd ousif-connector-core && npm ci && npm test && npm run test:adapters
+npm run console:install && npm run console:lint && npm run console:build
+docker build -t ousif-connector:0.9.0-draft.0 .
 cd ../ousif-protocol-spec && npm ci && npm test
-cd ../ousif-manifests && bash build-local.sh
 ```
 
-Linux／macOS 构建控制台时不加 `MSYS_NO_PATHCONV=1`。协议校验需同级 `ousif-connector-core` 以比对真实路由；CI 显式检出经审核的连接器主线。
+镜像中的控制台以 `VITE_BASE=/ousif-lab/` 构建。协议校验需同级 `ousif-connector-core` 以比对真实路由；CI 显式检出经审核的连接器主线。
 
 本地完整预览：
 
 ```bash
-cd ousif-console
+cd ousif-connector-core/apps/console
 npm run dev -- --host 0.0.0.0 --port 7100
 ```
 

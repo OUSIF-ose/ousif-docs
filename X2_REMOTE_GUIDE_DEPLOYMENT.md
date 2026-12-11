@@ -45,6 +45,8 @@ safety.stop（仅软件安全停止语义，不是硬件急停）
 
 ## 3. 本地模拟部署
 
+> 结构变更说明（2026-12-11）：`ousif-console`、`ousif-risk-reduction`、`ousif-manifests` 和各适配器仓库已并入 `ousif-connector-core`，`build-local.sh` 已移除。本节及后续构建、部署步骤保留编写时的多仓库历史做法；按当前结构构建和部署，请见 `ousif-connector-core` 根目录的 README 和 `deploy/README.md`。
+
 ### 3.1 准备与启动
 
 安装 Node.js 24+ 和 npm，将核心、控制台、适配器和清单仓库放在同一父目录：

@@ -28,19 +28,19 @@ Northbound integration serves task systems, operating platforms and participant 
 
 | Repository / module | Responsibility |
 | --- | --- |
-| `ousif-risk-reduction/src/index.js` | Existing risk events, demonstration assessment, mitigation, simulated policies, coverage prechecks and claim-evidence packages |
-| `ousif-risk-reduction/src/insurance-platform.js` | Domain service for organizations, assets, components, operators, observations, inspections, maintenance, service plans, products, partnerships, imports and risk linkage |
-| `ousif-risk-reduction/examples/insurance/` | Twelve synthetic UTF-8 CSV examples, a machine-readable `manifest.json` and bilingual instructions |
-| `ousif-connector-core/src/insurance-store.js` | Sixteen normalized SQL projection tables, tenant-scoped keys, foreign keys, indexes, counts and record projection |
-| `ousif-connector-core/src/store.js` | Authoritative records and projections in the same transaction; JSON snapshots and projection reconstruction after recovery |
-| `ousif-connector-core/src/risk-runtime.js` | Development and vendored-module loading with explicit failure when the insurance module is absent |
-| `ousif-connector-core/src/server.js` | Explicit HTTP routes, aggregated bootstrap, rate limits, security headers and static console hosting |
-| `ousif-console/src/InsurancePlatform.tsx` | Six workspaces, real API writes, two-stage CSV import, asset-dossier export and visible responsible-operator ID |
+| `ousif-connector-core/packages/risk-reduction/src/index.js` | Existing risk events, demonstration assessment, mitigation, simulated policies, coverage prechecks and claim-evidence packages |
+| `ousif-connector-core/packages/risk-reduction/src/insurance-platform.js` | Domain service for organizations, assets, components, operators, observations, inspections, maintenance, service plans, products, partnerships, imports and risk linkage |
+| `ousif-connector-core/packages/risk-reduction/examples/insurance/` | Twelve synthetic UTF-8 CSV examples, a machine-readable `manifest.json` and bilingual instructions |
+| `ousif-connector-core/packages/core/src/insurance-store.js` | Sixteen normalized SQL projection tables, tenant-scoped keys, foreign keys, indexes, counts and record projection |
+| `ousif-connector-core/packages/core/src/store.js` | Authoritative records and projections in the same transaction; JSON snapshots and projection reconstruction after recovery |
+| `ousif-connector-core/packages/core/src/risk-runtime.js` | Loads `@ousif/risk-reduction` through npm workspaces, with explicit failure when the insurance module is absent |
+| `ousif-connector-core/packages/core/src/server.js` | Explicit HTTP routes, aggregated bootstrap, rate limits, security headers and static console hosting |
+| `ousif-connector-core/apps/console/src/InsurancePlatform.tsx` | Six workspaces, real API writes, two-stage CSV import, asset-dossier export and visible responsible-operator ID |
 | `ousif-protocol-spec/openapi.yaml` | 65 paths and 89 operations, including 23 insurance-platform paths and 37 operations |
 | `ousif-protocol-spec/schemas/insurance-platform.schema.json` | Required fields, enumerations, date-time values, import limits and safety notes |
-| `ousif-manifests` | Identical-source container packaging, dual-environment Compose, Nginx path and rollback baseline |
+| `ousif-connector-core/Dockerfile`, `ousif-connector-core/deploy/` | Image build from the same repository, dual-environment Compose, Nginx path and rollback baseline |
 
-`RiskRuntime` loads both `RiskReductionService` and `InsurancePlatformService`. Development uses the sibling risk-reduction repository; images use `vendor/risk-reduction/`. `build-local.sh` copies the complete `src/`, checks every JavaScript module and dynamically imports both service classes.
+`RiskRuntime` loads both `RiskReductionService` and `InsurancePlatformService`. Development and images both resolve `@ousif/risk-reduction` through npm workspaces and use the same code; a missing `insurance-platform.js` or service-class export fails at start-up.
 
 ## 3. Database design
 
@@ -115,22 +115,21 @@ Repeating the same inspection returns the existing `intervention_{inspection_id}
 
 ## 6. Local build
 
-Node.js 24 or later is required. Place the core, console, adapters, risk library and manifests in sibling directories.
+Node.js 24 or later is required. The core, risk library, adapters, console and deployment manifests are all in `ousif-connector-core`; protocol validation also needs `ousif-protocol-spec` beside it.
 
 ```bash
-cd ousif-risk-reduction && npm test
-cd ../ousif-connector-core && npm test
-cd ../ousif-console && npm ci && npm run lint && MSYS_NO_PATHCONV=1 VITE_BASE=/ousif-lab/ npm run build
+cd ousif-connector-core && npm ci && npm test && npm run test:adapters
+npm run console:install && npm run console:lint && npm run console:build
+docker build -t ousif-connector:0.9.0-draft.0 .
 cd ../ousif-protocol-spec && npm ci && npm test
-cd ../ousif-manifests && bash build-local.sh
 ```
 
-Omit `MSYS_NO_PATHCONV=1` on Linux/macOS. Protocol validation requires the sibling connector repository for actual-route comparison; CI explicitly checks out the reviewed connector mainline.
+The console inside the image is built with `VITE_BASE=/ousif-lab/`. Protocol validation requires the sibling connector repository for actual-route comparison; CI explicitly checks out the reviewed connector mainline.
 
 For the complete local preview:
 
 ```bash
-cd ousif-console
+cd ousif-connector-core/apps/console
 npm run dev -- --host 0.0.0.0 --port 7100
 ```
 

@@ -51,7 +51,7 @@
 
 ## 3. 推荐首次演示：十二类数据一次跑通
 
-此流程使用开源库 `ousif-risk-reduction/examples/insurance/` 中的合成 CSV。全部示例合计 18 行：机构 7 行，其余 11 类各 1 行。
+此流程使用开源库 `ousif-connector-core/packages/risk-reduction/examples/insurance/` 中的合成 CSV。全部示例合计 18 行：机构 7 行，其余 11 类各 1 行。
 
 ### 3.1 初始化机构
 
