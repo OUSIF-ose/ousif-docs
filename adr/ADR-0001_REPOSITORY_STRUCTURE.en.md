@@ -7,6 +7,8 @@
 > Date: 2026-12-12
 >
 > Scope: the 17 repositories of the OUSIF-ose organization
+>
+> Revised: 2026-12-12. The implementation merge is checked right before merging and followed by immediate archiving, instead of waiting for an agreed change freeze (see section 5)
 
 ## 1. Context
 
@@ -52,7 +54,7 @@ Keep several repositories and switch to versioned package dependencies: release 
 - The blueprint's 15 repositories remain the target for when the community matures. A component is split out of the single repository, with its own ADR, once it has its own maintainers and release cadence (for example an adapter maintained by a vendor) and its external interface is governed by a specification version.
 - Archived repositories no longer accept commits, issues or pull requests. External links keep working, but the content is no longer updated, so repository links on the organization profile, in the documentation and on the sites must be updated.
 - The specification repository's route comparison and the conformance tests still read the implementation's source code. This is transitional: later, the implementation will validate against a pinned specification version and the conformance tests will become black-box tests.
-- An Owner proposed this decision, and it was adopted through a pull request under the dual-Owner update procedure. Merging the implementation affects repositories maintained by the other Owner, so a change freeze must be agreed with that Owner before the merge, and a review by that Owner is recommended. Once the governance charter takes effect, any change to this decision is made through a new ADR.
+- An Owner proposed this decision, and it was adopted through a pull request under the dual-Owner update procedure, under which a review by the other Owner is optional. The implementation merge does not wait for an agreed change freeze: right before merging, the seven repositories involved are checked for new commits, and right after merging, the six former repositories are archived so that further changes can only go to `ousif-connector-core`. Once the governance charter takes effect, any change to this decision is made through a new ADR.
 
 ## 6. Related pull requests
 
