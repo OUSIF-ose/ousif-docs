@@ -118,6 +118,12 @@ const pairs = [
     zhTerms: ['更新内容', '验证结果', '双环境部署与同源镜像', '审核与同步', '边界与后续', 'Read the complete English translation'],
     enTerms: ['Updates', 'Verification results', 'Dual-environment deployment and identical image', 'Review and synchronization', 'Boundaries and next work', 'working source of truth'],
   },
+  {
+    zh: 'adr/ADR-0001_REPOSITORY_STRUCTURE.md', en: 'adr/ADR-0001_REPOSITORY_STRUCTURE.en.md', sections: 6,
+    shared: ['ADR-0001', '2026-12-12', '2026-12-03', '2026-12-09', '2026-12-11', '4,700', 'npm workspaces', 'git subtree', 'packages/core', 'legacy/phase1', 'packages/risk-reduction', 'adapters/dji-cloud', 'adapters/delivery-workflow', 'adapters/agibot', 'apps/console', '`deploy`', 'ousif-protocol-spec', 'ousif-conformance-suite', 'GitHub Packages', 'ousif-connector-core#2'],
+    zhTerms: ['背景', '决定', '理由', '考虑过但未采用的方案', '后果', '相关 PR', '只归档、不删除', '冻结期', 'Full English version'],
+    enTerms: ['Context', 'Decision', 'Rationale', 'Alternatives considered', 'Consequences', 'Related pull requests', 'archived, never deleted', 'change freeze'],
+  },
 ];
 
 for (const pair of pairs) {
