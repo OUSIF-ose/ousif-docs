@@ -1,0 +1,12 @@
+# Weekly updates of the GitHub Actions used by the workflows; minor and patch updates arrive as one pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: ci
