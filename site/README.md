@@ -9,13 +9,14 @@
 | 设备手册 | [`../devices/`](../devices/README.md)，中英文一起改。网站直接使用这些文件，不另存一份。新型号的手册放进去，会自动出现在“型号手册”里 |
 | 厂商信息表的 Word 版 | 改 `../devices/vendor-form*.md`，再运行 `npm run vendor-form` 重新生成 |
 | 参考实现与部署、一致性测试、版本与路线图、设备智能体、保险、社区、下载 | [`pages/`](pages/) |
-| 首页 | `src/home.mjs`：项目定位、参考架构图、三项成果、能力成熟度、设备接入、路线图和治理 |
+| 首页 | `src/home.mjs`：中文和英文共用一个结构，文字写在文件开头的 `TEXT` 里。从上到下是横幅和参考架构图、常用入口、关键数字、接口规则、三项成果、版本动态、设备生态、接入阶段、能力成熟度、按角色的入口和社区 |
+| 首页的图标和设备图形 | `src/icons.mjs`，全部是页面内的 SVG |
 | 接口页 | 由规范的 `openapi.yaml` 自动生成；中文说明在 `src/api-zh.mjs` |
 | Profile 生成和校验工具 | `src/tool-page.mjs`、`src/profile-tool.mjs`。规则来自规范的 `device-profile.schema.json`；设备类型、接口类型和状态的选项来自 `../devices/profile-guide.md` 和 `../devices/state-fields.md` 的表 |
 | 菜单、页头和页脚 | `src/layout.mjs` |
 | 颜色和排版 | `src/site.css`，颜色按 [品牌说明](../BRAND.md) |
 
-发布新版本后，改 `package.json` 里的 `ousif`：`release` 是版本号，`released` 是发布日期，`evidence` 是这个版本的测试结果，数字抄自发布页上的测试报告。页面上的版本号和数字会一起更新。同时在 `pages/roadmap.md` 的版本表里加一行，并更新 `src/home.mjs` 里的路线图。规范的版本由 `package.json` 里的 `@ousif/protocol-spec` 固定。规范升级后，接口说明有变化的地方会让构建失败，并列出要更新的中文。
+发布新版本后，改 `package.json` 里的 `ousif`：`release` 是版本号，`released` 是发布日期，`evidence` 是这个版本的测试结果，数字抄自发布页上的测试报告。页面上的版本号和数字会一起更新。同时在 `pages/roadmap.md` 的版本表里加一行，并更新 `src/home.mjs` 里 `TEXT` 的 `pill` 和 `releases`：最新版本的名称和要点、“接下来”和“更早的版本”，中文和英文各一份。规范的版本由 `package.json` 里的 `@ousif/protocol-spec` 固定。规范升级后，接口说明有变化的地方会让构建失败，并列出要更新的中文。
 
 ## 在自己电脑上看
 
