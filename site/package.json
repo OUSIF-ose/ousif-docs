@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "ousif": {
-    "release": "0.9.1"
+    "release": "0.10.0"
   },
   "engines": {
     "node": ">=24.0.0"
@@ -15,13 +15,17 @@
     "build": "node build.mjs",
     "check": "node scripts/check.mjs",
     "test": "npm run build && npm run check",
-    "preview": "node scripts/preview.mjs"
+    "preview": "node scripts/preview.mjs",
+    "vendor-form": "node scripts/vendor-form.mjs"
   },
   "dependencies": {
-    "@ousif/protocol-spec": "github:OUSIF-ose/ousif-protocol-spec#160057b",
+    "@ousif/protocol-spec": "github:OUSIF-ose/ousif-protocol-spec#v0.10.0",
     "ajv": "^8.20.0",
     "esbuild": "^0.28.2",
     "markdown-it": "^15.2.1",
     "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "docx": "^9.20.0"
   }
 }

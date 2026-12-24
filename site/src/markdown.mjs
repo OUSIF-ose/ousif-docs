@@ -41,7 +41,7 @@ export function render({ text, file, out, lang, routes }) {
       columns = tokens.slice(index, index + columns).filter((next) => next.type === 'th_open').length;
       // A table with an empty column to write in, such as the test record of a manual.
       heads = tokens.slice(index, index + columns * 3 + 4).filter((next) => next.type === 'inline').slice(0, columns).map(plain);
-      token.meta = { columns, record: columns === 2 && /^(记录|Record)$/.test(heads[1]) };
+      token.meta = { columns, record: columns === 2 && /^(记录|Record)$/.test(heads[1]), answers: columns === 2 && /^(填写|Answer)$/.test(heads[1]) };
       if (token.meta.record) sections.at(-1).record = true;
     } else if (token.type === 'tr_open') {
       cell = 0;
@@ -66,7 +66,7 @@ export function render({ text, file, out, lang, routes }) {
     const open = all.slice(0, index).findLast((token) => token.type === 'heading_open');
     return open.tag === 'h1' ? '</h1>\n' : `<a class="at" href="#${open.meta.id}" aria-label="${t.here}">#</a></${open.tag}>\n`;
   };
-  rules.table_open = (all, index) => `<div class="scroll c${Math.min(all[index].meta.columns, 5)}${all[index].meta.record ? ' record' : ''}"><table>\n`;
+  rules.table_open = (all, index) => `<div class="scroll c${Math.min(all[index].meta.columns, 5)}${all[index].meta.record || all[index].meta.answers ? ' record' : ''}"><table>\n`;
   rules.table_close = () => '</table></div>\n';
   rules.fence = (all, index) => {
     const { content, info } = all[index];

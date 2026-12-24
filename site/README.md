@@ -6,11 +6,12 @@
 
 | 要改什么 | 改哪里 |
 | --- | --- |
-| 设备手册 | [`../devices/`](../devices/README.md)，中英文一起改。网站直接使用这些文件，不另存一份 |
+| 设备手册 | [`../devices/`](../devices/README.md)，中英文一起改。网站直接使用这些文件，不另存一份。新型号的手册放进去，会自动出现在“型号手册”里 |
+| 厂商信息表的 Word 版 | 改 `../devices/vendor-form*.md`，再运行 `npm run vendor-form` 重新生成 |
 | 部署、一致性测试、设备智能体、保险、社区、下载 | [`pages/`](pages/) |
 | 首页 | `src/home.mjs`，首页的连接图在 `src/hub.mjs` |
 | 接口页 | 由规范的 `openapi.yaml` 自动生成；中文说明在 `src/api-zh.mjs` |
-| Profile 生成和校验工具 | `src/tool-page.mjs`、`src/profile-tool.mjs`，规则来自规范的 `device-profile.schema.json` |
+| Profile 生成和校验工具 | `src/tool-page.mjs`、`src/profile-tool.mjs`。规则来自规范的 `device-profile.schema.json`；设备类型、接口类型和状态的选项来自 `../devices/profile-guide.md` 和 `../devices/state-fields.md` 的表 |
 | 菜单、页头和页脚 | `src/layout.mjs` |
 | 颜色和排版 | `src/site.css`，颜色按 [品牌说明](../BRAND.md) |
 

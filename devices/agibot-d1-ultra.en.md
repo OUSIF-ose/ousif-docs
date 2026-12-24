@@ -125,6 +125,7 @@ First finish [Prepare the lab computer](lab-setup.en.md); the connector is runni
 ### 4.1 Install the D1 SDK (deployment engineer)
 
 ```bash
+sudo apt install -y libpython3.10
 sudo install -d -o "$USER" /opt/agibot_D1_Edu-Ultra
 git clone https://github.com/AgibotTech/agibot_D1_Edu-Ultra.git /opt/agibot_D1_Edu-Ultra
 git -C /opt/agibot_D1_Edu-Ultra checkout b5fe0a8
@@ -135,6 +136,8 @@ python3 -c "import mc_sdk_zsl_1_py; print('SDK 可以加载')"
 `b5fe0a8` is the version that this manual was checked against. The SDK has a library for Python 3.10 only, the version that comes with Ubuntu 22.04. The read-only program does not need the SDK to be compiled. The last command prints “SDK 可以加载” (the SDK can be loaded).
 
 ### 4.2 Fill in the configuration and the Profile (together)
+
+Copy the example files as described in section 5 of [Prepare the lab computer](lab-setup.en.md), with the vendor `agibot` and the model `d1-ultra`. The example already has `agibot-d1-ultra` in `interfaces.adapter_id`; do not change it.
 
 | File | Field | Wi-Fi | Cable |
 | --- | --- | --- | --- |
@@ -159,7 +162,7 @@ cd /opt/ousif-connector-core
 python3 adapters/agibot/edge/d1_readonly.py --config /etc/ousif/d1-ultra.json --robot-is-lying-down --once
 ```
 
-It prints a block of state, for example `"battery_percent": 76` and `"control_mode_text": "趴下"` (lying). If it fails, it gives the reason; see section 7.
+It prints a block of state, for example `"battery_percent": 76` and `"control_mode_text": "趴下"` (lying). The last line says “核对：状态字段与通用字段表和 Profile 一致”: the state matches the common fields and the Profile. If it fails, it gives the reason; see section 7.
 
 About 3 seconds after the program ends, the safety lead holds `L2+R2+A` to take control back. When the tail light is blue, try standing up and lying down with the remote controller to make sure that the robot is back to normal.
 
@@ -209,6 +212,8 @@ curl -s -w "\nHTTP %{http_code}\n" -H "X-API-Key: $OUSIF_API_KEY" -H "Content-Ty
 4. Store `~/d1-stage1.jsonl`, the Profile that was used and the test record.
 
 ## 5. State mapping
+
+Names and units are the same for every vendor, see [Common state fields](state-fields.en.md).
 
 | Reported field | Official function | Meaning |
 | --- | --- | --- |

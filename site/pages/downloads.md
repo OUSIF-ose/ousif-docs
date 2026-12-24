@@ -12,11 +12,23 @@
 
 ## 2. 设备接入用的文件
 
+适用于任何厂商的设备：
+
 | 文件 | 用途 |
 | --- | --- |
-| [D1 Ultra 设备 Profile 示例](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/profiles/d1-ultra.device-profile.json) | 复制后修改，或用[生成工具](../../devices/profile-tool.md) |
-| [灵犀 X2 Ultra 设备 Profile 示例](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/profiles/x2-ultra.device-profile.json) | 同上 |
-| [测试记录表：D1 Ultra](../../devices/agibot-d1-ultra.md#s8)、[灵犀 X2](../../devices/agibot-x2.md#s8) | 用浏览器的打印功能打印，或复制到自己的文档 |
+| 厂商信息表：[中文 Word](../../devices/vendor-form.docx)、[英文 Word](../../devices/vendor-form.en.docx) | 接入新厂商、新型号之前，发给厂商填写 |
+| [示例设备的 Profile](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/example/profiles/rover.device-profile.json) | 看格式用；自己的设备用[生成工具](../../devices/profile-tool.md)填写 |
+| [通用状态字段的格式定义](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/device-state.schema.json) | 程序用的 JSON Schema，说明见[通用状态字段](../../devices/state-fields.md) |
+| [型号手册模板](../../devices/model-template.md) | 适配完成后，照它写这个型号的手册 |
+
+已有手册的型号：
+
+| 型号 | Profile 示例 | 测试记录表 |
+| --- | --- | --- |
+| 智元 D1 Ultra | [d1-ultra](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/profiles/d1-ultra.device-profile.json) | [手册第 8 节](../../devices/agibot-d1-ultra.md#s8) |
+| 智元灵犀 X2 | [x2-ultra](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/profiles/x2-ultra.device-profile.json) | [手册第 8 节](../../devices/agibot-x2.md#s8) |
+
+测试记录表可以用浏览器的打印功能打印，或复制到自己的文档。
 
 ## 3. 方案和说明
 

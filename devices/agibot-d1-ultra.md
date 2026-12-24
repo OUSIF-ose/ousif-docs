@@ -123,6 +123,7 @@ sudo cp -p /opt/export/config/sdk_config.yaml.ousif-bak /opt/export/config/sdk_c
 ### 4.1 安装 D1 SDK（部署工程师）
 
 ```bash
+sudo apt install -y libpython3.10
 sudo install -d -o "$USER" /opt/agibot_D1_Edu-Ultra
 git clone https://github.com/AgibotTech/agibot_D1_Edu-Ultra.git /opt/agibot_D1_Edu-Ultra
 git -C /opt/agibot_D1_Edu-Ultra checkout b5fe0a8
@@ -133,6 +134,8 @@ python3 -c "import mc_sdk_zsl_1_py; print('SDK 可以加载')"
 `b5fe0a8` 是本手册核对过的版本。SDK 只提供 Python 3.10 的库，也就是 Ubuntu 22.04 自带的版本；只读程序不需要编译 SDK。
 
 ### 4.2 填配置和 Profile（两人一起）
+
+按[实验室电脑准备](lab-setup.md)第 5 节复制示例文件，厂商写 `agibot`，型号写 `d1-ultra`。`interfaces.adapter_id` 示例里已经写成 `agibot-d1-ultra`，不要改。
 
 | 文件 | 字段 | Wi-Fi | 有线 |
 | --- | --- | --- | --- |
@@ -157,7 +160,7 @@ cd /opt/ousif-connector-core
 python3 adapters/agibot/edge/d1_readonly.py --config /etc/ousif/d1-ultra.json --robot-is-lying-down --once
 ```
 
-正常时会打印一段状态，例如 `"battery_percent": 76`、`"control_mode_text": "趴下"`。出错时会写明原因，对照第 7 节处理。
+正常时会打印一段状态，例如 `"battery_percent": 76`、`"control_mode_text": "趴下"`，最后一行是“核对：状态字段与通用字段表和 Profile 一致”。出错时会写明原因，对照第 7 节处理。
 
 程序结束后等约 3 秒，安全负责人长按 `L2+R2+A` 取回控制权。尾灯变蓝后，用遥控器试一次站立和趴下，确认机器狗恢复正常。
 
@@ -207,6 +210,8 @@ curl -s -w "\nHTTP %{http_code}\n" -H "X-API-Key: $OUSIF_API_KEY" -H "Content-Ty
 4. 保存 `~/d1-stage1.jsonl`、当时用的 Profile 和测试记录。
 
 ## 5. 状态怎么对应
+
+名称和单位对所有厂商相同，见[通用状态字段](state-fields.md)。
 
 | 上报字段 | 官方函数 | 含义 |
 | --- | --- | --- |
