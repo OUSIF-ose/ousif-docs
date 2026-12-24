@@ -6,6 +6,8 @@
 >
 > The speed limits and timeouts in this guide are conservative OUSIF demonstration policies, not official vendor parameters, and do not constitute safety certification.
 >
+> **To connect a physical robot, use the [AgiBot D1 Ultra manual](devices/agibot-d1-ultra.en.md) (2026-12-24).** This guide covers simulated teleoperation as of 0.7.0 and is kept for reference; the statement that every vendor function is `null` has been replaced by the official interface mapping in the manual.
+>
 > This is the full English translation of [`D1_ULTRA_TELEOP_DEPLOYMENT.md`](D1_ULTRA_TELEOP_DEPLOYMENT.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.
 
 ## 1. Delivery scope and non-negotiable boundaries

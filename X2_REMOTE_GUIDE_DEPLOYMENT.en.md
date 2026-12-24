@@ -6,6 +6,8 @@
 >
 > This guide does not provide a high-frequency joystick, joint, velocity or torque control, and does not describe a software stop as a hardware emergency stop.
 >
+> **To connect a physical robot, use the [Lingxi X2 manual](devices/agibot-x2.en.md) (2026-12-24).** This guide covers simulated guidance as of 0.7.0 and is kept for reference. Correction: the HTTP JSON RPC described here has no basis in the official AimDK 1.1.0 documentation; the official interfaces are ROS 2 services and topics.
+>
 > This is the full English translation of [`X2_REMOTE_GUIDE_DEPLOYMENT.md`](X2_REMOTE_GUIDE_DEPLOYMENT.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.
 
 ## 1. Technical approach
