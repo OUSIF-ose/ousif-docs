@@ -2,7 +2,18 @@
 
 > 开放式无人系统接口标准体系的技术文档、标准修订、工程证据和社区治理入口。
 
-## 快速入口
+## 从这里开始
+
+| 我要做的事 | 看这里 |
+|---|---|
+| 把一台真机接进来（硬件工程师、部署工程师） | [设备接入手册](devices/README.md)：[D1 Ultra](devices/agibot-d1-ultra.md)、[灵犀 X2](devices/agibot-x2.md)、[设备 Profile 填写指南](devices/profile-guide.md)、[接入新型号](devices/new-device.md) |
+| 部署连接器 | [ousif-connector-core/deploy](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/deploy/README.md) |
+| 调用接口 | [ousif-protocol-spec](https://github.com/OUSIF-ose/ousif-protocol-spec)：OpenAPI、AsyncAPI、设备 Profile 格式和示例 |
+| 检查自己的实现是否符合规范 | [ousif-conformance-suite](https://github.com/OUSIF-ose/ousif-conformance-suite) |
+| 修改网站 https://ousif.usys.fun/new/ | [site/README.md](site/README.md) |
+| 参与社区 | [社区治理说明](COMMUNITY.md)、[贡献指南](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) |
+
+## 全部文档
 
 | 文档 | 用途 |
 |---|---|
@@ -41,9 +52,9 @@
 | [CR-012 Topic 迁移评审包](CR-012_TOPIC_MIGRATION.md) | 映射规则、迁移样例、参考实现、正负向测试、灰度与回退原则 |
 | [CR-012 Topic Migration — English](CR-012_TOPIC_MIGRATION.en.md) | Full English translation of the CR-012 engineering review package |
 | [中英文内容覆盖与后续翻译清单](BILINGUAL_COVERAGE.md) | 双语现状、优先级、控制台与 API 国际化建议 |
-| [D1 Ultra 机器狗接口与远遥部署指南](D1_ULTRA_TELEOP_DEPLOYMENT.md) | HighLevel 边界、20 Hz 心跳、双环境模拟部署、实机门禁与回滚 |
+| [D1 Ultra 机器狗接口与远遥部署指南](D1_ULTRA_TELEOP_DEPLOYMENT.md) | 0.7.0 时期的模拟远遥部署，保留作参考；接真机请看[设备接入手册](devices/README.md) |
 | [D1 Ultra Guide — English](D1_ULTRA_TELEOP_DEPLOYMENT.en.md) | Full English translation of the D1 interface and teleoperation deployment guide |
-| [灵犀 X2 接口与远程导览部署指南](X2_REMOTE_GUIDE_DEPLOYMENT.md) | 低频 RPC、导览／讲解、双环境模拟部署、现场接管与回滚 |
+| [灵犀 X2 接口与远程导览部署指南](X2_REMOTE_GUIDE_DEPLOYMENT.md) | 0.7.0 时期的模拟导览部署，保留作参考；接真机请看[设备接入手册](devices/README.md) |
 | [Lingxi X2 Guide — English](X2_REMOTE_GUIDE_DEPLOYMENT.en.md) | Full English translation of the X2 interface and remote-guide deployment guide |
 | [站点与仓库对齐清单](SITE_ALIGNMENT.md) | 两个既有站点的定位和待优化项 |
 | [Phase 1 历史模拟器](LIBRARY_OVERVIEW.md) | 早期 Python 参考代码及其非生产边界 |
@@ -79,7 +90,7 @@
 
 ## 双语同步检查
 
-D1、X2 部署指南、社区治理、标准立项报告、蓝本对齐记录和 CR-012 评审包的中英文文件必须成对修改。`scripts/check-bilingual.mjs` 检查双向链接、版本号、网络参数、接口动作、章节覆盖和关键安全语义。后续翻译优先级见[中英文内容覆盖与后续翻译清单](BILINGUAL_COVERAGE.md)。提交前运行：
+设备接入手册、D1 与 X2 部署指南、社区治理、标准立项报告、蓝本对齐记录和 CR-012 评审包的中英文文件必须成对修改。`scripts/check-devices.mjs` 检查 `devices/` 里两种语言的章节、表格和命令是否一致，以及相对链接是否有效。`scripts/check-bilingual.mjs` 检查双向链接、版本号、网络参数、接口动作、章节覆盖和关键安全语义。后续翻译优先级见[中英文内容覆盖与后续翻译清单](BILINGUAL_COVERAGE.md)。提交前运行：
 
 ```bash
 npm test
@@ -89,7 +100,7 @@ npm test
 
 ## 许可与镜像
 
-文档默认采用 CC BY 4.0；代码以各仓库 LICENSE 为准。GitHub 主站为 [OUSIF-ose](https://github.com/OUSIF-ose)，Gitee 国内镜像为 [ousif](https://gitee.com/ousif)。同步采用非强制推送，分叉时保留双方历史并人工处理。
+文档默认采用 CC BY 4.0；`site/` 里的代码采用 Apache-2.0；其他代码以各仓库 LICENSE 为准。GitHub 主站为 [OUSIF-ose](https://github.com/OUSIF-ose)，Gitee 国内镜像为 [ousif](https://gitee.com/ousif)。同步采用非强制推送，分叉时保留双方历史并人工处理。
 
 <!-- OUSIF-ENGLISH-SECTION -->
 ## English
@@ -97,6 +108,8 @@ npm test
 > English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
 
 **Scope:** Documentation, standard revision records, engineering evidence and community governance entry point for OUSIF.
+
+**Start here:** [device integration manuals](devices/README.en.md) for connecting physical devices ([D1 Ultra](devices/agibot-d1-ultra.en.md), [Lingxi X2](devices/agibot-x2.en.md), [Device Profile guide](devices/profile-guide.en.md), [new models](devices/new-device.en.md)).
 
 **Quick map:** [0.9.0-draft.0 insurance-platform release notes](RELEASE_0.9.0-draft.0.en.md), [insurance standards working drafts](standards/insurance/README.en.md), [insurance architecture and deployment](INSURANCE_PLATFORM.en.md), [participant guide](INSURANCE_PARTICIPANT_GUIDE.en.md), [public insurance/service research](INSURANCE_RESEARCH_2026-12-09.en.md), [2027 standards meeting-review package](standards/2027/README.en.md), [2026-12-07 standards-drafting progress](progress/2026-12-07.md), [0.8.0-draft.0 authorization and risk-reduction release notes](RELEASE_0.8.0-draft.0.en.md), [CR-015 authorization, offline coordination and risk-reduction candidate](AUTHORIZATION_RISK_REDUCTION.en.md), [draft.5 Device Profile and onboarding release notes](RELEASE_0.7.0-draft.5.en.md), [CR-014 Device Profile and onboarding specification](DEVICE_PROFILE_ONBOARDING.en.md), [Chinese X2 / D1 V1.2 deployment and circus-operation field manual](X2_D1_CIRCUS_DEMO_MANUAL_V1.2.md), [official-document review and validation record](VENDOR_DOC_REVIEW_2026-12-07.md), [V1.1 archived manual](X2_D1_CIRCUS_DEMO_MANUAL.md), [draft.4 homepage branding and deployment release notes](RELEASE_0.7.0-draft.4.en.md), [brand and ownership guide](BRAND.en.md), [revised-blueprint alignment](BLUEPRINT_ALIGNMENT_2026-12-05.en.md), [CR-012 topic-migration package](CR-012_TOPIC_MIGRATION.en.md), [community overview](COMMUNITY_OVERVIEW.md), [community governance](COMMUNITY.en.md), [technology trends](TECHNOLOGY_TRENDS_2026.md), [standard review proposal](STANDARD_REVIEW_2026-12-04.en.md), [D1 Ultra deployment guide](D1_ULTRA_TELEOP_DEPLOYMENT.en.md), [X2 remote guide deployment guide](X2_REMOTE_GUIDE_DEPLOYMENT.en.md), [site alignment checklist](SITE_ALIGNMENT.md), [Phase 1 history](LIBRARY_OVERVIEW.md), [reporting mechanism](REPORTING.md), the [2026-12-06 engineering and branding progress report](progress/2026-12-06.md), release notes in the repository root and progress reports under `progress/`.
 **Engineering entries:** [connector core](https://github.com/OUSIF-ose/ousif-connector-core), [protocol spec](https://github.com/OUSIF-ose/ousif-protocol-spec), [console](https://github.com/OUSIF-ose/ousif-connector-core/tree/main/apps/console), [deployment](https://github.com/OUSIF-ose/ousif-connector-core/tree/main/deploy), [conformance suite](https://github.com/OUSIF-ose/ousif-conformance-suite). Reference site: https://152.136.39.242/ousif/ ; industry demo: http://43.136.64.97/ .

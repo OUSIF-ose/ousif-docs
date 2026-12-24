@@ -1,0 +1,75 @@
+// Builds the portal into dist/. Sources: ../devices (manuals), pages/, src/ and openapi.yaml of the pinned specification.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import * as esbuild from 'esbuild';
+import YAML from 'yaml';
+import { apiPage } from './src/api.mjs';
+import { home, homeEn } from './src/home.mjs';
+import { DOCS, documentBody, shell } from './src/layout.mjs';
+import { render } from './src/markdown.mjs';
+import { toolPage } from './src/tool-page.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const repository = path.resolve(here, '..');
+const dist = path.join(here, 'dist');
+const read = (file) => fs.readFileSync(path.join(repository, file), 'utf8');
+const specification = path.dirname(createRequire(import.meta.url).resolve('@ousif/protocol-spec/package.json'));
+const { ousif } = JSON.parse(fs.readFileSync(path.join(here, 'package.json'), 'utf8'));
+const specified = (file) => fs.readFileSync(path.join(specification, file), 'utf8');
+
+// label: name in the list of pages; file: source in this repository; twin: the same page in the other language
+const manual = (name, zh, en) => [
+  { lang: 'zh', label: zh, file: `devices/${name === 'index' ? 'README' : name}.md`, out: `devices/${name}.html`, twin: `en/devices/${name}.html`, section: 'devices/index.html' },
+  { lang: 'en', label: en, file: `devices/${name === 'index' ? 'README' : name}.en.md`, out: `en/devices/${name}.html`, twin: `devices/${name}.html`, section: 'en/devices/index.html' },
+];
+const manuals = [
+  manual('index', '总览', 'Overview'), manual('lab-setup', '实验室电脑准备', 'Prepare the lab computer'), manual('profile-guide', '设备 Profile 填写指南', 'Device Profile guide'),
+  manual('agibot-d1-ultra', '智元 D1 Ultra', 'AgiBot D1 Ultra'), manual('agibot-x2', '智元灵犀 X2', 'AgiBot Lingxi X2'), manual('new-device', '接入新型号', 'Adapt a new model'),
+];
+const openapi = YAML.parse(specified('openapi.yaml'));
+// Numbers that change with a release: {{release}} in package.json, the others from the specification.
+const facts = { release: ousif.release, operations: Object.values(openapi.paths).flatMap((item) => Object.keys(item)).filter((method) => ['get', 'post', 'put', 'patch', 'delete'].includes(method)).length, groups: openapi.tags.length };
+const fill = (text) => text.replace(/\{\{(\w+)\}\}/g, (_, name) => { if (!(name in facts)) throw new Error(`Unknown value {{${name}}}`); return facts[name]; });
+const tool = { lang: 'zh', label: '生成和校验 Profile', file: 'devices/profile-tool.md', out: 'devices/profile-tool.html', section: 'devices/index.html', make: toolPage, scripts: ['profile-tool.js'], description: '在浏览器里生成设备 Profile 和边缘代理配置，或校验已有的文件。' };
+const page = (name, label) => ({ lang: 'zh', label, file: `site/pages/${name}.md`, out: `${name}.html`, section: `${name}.html` });
+const api = { lang: 'zh', label: '接口', file: 'site/pages/api.html', out: 'api.html', section: 'api.html', make: () => apiPage({ '': openapi, 'schemas/insurance-platform.schema.json': JSON.parse(specified('schemas/insurance-platform.schema.json')) }), description: 'OUSIF 连接器的全部 HTTP 操作、参数、请求字段和返回码。' };
+const zh = manuals.map(([item]) => item);
+zh.splice(3, 0, tool);
+const groups = {
+  zh: [['接入设备', zh], ['平台', [page('deploy', '部署连接器'), api, page('conformance', '一致性测试')]], ['扩展', [page('agents', '设备智能体'), page('insurance', '保险中台')]], ['社区', [page('community', '参与社区'), page('downloads', '下载')]]],
+  en: [['Connect a device', manuals.map(([, item]) => item)]],
+};
+const pages = Object.values(groups).flat().flatMap(([, items]) => items);
+const routes = Object.fromEntries(pages.map((item) => [item.file, item.out]));
+
+fs.rmSync(dist, { recursive: true, force: true });
+const write = (file, text) => { fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true }); fs.writeFileSync(path.join(dist, file), text); };
+const index = [];
+
+for (const item of pages) {
+  const { lang, out, twin, section } = item;
+  const { html, toc, sections } = item.make ? item.make(out) : render({ text: item.file.startsWith('site/') ? fill(read(item.file)) : read(item.file), file: item.file, out, lang, routes });
+  const order = groups[lang].flatMap(([, items]) => items);
+  const at = order.indexOf(item);
+  const title = sections[0].title;
+  const first = sections.find((part) => part.text)?.text ?? '';
+  const source = item.make ? null : `${DOCS}/${item.file}`;
+  write(out, shell({
+    out, lang, twin, section, scripts: item.scripts, title: `${title} | OUSIF`, description: item.description ?? first.slice(0, 150),
+    body: documentBody({ out, lang, html, toc, source, groups: groups[lang], pager: [order[at - 1], order[at + 1]] }),
+  }));
+  for (const part of sections) index.push({ l: lang, p: title, h: part.title, u: `${out}${part.level === 1 ? '' : `#${part.id}`}`, x: part.text.slice(0, 1200) });
+}
+write('index.html', shell({ out: 'index.html', twin: 'en/index.html', title: 'OUSIF 开放无人系统接口', description: '不同厂家的机器人、无人机和无人车，用同一种方式接入。设备接入手册、连接器、接口规范和一致性测试。', body: fill(home('index.html')) }));
+write('en/index.html', shell({ out: 'en/index.html', lang: 'en', twin: 'index.html', title: 'OUSIF open interfaces for unmanned systems', description: 'One way to connect robots, drones and vehicles from different makers: device manuals, connector, specification and conformance tests.', body: fill(homeEn('en/index.html')) }));
+
+write('site/search.js', `self.OUSIF_INDEX = ${JSON.stringify(index)};\n`);
+for (const name of ['site.css', 'site.js']) fs.copyFileSync(path.join(here, 'src', name), path.join(dist, 'site', name));
+for (const [from, to] of [['ousif-logo.png', 'logo.png'], ['ousif-mark.png', 'mark.png'], ['usys-research-logo.png', 'usys.png']]) fs.copyFileSync(path.join(repository, 'assets/brand', from), path.join(dist, 'site', to));
+await esbuild.build({ entryPoints: [path.join(here, 'src/profile-tool.mjs')], outfile: path.join(dist, 'site/profile-tool.js'), bundle: true, format: 'iife', target: 'es2022', charset: 'utf8', minify: true, legalComments: 'eof', logLevel: 'warning' });
+
+const files = fs.readdirSync(dist, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
+const size = files.reduce((sum, entry) => sum + fs.statSync(path.join(entry.parentPath, entry.name)).size, 0);
+console.log(`Built ${pages.length + 2} pages, ${files.length} files, ${(size / 1024).toFixed(0)} KB, ${index.length} search entries.`);

@@ -17,3 +17,5 @@ This license is offered with no warranties. Full legal code: https://creativecom
 Attribution: OUSIF Community - https://github.com/OUSIF-ose/ousif-docs
 
 Note: Code snippets and configuration files embedded in the documentation are licensed under Apache-2.0 unless stated otherwise.
+
+The source code of the website in site/ is licensed under Apache-2.0; see site/LICENSE. The device manuals and pages it renders are documentation under CC BY 4.0.

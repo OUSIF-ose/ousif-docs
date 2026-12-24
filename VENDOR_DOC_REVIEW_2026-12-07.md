@@ -93,3 +93,15 @@
 ## English scope note
 
 This Chinese review record tracks 20 documentation corrections against 15 official Agibot sources. The V1.2 field manual corrects the three X2 startup procedures, asynchronous mode-migration readiness, container development paths, D1 SDK host-versus-dog addressing, read-only acceptance, controller handover and high-dynamic-action restrictions. It preserves the V1.1 originals and the simulated 9-stage, 18-task S4 scenario. Public demonstrations remain simulation-only with no live-device connection. The full English field manual and a full translation of this review record remain pending; English identifiers and safety boundaries must not be changed during translation.
+
+## 补充更正（2026-12-24）
+
+编写[设备接入手册](devices/README.md)时，用官方 SDK 仓库（提交 `b5fe0a8`）的头文件和动态库再次核对，发现以下问题：
+
+| 位置 | 问题 | 正确写法 |
+| --- | --- | --- |
+| R-14，V1.2 手册第 401、899 行附近 | 沿用了官方手册的笔误 `checkConnection()` | `checkConnect()` |
+| R-20，V1.2 手册第 161、403、895 行附近 | 沿用了官方手册的笔误 `standUP()`，并写成“官方拼写” | `standUp()` |
+| X2 的低频 RPC | V1.2 手册和部署指南假设 X2 提供 HTTP JSON RPC，AimDK 1.1.0 官方文档里没有找到依据 | ROS 2 服务和话题 |
+
+V1.2 手册的正文和 DOCX 有登记的 SHA-256，因此不修改原文；接入真机以设备接入手册为准。

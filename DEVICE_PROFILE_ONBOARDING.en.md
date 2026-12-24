@@ -6,6 +6,8 @@
 >
 > Reference implementation: `0.7.0-draft.5`. The public environment provides simulated integration only and makes no live-device compatibility, production-safety or certification claim.
 >
+> To fill in the Profile of a physical device, use the [Device Profile guide](devices/profile-guide.en.md). Since specification 0.10.0 a Profile can describe a physical device under read-only test (`TEST_UNTRUSTED`), which did not exist when this document was written.
+>
 > This is the full English translation of [`DEVICE_PROFILE_ONBOARDING.md`](DEVICE_PROFILE_ONBOARDING.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.
 
 ## 1. Purpose and scope
