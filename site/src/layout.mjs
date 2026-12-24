@@ -12,9 +12,9 @@ export const DOCS = `${ORG}/ousif-docs/blob/main`;
 
 const UI = {
   zh: {
-    html: 'zh-CN', brand: 'OUSIF 开放无人系统接口', skip: '跳到正文', menu: '菜单', search: '搜索', none: '没有找到。换个词试试，例如“网线”“电量”“409”。', toc: '本页内容',
-    copy: '复制', copied: '已复制', copyFailed: '请手动选中复制', edit: '在 GitHub 上修改这一页', other: 'English', previous: '上一篇', next: '下一篇', here: '本节链接', pages: '全部页面',
-    nav: [['接入设备', 'devices/index.html'], ['部署', 'deploy.html'], ['接口', 'api.html'], ['一致性测试', 'conformance.html'], ['设备智能体', 'agents.html'], ['保险', 'insurance.html'], ['社区', 'community.html'], ['下载', 'downloads.html']],
+    html: 'zh-CN', brand: 'OUSIF 开放无人系统接口', skip: '跳到正文', menu: '菜单', search: '搜索', none: '未找到相关内容。可尝试其他关键词，例如“网线”“电量”“409”。', toc: '本页内容',
+    copy: '复制', copied: '已复制', copyFailed: '请手动选中复制', edit: '在 GitHub 上编辑本页', other: 'English', previous: '上一篇', next: '下一篇', here: '本节链接', pages: '全部页面',
+    nav: [['接口规范', 'api.html'], ['参考实现', 'deploy.html'], ['一致性测试', 'conformance.html'], ['设备接入', 'devices/index.html'], ['路线图', 'roadmap.html'], ['社区', 'community.html'], ['下载', 'downloads.html']],
     owner: '深圳市中安无人系统研究院发起并统筹', legal: 'Copyright © 2026 USYS Research. 代码采用 Apache-2.0，文档采用 CC BY 4.0。',
     status: '本站不构成设备兼容、产品认证或保险承诺。真机目前只读接入，连接器不发送指令。',
     links: [['GitHub 主站', ORG], ['Gitee 镜像', 'https://gitee.com/ousif'], ['模拟演示控制台', 'http://43.136.64.97/ousif-lab/']],

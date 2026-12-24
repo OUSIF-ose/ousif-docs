@@ -1,10 +1,10 @@
 # 一致性测试
 
-> 检查一个连接器实现是否符合 OUSIF 规范。测试只通过 HTTP 接口进行，不看实现的源码，所以任何语言写的实现都能测。
+> 一致性测试检验一个连接器实现是否符合 OUSIF 规范。测试仅通过 HTTP 接口进行，不依赖实现的源代码，因此与实现所用的语言无关。
 
-## 1. 测什么
+## 1. 测试范围
 
-[ousif-conformance-suite](https://github.com/OUSIF-ose/ousif-conformance-suite) `{{release}}` 对应规范 `{{release}}`，共 32 条用例：
+[ousif-conformance-suite](https://github.com/OUSIF-ose/ousif-conformance-suite) `{{release}}` 对应规范 `{{release}}`，共 {{cases}} 条用例：
 
 | 用例 | 内容 |
 | --- | --- |
@@ -13,7 +13,7 @@
 | `OUSIF-NEG-001`–`020` | 必须被拒绝的操作，例如没有租约就下发控制动作。其中 2 条要等南向传输规范确定后才能测 |
 | `OUSIF-NEG-021`–`023` | 真机的只读边界：对真机的指令（包括软件停止）和控制租约必须被拒绝，真机不能重新登记成模拟设备 |
 
-## 2. 怎么运行
+## 2. 运行方法
 
 先启动被测的连接器，再执行：
 
@@ -31,7 +31,7 @@ node run-all.mjs --target http://127.0.0.1:8080
 
 结果写在 `reports/conformance-report.md`，列出每条用例的结果、请求证据和覆盖率。有用例失败时，命令的退出码不是 0。
 
-## 3. 结果说明什么
+## 3. 结果的含义
 
 | 证据等级 | 意思 |
 | --- | --- |
@@ -43,6 +43,12 @@ node run-all.mjs --target http://127.0.0.1:8080
 
 一致性测试只产生 `SIMULATED` 等级的证据。通过测试不等于产品认证、厂商兼容或真机安全验收。
 
-## 4. 每个版本的结果
+## 4. 各版本的测试结果
 
-参考实现每次发布前都要跑完全部用例，其中真机边界的用例对另一个允许登记真机的实例运行。报告附在[连接器的发布页](https://github.com/OUSIF-ose/ousif-connector-core/releases)。
+参考实现每次发布前运行全部用例，其中真机边界的用例对另一个允许登记真机的实例运行。报告附在[参考实现的发布页](https://github.com/OUSIF-ose/ousif-connector-core/releases)。
+
+| 版本 | 通过 | 失败 | 暂不适用 | 规范缺口 |
+| --- | --- | --- | --- | --- |
+| v{{release}} | {{passed}} | {{failed}} | {{skipped}} | 0 |
+
+功能用例目前调用规范 {{operations}} 个操作中的 {{functional}} 个，通用请求检查调用 {{shared}} 个。扩大功能用例的覆盖范围是 v0.11.0 的工作项，见[版本与路线图](roadmap.md)。

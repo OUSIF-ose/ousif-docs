@@ -35,20 +35,22 @@ const models = fs.readdirSync(path.join(repository, 'devices')).filter((name) =>
   return manual(name.slice(0, -3), title(`devices/${name}`).replace(/\s*接入手册$/, ''), title(`devices/${name.slice(0, -3)}.en.md`).replace(/ manual$/, ''));
 });
 const openapi = YAML.parse(specified('openapi.yaml'));
-// Numbers that change with a release: {{release}} in package.json, the others from the specification.
-const facts = { release: ousif.release, operations: Object.values(openapi.paths).flatMap((item) => Object.keys(item)).filter((method) => ['get', 'post', 'put', 'patch', 'delete'].includes(method)).length, groups: openapi.tags.length };
+// Numbers that change with a release. From package.json: {{release}}, {{released}} and the test results of that release ({{tests}}, {{cases}},
+// {{passed}}, {{failed}}, {{skipped}}, {{functional}}, {{shared}}); copy them from the reports on the release pages. The others come from the specification.
+const facts = { release: ousif.release, released: ousif.released, ...ousif.evidence, operations: Object.values(openapi.paths).flatMap((item) => Object.keys(item)).filter((method) => ['get', 'post', 'put', 'patch', 'delete'].includes(method)).length, groups: openapi.tags.length };
 const fill = (text) => text.replace(/\{\{(\w+)\}\}/g, (_, name) => { if (!(name in facts)) throw new Error(`Unknown value {{${name}}}`); return facts[name]; });
 const tool = { lang: 'zh', label: '生成和校验 Profile', file: 'devices/profile-tool.md', out: 'devices/profile-tool.html', section: 'devices/index.html', make: (out) => toolPage(out, read), scripts: ['profile-tool.js'], description: '在浏览器里生成设备 Profile 和边缘代理配置，或校验已有的文件。' };
-const page = (name, label) => ({ lang: 'zh', label, file: `site/pages/${name}.md`, out: `${name}.html`, section: `${name}.html` });
-const api = { lang: 'zh', label: '接口', file: 'site/pages/api.html', out: 'api.html', section: 'api.html', make: () => apiPage({ '': openapi, 'schemas/insurance-platform.schema.json': JSON.parse(specified('schemas/insurance-platform.schema.json')) }), description: 'OUSIF 连接器的全部 HTTP 操作、参数、请求字段和返回码。' };
+const page = (name, label, section = `${name}.html`) => ({ lang: 'zh', label, file: `site/pages/${name}.md`, out: `${name}.html`, section });
+const api = { lang: 'zh', label: '接口文档', file: 'site/pages/api.html', out: 'api.html', section: 'api.html', make: () => apiPage({ '': openapi, 'schemas/insurance-platform.schema.json': JSON.parse(specified('schemas/insurance-platform.schema.json')) }), description: 'OUSIF 连接器的全部 HTTP 操作、参数、请求字段和返回码。' };
 const [zh, en] = [0, 1].map((language) => (list) => list.map((pair) => pair[language]));
 const groups = {
-  zh: [['接入设备', [...zh(general), tool]], ['型号手册', zh(models)], ['适配新厂商', zh(adapting)], ['平台', [page('deploy', '部署连接器'), api, page('conformance', '一致性测试')]], ['扩展', [page('agents', '设备智能体'), page('insurance', '保险中台')]], ['社区', [page('community', '参与社区'), page('downloads', '下载')]]],
+  zh: [['设备接入', [...zh(general), tool]], ['型号手册', zh(models)], ['适配新厂商', zh(adapting)], ['规范与实现', [api, page('deploy', '参考实现与部署'), page('conformance', '一致性测试')]], ['扩展方向', [page('agents', '设备智能体'), page('insurance', '保险中台')]], ['社区', [page('roadmap', '版本与路线图'), page('community', '参与社区'), page('downloads', '下载')]]],
   en: [['Connect a device', en(general)], ['Models', en(models)], ['Adapt a new vendor', en(adapting)]],
 };
 const pages = Object.values(groups).flat().flatMap(([, items]) => items);
 const downloads = fs.readdirSync(path.join(repository, 'devices')).filter((name) => name.endsWith('.docx')).map((name) => `devices/${name}`);
-const routes = Object.fromEntries([...pages.map((item) => [item.file, item.out]), ...downloads.map((file) => [file, file])]);
+// The home page has no Markdown source; pages link to it as index.html.
+const routes = Object.fromEntries([...pages.map((item) => [item.file, item.out]), ...downloads.map((file) => [file, file]), ['site/pages/index.html', 'index.html']]);
 
 fs.rmSync(dist, { recursive: true, force: true });
 const write = (file, text) => { fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true }); fs.writeFileSync(path.join(dist, file), text); };
@@ -68,8 +70,8 @@ for (const item of pages) {
   }));
   for (const part of sections) index.push({ l: lang, p: title, h: part.title, u: `${out}${part.level === 1 ? '' : `#${part.id}`}`, x: part.text.slice(0, 1200) });
 }
-write('index.html', shell({ out: 'index.html', twin: 'en/index.html', title: 'OUSIF 开放无人系统接口', description: '不同厂家的机器人、无人机和无人车，用同一种方式接入。设备接入手册、连接器、接口规范和一致性测试。', body: fill(home('index.html')) }));
-write('en/index.html', shell({ out: 'en/index.html', lang: 'en', twin: 'index.html', title: 'OUSIF open interfaces for unmanned systems', description: 'One way to connect robots, drones and vehicles from different makers: device manuals, connector, specification and conformance tests.', body: fill(homeEn('en/index.html')) }));
+write('index.html', shell({ out: 'index.html', twin: 'en/index.html', title: 'OUSIF 开放无人系统接口', description: 'OUSIF 是面向无人机、机器人和无人车的开放接口标准，由接口规范、参考实现和一致性测试三部分组成。', body: fill(home('index.html')) }));
+write('en/index.html', shell({ out: 'en/index.html', lang: 'en', twin: 'index.html', title: 'OUSIF open interfaces for unmanned systems', description: 'OUSIF is an open interface standard for drones, robots and unmanned vehicles: a specification, a reference implementation and a conformance suite.', body: fill(homeEn('en/index.html')) }));
 
 write('site/search.js', `self.OUSIF_INDEX = ${JSON.stringify(index)};\n`);
 for (const name of ['site.css', 'site.js']) fs.copyFileSync(path.join(here, 'src', name), path.join(dist, 'site', name));

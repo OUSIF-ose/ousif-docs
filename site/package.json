@@ -6,7 +6,17 @@
   "license": "Apache-2.0",
   "type": "module",
   "ousif": {
-    "release": "0.10.0"
+    "release": "0.10.0",
+    "released": "2026-12-24",
+    "evidence": {
+      "tests": 172,
+      "cases": 32,
+      "passed": 30,
+      "failed": 0,
+      "skipped": 2,
+      "functional": 13,
+      "shared": 88
+    }
   },
   "engines": {
     "node": ">=24.0.0"
