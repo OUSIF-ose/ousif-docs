@@ -43,7 +43,7 @@ for (const name of names) {
 const plain = (text) => text.replace(/[`*]/g, '').replace(/\\\|/g, '|').trim();
 const tableRows = (text) => text.split('\n').filter((line) => /^\s*\|/.test(line)).map((line) => line.trim().slice(1, -1).split(/(?<!\\)\|/).map(plain)).filter((cells) => !cells.every((cell) => /^-+$/.test(cell)));
 
-/** The text of a Word file: finds word/document.xml in the ZIP directory and strips the tags. */
+/** The text of a Word file: finds word/document.xml in the ZIP directory and joins its text elements. */
 function wordText(file) {
   const zip = fs.readFileSync(file);
   for (let at = zip.readUInt32LE(zip.lastIndexOf('PK\x05\x06') + 16); zip.readUInt32LE(at) === 0x02014b50; at += 46 + zip.readUInt16LE(at + 28) + zip.readUInt16LE(at + 30) + zip.readUInt16LE(at + 32)) {
@@ -51,7 +51,7 @@ function wordText(file) {
     const local = zip.readUInt32LE(at + 42);
     const start = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28);
     const xml = zlib.inflateRawSync(zip.subarray(start, start + zip.readUInt32LE(at + 20))).toString('utf8');
-    return xml.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    return [...xml.matchAll(/<w:t(?: [^>]*)?>([^<]*)<\/w:t>/g)].map(([, text]) => text).join('').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   }
   return '';
 }
