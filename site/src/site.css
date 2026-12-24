@@ -269,7 +269,7 @@ td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); vertical-a
 .foot nav ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; } .foot nav a { color: var(--text); text-decoration: none; overflow-wrap: anywhere; } .foot nav a:hover { color: var(--teal-ink); text-decoration: underline; }
 .foot-bar { background: var(--navy); color: #c5cce8; font-size: 13.5px; } .foot-bar div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; max-width: 1360px; margin: 0 auto; padding: 16px 24px; } .foot-bar p { margin: 0; }
 
-@media (max-width: 1240px) { .nav a { padding: 10px 8px; } .search { width: 150px; } .source { padding: 0 12px; } .eco { grid-template-columns: repeat(3, minmax(0, 1fr)); } .entries a { padding: 22px 16px; gap: 2px 12px; } .entries .hex { width: 46px; height: 46px; } .entries b { font-size: 17px; } }
+@media (max-width: 1240px) { .nav a { padding: 10px 8px; } .search { width: 150px; } .source { padding: 0 12px; } .eco { grid-template-columns: repeat(3, minmax(0, 1fr)); } .eco li.join { grid-column: span 2; } .entries a { padding: 22px 16px; gap: 2px 12px; } .entries .hex { width: 46px; height: 46px; } .entries b { font-size: 17px; } }
 @media (max-width: 1180px) { .doc { grid-template-columns: 220px minmax(0, 1fr); gap: 36px; } .toc { display: none; } }
 @media (max-width: 1040px) {
   .menu { display: block; } .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; padding: 8px 16px 16px; background: #fff; border-bottom: 1px solid var(--line); } .nav.open { display: flex; } .nav a { padding: 12px; } .top-in { gap: 12px; } .search { margin-left: auto; }
@@ -286,7 +286,7 @@ td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); vertical-a
   .hero { padding-bottom: 96px; } .hub { padding: 16px 14px; } .hub-core ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hub-devices .hex { width: 54px; height: 54px; } .hub-devices li, .hub-platforms li { font-size: 13.5px; } .hub-link span { font-size: 12.5px; } .hub-link b { display: block; margin: 0; } .hub-link { height: 78px; }
   .entries { margin-top: -56px; } .entries ul { grid-template-columns: minmax(0, 1fr); } .entries li + li { border-left: 0; } .entries li:last-child { grid-column: auto; } .entries a { padding: 16px 18px; }
   .figures dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .figures dl div:nth-child(4) { border-left: 1px solid var(--line); padding-left: 22px; } .figures dl div:nth-child(odd) { border-left: 0; padding-left: 0; }
-  .eco, .refs, .roles { grid-template-columns: minmax(0, 1fr); } .roles { gap: 28px 0; } .roles li { padding: 0; border-left: 0; } .lattice li { padding: 24px 20px; } .latest { padding: 28px 22px; } .trio > section { padding: 24px 20px 20px; }
+  .eco, .refs, .roles { grid-template-columns: minmax(0, 1fr); } .eco li.join { grid-column: auto; } .roles { gap: 28px 0; } .roles li { padding: 0; border-left: 0; } .lattice li { padding: 24px 20px; } .latest { padding: 28px 22px; } .trio > section { padding: 24px 20px 20px; }
   .fields { grid-template-columns: minmax(0, 1fr); } .states i { flex-basis: 100%; } .op > div { padding-left: 0; } .op summary { grid-template-columns: 62px minmax(0, 1fr); }
   .foot-in { grid-template-columns: minmax(0, 1fr); padding-left: 16px; padding-right: 16px; } .foot-bar div { padding-left: 16px; padding-right: 16px; }
   /* Tables with three or more columns become one block per row; every cell shows the name of its column. */
