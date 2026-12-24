@@ -104,7 +104,7 @@ ros2 topic echo --once --qos-reliability best_effort /aima/hal/pmu/state
 
 ### 4.3 填配置和 Profile（两人一起）
 
-`/etc/ousif/x2-ultra.json` 一般不用改。`/etc/ousif/x2-ultra.device-profile.json` 按[设备 Profile 填写指南](profile-guide.md)填写并校验。X2 EDU 要改这几项：
+按[实验室电脑准备](lab-setup.md)第 5 节复制示例文件，厂商写 `agibot`，型号写 `x2-ultra`。`/etc/ousif/x2-ultra.json` 一般不用改。`/etc/ousif/x2-ultra.device-profile.json` 按[设备 Profile 填写指南](profile-guide.md)填写并校验；`interfaces.adapter_id` 示例里已经写成 `agibot-aimrt`，不要改。X2 EDU 要改这几项：
 
 | 字段 | X2 Ultra | X2 EDU |
 | --- | --- | --- |
@@ -119,7 +119,7 @@ cd /opt/ousif-connector-core
 python3 adapters/agibot/edge/x2_readonly.py --config /etc/ousif/x2-ultra.json --once
 ```
 
-正常时会打印 `battery_percent`、`battery_temperature_c`、`system_mode`、`system_status` 和 `alert_codes`。
+正常时会打印 `battery_percent`、`battery_temperature_c`、`system_mode`、`system_status` 和 `alert_codes`。最后会提示 `battery_voltage_v` 没有写进 Profile：电压的单位还没有在真机上核对，所以没有声明，可以忽略。
 
 如果出现 `unread_fields`，说明这台机器人的消息字段与官方文档不同。程序不会猜，只会列出读不到的字段。请执行下面的命令，把结果连同固件版本[提 Issue](https://github.com/OUSIF-ose/ousif-docs/issues/new)：
 
@@ -145,7 +145,7 @@ python3 adapters/agibot/edge/x2_readonly.py --config /etc/ousif/x2-ultra.json --
 | 检查 | 做法 | 应该看到 |
 | --- | --- | --- |
 | 电量 | 对比控制台和厂商 APP 显示的电量 | 相差不超过 5 个百分点 |
-| 系统模式 | 看 `~/x2-stage1.jsonl` 最后一行的 `system_mode`、`system_status` | 与 APP 显示的当前状态一致；静止时为 `IN_READY` |
+| 系统模式 | 看控制台“真机状态”里的整机模式和整机状态 | 与 APP 显示的当前状态一致；静止时整机状态为 `IN_READY` |
 | 断线 | 拔掉网线，等 20 秒，再插回去 | 程序提示超过 5 秒没有收到状态，控制台变成“离线”；插回后恢复“在线”。1 分钟内没有恢复，就停止程序、重新运行，并记下来 |
 | 停止指令 | 另开一个终端执行下面的命令 | 显示 `HTTP 409`，机器人没有任何动作 |
 
@@ -178,6 +178,8 @@ journalctl -u ousif-edge-x2 -f
 D1 没有开机自动运行的示例，这是故意的：它一连接就会夺走遥控器的控制权，必须由现场人员手动启动。
 
 ## 5. 状态怎么对应
+
+名称和单位对所有厂商相同，见[通用状态字段](state-fields.md)。
 
 | 上报字段 | 官方话题和字段 | 含义 |
 | --- | --- | --- |

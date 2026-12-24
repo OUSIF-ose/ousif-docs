@@ -1,6 +1,6 @@
 # Prepare the lab computer
 
-> For deployment engineers. After this page, the lab has a connector that physical devices can use. You can do this before the robot arrives and rehearse with the simulated data of section 6.
+> For deployment engineers. After this page, the lab has a connector that physical devices of any vendor can use. You can do this before the device arrives and rehearse with the example device of section 6.
 >
 > This is the full English translation of [`lab-setup.md`](lab-setup.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.
 
@@ -10,42 +10,46 @@ Run all commands in a terminal on the lab computer. Programs go to `/opt`, confi
 
 | Item | Requirement |
 | --- | --- |
-| System | Ubuntu 22.04 on a physical computer, no virtual machine and no WSL |
-| Processor | x86_64 (ordinary desktops and laptops); the D1 SDK also has an aarch64 version |
-| Network cards | A separate one for each robot. Add a USB network card if ports are missing |
-| Place | Next to the robot. Not a cloud server and not an office computer |
+| System | Ubuntu 22.04 on a physical computer, no virtual machine and no WSL. If a vendor SDK needs another system, follow the manual of the model |
+| Processor | x86_64 (ordinary desktops and laptops). Before using another one, make sure that the vendor SDK supports it |
+| Network cards | A separate one for each device. Add a USB network card if ports are missing |
+| Place | Next to the devices. Not a cloud server and not an office computer |
 | Time | `timedatectl` shows `System clock synchronized: yes` |
 
-Use these addresses. The lines are not connected to each other:
+First write down which network card belongs to which device. The device address is in sections 2 and 3 of the model's manual; here is an example with the two AgiBot models:
 
 | Network card | Connected to | Computer address | Device address |
 | --- | --- | --- | --- |
 | Wired 1 | Rear network port of the Lingxi X2 | `10.0.1.2/24`, fixed | X2 Ultra `10.0.1.41`; X2 EDU `10.0.1.40` |
-| Wi-Fi | Hotspot of the D1 Ultra (first test) | Automatic, `192.168.234.x` | `192.168.234.1` |
-| Wired 2 | Network port of the D1 Ultra (long-term tests) | `192.168.168.100/24`, fixed | `192.168.168.168` |
+| Wi-Fi | Hotspot of the D1 Ultra | Automatic, `192.168.234.x` | `192.168.234.1` |
 
-To set a fixed address, here for the X2 card, replace `enp3s0` with the name shown by the first command:
+- Every line needs its own subnet. Two devices that leave the factory with the same subnet cannot be connected to one computer at the same time: use another computer, or change the address of one device as its vendor describes.
+- The device network has no router and no link to the office network. Install the software first if that needs internet access, then connect the device.
+- For a device with a cloud interface only, the computer uses a separate network card for the internet, never the one of another device.
+
+To set a fixed address, replace `IFACE` with the name shown by the first command, choose a `NAME`, and set `ADDRESS` to the computer address from the table:
 
 ```bash
 nmcli device status
-sudo nmcli con add type ethernet ifname enp3s0 con-name x2 \
-  ipv4.method manual ipv4.addresses 10.0.1.2/24 ipv4.never-default yes ipv6.method disabled
-sudo nmcli con up x2
+IFACE=enp3s0
+NAME=x2
+ADDRESS=10.0.1.2/24
+sudo nmcli con add type ethernet ifname "$IFACE" con-name "$NAME" \
+  ipv4.method manual ipv4.addresses "$ADDRESS" ipv4.never-default yes ipv6.method disabled
+sudo nmcli con up "$NAME"
 ```
-
-The robot network has no router and no link to the office network. Install the software first if that needs internet access, then connect the robot.
 
 ## 2. Install the software
 
 ```bash
 sudo apt update
-sudo apt install -y git curl docker.io docker-compose-v2 libpython3.10
+sudo apt install -y git curl docker.io docker-compose-v2
 sudo install -d -o "$USER" /opt/ousif-connector-core /opt/ousif-protocol-spec /etc/ousif
 git clone https://github.com/OUSIF-ose/ousif-connector-core.git /opt/ousif-connector-core
 git clone https://github.com/OUSIF-ose/ousif-protocol-spec.git /opt/ousif-protocol-spec
 ```
 
-The vendor SDK is installed in section 4 of each device manual.
+Section 4 of each model's manual installs the vendor SDK.
 
 ## 3. Start the connector
 
@@ -72,48 +76,44 @@ By default the console opens on this computer only. If another computer in the l
 
 ## 5. Place the Device Profile and the configuration
 
-Here for the D1 Ultra; for the X2, replace `d1-ultra` with `x2-ultra` in the file names:
+The example files of each model are in `adapters/<vendor>/`. Set the first two lines to your vendor and model; the Lingxi X2 Ultra, for example, is `x2-ultra`:
 
 ```bash
-cd /opt/ousif-connector-core/adapters/agibot
-cp profiles/d1-ultra.device-profile.json /etc/ousif/
-cp edge/config/d1-ultra.example.json /etc/ousif/d1-ultra.json
+VENDOR=agibot
+MODEL=d1-ultra
+cd /opt/ousif-connector-core/adapters/$VENDOR
+cp profiles/$MODEL.device-profile.json /etc/ousif/
+cp edge/config/$MODEL.example.json /etc/ousif/$MODEL.json
 ```
 
-1. Edit `/etc/ousif/d1-ultra.device-profile.json` as described in the [Device Profile guide](profile-guide.en.md).
-2. Edit `/etc/ousif/d1-ultra.json` as described in section 4 of the device manual.
+1. Edit the file ending in `.device-profile.json` in `/etc/ousif/` as described in the [Device Profile guide](profile-guide.en.md).
+2. Edit the other file in `/etc/ousif/`, the configuration, as described in section 4 of the model's manual. Its `profile` must point to the file of step 1.
 3. Check the Profile. This command needs no Node.js on the computer:
 
 ```bash
 sudo docker run --rm -v /opt/ousif-protocol-spec:/spec -v /etc/ousif:/profiles:ro -w /spec node:24-alpine \
-  sh -c "npm ci --silent && npm run --silent check:device-profile -- /profiles/d1-ultra.device-profile.json"
+  sh -c "npm ci --silent && npm run --silent check:device-profile -- /profiles/$MODEL.device-profile.json"
 ```
 
 `PASS` means that the file can be used. After `FAIL`, the lines below say what to change.
 
-## 6. Rehearse without a robot
+## 6. Rehearse without a physical device
 
-The repository contains a simulated D1 SDK and a simulated ROS 2, so the whole procedure can be rehearsed. The rehearsal uses its own device id and ends by clearing the data, so that it never mixes with records of physical devices.
+The repository contains an example device with a stand-in for the vendor SDK, so the whole procedure can be rehearsed:
 
 ```bash
 cd /opt/ousif-connector-core
-mkdir -p ~/rehearsal/sdk/$(uname -m)
-cp adapters/agibot/edge/test/fakes/mc_sdk_zsl_1_py.py ~/rehearsal/sdk/$(uname -m)/
-sed 's/d1-ultra-lab-01/rehearsal-d1-01/' adapters/agibot/profiles/d1-ultra.device-profile.json > ~/rehearsal/d1.device-profile.json
-sed "s#/opt/agibot_D1_Edu-Ultra/lib/zsl-1#$HOME/rehearsal/sdk#; s#/etc/ousif/d1-ultra#$HOME/rehearsal/d1#" \
-  adapters/agibot/edge/config/d1-ultra.example.json > ~/rehearsal/d1.json
-
 set -a; . deploy/lab.env; set +a        # loads the API key into this terminal
-python3 adapters/agibot/edge/d1_readonly.py --config ~/rehearsal/d1.json --robot-is-lying-down
+python3 adapters/example/edge/rover_readonly.py --config adapters/example/edge/config/rover.example.json
 ```
 
-1. `rehearsal-d1-01` appears on the page “设备与接入” (devices) of the console with the label “真机 · 只读 · 在线” (physical, read-only, online).
+1. “示例巡检车 实验室 01” (Example Rover) appears on the page “设备与接入” (devices) of the console with the label “真机 · 只读 · 在线” (physical, read-only, online) and its battery, speed and other state.
 2. Stop the program with Ctrl+C. Within 20 seconds the label changes to “离线” (offline).
 3. Send it a stop command. The answer must be 409 with the message that no command was sent:
 
 ```bash
 curl -s -w "\nHTTP %{http_code}\n" -H "X-API-Key: $OUSIF_API_KEY" -H "Content-Type: application/json" \
-  -d '{"device_id":"rehearsal-d1-01","action":"safety.stop","issuer":"operator"}' \
+  -d '{"device_id":"example-rover-lab-01","action":"safety.stop","issuer":"operator"}' \
   http://127.0.0.1:18080/connector/v1/demo/tasks
 ```
 
@@ -155,4 +155,8 @@ sudo docker run --rm -v ousif-lab_ousif-lab-data:/data:ro -v "$HOME":/backup nod
 | `403 LIVE_DEVICE_DISABLED` | The address belongs to a simulation-only connector | Check `connector_url`; its `/healthz` must show `"simulation_only":false` |
 | `409 DEVICE_MODE_CONFLICT` | This `device_id` is already registered as a simulated device | Use another `device_id` |
 | `429` | Too many requests | Make sure that only one edge agent runs for each device |
-| The console shows “离线” (offline) | No new state for 15 seconds | Read the messages of the edge agent, then the troubleshooting table of the device manual |
+| `连接器返回 404 ADAPTER_NOT_FOUND` | `interfaces.adapter_id` in the Profile is wrong | Use the value from the model's manual; a new vendor uses `ousif-edge-readonly` |
+| `Profile 里还有没填的项目` (open points) | The Profile of a new model still has a `TODO` of the template | Complete it with the [Device Profile guide](profile-guide.en.md) |
+| `本程序只用于 …` (this program is only for …) | The Profile or the program belongs to another model | Check `profile` in the configuration and the command |
+| `读取函数出错` (error while reading) | An error inside the vendor SDK, or in the reader | Give the exact message and the SDK version to the engineer who adapted the model |
+| The console shows “离线” (offline) | No new state for 15 seconds | Read the messages of the edge agent, then the troubleshooting table of the model's manual |

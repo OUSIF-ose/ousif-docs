@@ -1,6 +1,6 @@
 # 实验室电脑准备
 
-> 写给部署工程师。做完这一页，实验室里就有一台可以接真机的连接器。机器人还没到也可以先做，并用第 6 节的假数据演练一遍。
+> 写给部署工程师。做完这一页，实验室里就有一台可以接真机的连接器，任何厂商的设备都用它。设备还没到也可以先做，并用第 6 节的示例设备演练一遍。
 
 命令都在实验室电脑的终端里执行。程序装在 `/opt`，配置放在 `/etc/ousif`。
 
@@ -8,42 +8,46 @@
 
 | 项目 | 要求 |
 | --- | --- |
-| 系统 | Ubuntu 22.04，装在实体机上，不用虚拟机或 WSL |
-| 处理器 | x86_64（一般的台式机、笔记本）；D1 的 SDK 也提供 aarch64 版本 |
-| 网卡 | 每台机器人单独用一块网卡。网口不够时加 USB 网卡 |
-| 位置 | 放在机器人旁边。不用云服务器，也不用日常办公电脑 |
+| 系统 | Ubuntu 22.04，装在实体机上，不用虚拟机或 WSL。厂商 SDK 要求别的系统时，以型号手册为准 |
+| 处理器 | x86_64（一般的台式机、笔记本）。用其他处理器之前，先确认厂商 SDK 支持 |
+| 网卡 | 每台设备单独用一块网卡。网口不够时加 USB 网卡 |
+| 位置 | 放在设备旁边。不用云服务器，也不用日常办公电脑 |
 | 时间 | `timedatectl` 显示 `System clock synchronized: yes` |
 
-地址按下表分配，各条线路互不相通：
+先列一张表，写清每块网卡接哪台设备。设备地址从型号手册第 2、3 节查，下面是智元两款的例子：
 
 | 网卡 | 接到 | 电脑地址 | 设备地址 |
 | --- | --- | --- | --- |
 | 有线 1 | 灵犀 X2 背部网口 | `10.0.1.2/24`，固定 | X2 Ultra `10.0.1.41`；X2 EDU `10.0.1.40` |
-| Wi-Fi | D1 Ultra 的热点（第一次测试用） | 自动获取 `192.168.234.x` | `192.168.234.1` |
-| 有线 2 | D1 Ultra 网口（长期测试用） | `192.168.168.100/24`，固定 | `192.168.168.168` |
+| Wi-Fi | D1 Ultra 的热点 | 自动获取 `192.168.234.x` | `192.168.234.1` |
 
-设置固定地址，以接 X2 的网卡为例。`enp3s0` 换成第一条命令显示的网卡名：
+- 各条线路要在不同的网段。两台设备出厂就是同一个网段时，不能同时接在一台电脑上：换一台电脑，或按厂商的方法改掉其中一台的地址。
+- 设备的网络不接路由器，也不接办公网。安装软件需要上网时，先装好再接设备。
+- 只有云端接口的设备，电脑另外用一块网卡上网，不要和设备共用。
+
+给网卡设置固定地址。`IFACE` 换成第一条命令显示的网卡名，`NAME` 自己起，`ADDRESS` 是表里的电脑地址：
 
 ```bash
 nmcli device status
-sudo nmcli con add type ethernet ifname enp3s0 con-name x2 \
-  ipv4.method manual ipv4.addresses 10.0.1.2/24 ipv4.never-default yes ipv6.method disabled
-sudo nmcli con up x2
+IFACE=enp3s0
+NAME=x2
+ADDRESS=10.0.1.2/24
+sudo nmcli con add type ethernet ifname "$IFACE" con-name "$NAME" \
+  ipv4.method manual ipv4.addresses "$ADDRESS" ipv4.never-default yes ipv6.method disabled
+sudo nmcli con up "$NAME"
 ```
-
-机器人的网络不接路由器，也不接办公网。安装软件需要上网时，先装好再接机器人。
 
 ## 2. 安装软件
 
 ```bash
 sudo apt update
-sudo apt install -y git curl docker.io docker-compose-v2 libpython3.10
+sudo apt install -y git curl docker.io docker-compose-v2
 sudo install -d -o "$USER" /opt/ousif-connector-core /opt/ousif-protocol-spec /etc/ousif
 git clone https://github.com/OUSIF-ose/ousif-connector-core.git /opt/ousif-connector-core
 git clone https://github.com/OUSIF-ose/ousif-protocol-spec.git /opt/ousif-protocol-spec
 ```
 
-厂商 SDK 在各设备手册的第 4 节安装。
+厂商 SDK 按各型号手册的第 4 节安装。
 
 ## 3. 启动连接器
 
@@ -70,48 +74,44 @@ curl --fail http://127.0.0.1:18080/healthz
 
 ## 5. 放好设备 Profile 和配置
 
-以 D1 Ultra 为例，X2 把文件名里的 `d1-ultra` 换成 `x2-ultra`：
+每个型号的示例文件在 `adapters/<厂商>/` 下。前两行换成你的厂商和型号，例如灵犀 X2 Ultra 的型号写 `x2-ultra`：
 
 ```bash
-cd /opt/ousif-connector-core/adapters/agibot
-cp profiles/d1-ultra.device-profile.json /etc/ousif/
-cp edge/config/d1-ultra.example.json /etc/ousif/d1-ultra.json
+VENDOR=agibot
+MODEL=d1-ultra
+cd /opt/ousif-connector-core/adapters/$VENDOR
+cp profiles/$MODEL.device-profile.json /etc/ousif/
+cp edge/config/$MODEL.example.json /etc/ousif/$MODEL.json
 ```
 
-1. 按[设备 Profile 填写指南](profile-guide.md)修改 `/etc/ousif/d1-ultra.device-profile.json`。
-2. 按设备手册第 4 节修改 `/etc/ousif/d1-ultra.json`。
+1. 按[设备 Profile 填写指南](profile-guide.md)修改 `/etc/ousif/` 里的 `型号.device-profile.json`。
+2. 按型号手册第 4 节修改 `/etc/ousif/` 里的 `型号.json`。其中的 `profile` 要指向上一步的文件。
 3. 校验 Profile。这条命令不需要在电脑上安装 Node.js：
 
 ```bash
 sudo docker run --rm -v /opt/ousif-protocol-spec:/spec -v /etc/ousif:/profiles:ro -w /spec node:24-alpine \
-  sh -c "npm ci --silent && npm run --silent check:device-profile -- /profiles/d1-ultra.device-profile.json"
+  sh -c "npm ci --silent && npm run --silent check:device-profile -- /profiles/$MODEL.device-profile.json"
 ```
 
 显示 `PASS` 就可以用；显示 `FAIL` 时，下面会写明改哪一项。
 
-## 6. 没有机器人时先演练
+## 6. 没有真机时先演练
 
-仓库里带有模拟的 D1 SDK 和 ROS 2，可以先把整个过程走一遍。演练用单独的设备编号，做完清空数据，避免和真机记录混在一起。
+仓库里有一台示例设备，自带模拟的 SDK，可以先把整个过程走一遍：
 
 ```bash
 cd /opt/ousif-connector-core
-mkdir -p ~/rehearsal/sdk/$(uname -m)
-cp adapters/agibot/edge/test/fakes/mc_sdk_zsl_1_py.py ~/rehearsal/sdk/$(uname -m)/
-sed 's/d1-ultra-lab-01/rehearsal-d1-01/' adapters/agibot/profiles/d1-ultra.device-profile.json > ~/rehearsal/d1.device-profile.json
-sed "s#/opt/agibot_D1_Edu-Ultra/lib/zsl-1#$HOME/rehearsal/sdk#; s#/etc/ousif/d1-ultra#$HOME/rehearsal/d1#" \
-  adapters/agibot/edge/config/d1-ultra.example.json > ~/rehearsal/d1.json
-
 set -a; . deploy/lab.env; set +a        # 把访问密钥读进当前终端
-python3 adapters/agibot/edge/d1_readonly.py --config ~/rehearsal/d1.json --robot-is-lying-down
+python3 adapters/example/edge/rover_readonly.py --config adapters/example/edge/config/rover.example.json
 ```
 
-1. 控制台“设备与接入”页出现 `rehearsal-d1-01`，标签是“真机 · 只读 · 在线”。
+1. 控制台“设备与接入”页出现“示例巡检车 实验室 01”，标签是“真机 · 只读 · 在线”，下面列出电量、速度等状态。
 2. 按 Ctrl+C 停止程序，20 秒内标签变成“离线”。
 3. 向它发停止指令，应返回 409，提示没有发送任何指令：
 
 ```bash
 curl -s -w "\nHTTP %{http_code}\n" -H "X-API-Key: $OUSIF_API_KEY" -H "Content-Type: application/json" \
-  -d '{"device_id":"rehearsal-d1-01","action":"safety.stop","issuer":"operator"}' \
+  -d '{"device_id":"example-rover-lab-01","action":"safety.stop","issuer":"operator"}' \
   http://127.0.0.1:18080/connector/v1/demo/tasks
 ```
 
@@ -153,7 +153,11 @@ sudo docker run --rm -v ousif-lab_ousif-lab-data:/data:ro -v "$HOME":/backup nod
 | `连接器返回 403 LIVE_DEVICE_DISABLED` | 连到了模拟环境的连接器 | 核对 `connector_url`；它的 `/healthz` 应显示 `"simulation_only":false` |
 | `连接器返回 409 DEVICE_MODE_CONFLICT` | 这个 `device_id` 已经登记为模拟设备 | 换一个 `device_id` |
 | `连接器返回 429` | 请求太多 | 确认同一台设备只运行了一个边缘代理 |
-| 控制台显示“离线” | 15 秒没有收到新状态 | 看边缘代理终端里的提示，再查设备手册的排查表 |
+| `连接器返回 404 ADAPTER_NOT_FOUND` | Profile 里的 `interfaces.adapter_id` 写错了 | 改成型号手册写明的值；新厂商写 `ousif-edge-readonly` |
+| `Profile 里还有没填的项目` | 新型号的 Profile 还留着模板里的 `TODO` | 按[设备 Profile 填写指南](profile-guide.md)填完 |
+| `本程序只用于 …` | 用了另一个型号的 Profile 或程序 | 核对配置里的 `profile` 和启动命令 |
+| `读取函数出错` | 厂商 SDK 内部报错，或读取程序有问题 | 把提示原文连同 SDK 版本交给做适配的工程师 |
+| 控制台显示“离线” | 15 秒没有收到新状态 | 看边缘代理终端里的提示，再查型号手册的排查表 |
 
 <!-- OUSIF-ENGLISH-SECTION -->
 ## Full English version

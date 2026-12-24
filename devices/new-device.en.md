@@ -1,106 +1,119 @@
-# Adapt a new model
+# Connect a new vendor or model
 
-> For engineers who adapt a new device, device vendors included. The first goal is read-only access; actions are added later, one by one.
+> For the engineers who adapt a device, including those of the device vendor. The goal is read-only access first; actions follow one by one later.
+>
+> The code of the connector does not change. A model needs one reader class and a few files filled in. The examples below use the vendor `acme` and the model `r2`.
 >
 > This is the full English translation of [`new-device.md`](new-device.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.
 
-Five things have to be delivered: an interface binding, an edge agent, an adapter declaration, an example Device Profile and a device manual. The D1 Ultra and the Lingxi X2 are complete examples.
+## 1. What you deliver
 
-## 1. Ask the vendor first
+| Deliverable | Purpose | How |
+| --- | --- | --- |
+| Vendor form | Interfaces, connection and stop methods of the vendor | Section 2 |
+| Interface binding | Which vendor interface provides each state and action | Section 4 |
+| Reader | Reads the state from the vendor interface and converts it to the common units | Section 5 |
+| Example Device Profile and configuration | The starting point for every device of the model | Section 6 |
+| Manual of the model | Wiring, first connection, troubleshooting and test record | Section 8 |
 
-If there is no answer, write "not confirmed". Do not guess.
+## 2. Ask the vendor
 
-| Question | Why it matters |
-| --- | --- |
-| Exact model and hardware version; how to read the firmware version | Interfaces may differ between versions |
-| Name, version, supported systems and languages, and license of the SDK | Decides what the edge agent is written in and whether it can be published |
-| Interfaces for reading the state: functions or topics, fields, units, rates, coordinate system | The main content of the binding |
-| **Does reading the state change who controls the device?** What does the device do on connecting and disconnecting? | The D1 takes control away from the remote controller as soon as something connects. Such a device must be in a safe posture first |
-| How to stop it on site: remote controller, app, hardware emergency stop; its posture after an emergency stop | Goes into the Profile and section 1 of the manual |
-| What the device does by itself on a low battery, network loss or the end of the SDK program | Decides the safety distance and posture for tests |
-| Addresses and ports; settings to change on the device; are they overwritten by a firmware upgrade? | Goes into the wiring steps |
-| Interfaces for actions: required state, return codes, how completion is confirmed, whether they can be cancelled | For later test stages |
+Send the [vendor form](vendor-form.en.md) to the vendor. When it comes back, look at two answers first, because they decide how the reader is written:
 
-## 2. Write the interface binding
+- **Does the remote controller lose control as soon as a program connects?** If so, the device must be in a safe posture first, and the program starts only after a person on site confirms it. The AgiBot D1 Ultra is such a device.
+- **What does the device do after the program ends or the network fails?** If it falls over, rolls away or falls down, prepare the area and the protection before the first test.
 
-Put it in `ousif-connector-core/adapters/<vendor>/bindings/<model>.binding.json`; see the [binding of the D1](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/bindings/d1-highlevel.binding.json). Every entry gives:
+## 3. Create the files
 
-- the OUSIF field or action, and the vendor's function, topic or service;
-- unit, coordinate system, range and rate;
-- the state required before it, and the meaning of the return codes;
-- the source: document, section and version;
-- the status: `documented` (checked against documents only), `verified` (checked on a physical device) or `null` (no such interface).
+This needs Node.js 24 and Python 3.10 or later on your development computer, and no physical device:
 
-If the vendor's manual and header files differ, use what can really be called and note the misprint.
-
-## 3. Write the edge agent
-
-The shared part exists: [`ousif_edge.py`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/edge/ousif_edge.py) reads the configuration, registers the device, reports at intervals, and handles disconnections and exit codes. A new device needs only one reader class:
-
-```python
-#!/usr/bin/env python3
-"""Read-only edge agent for the Example Robot."""
-import sys
-
-from ousif_edge import ConfigError, DeviceLost, main
-
-
-class Reader:
-    source = "example-robot-sdk"  # stored with every sample: which interface the data came from
-
-    def __init__(self, config: dict):
-        self.settings = config["example"]
-        self.robot = None
-
-    def connect(self) -> None:
-        try:
-            import example_sdk
-        except ImportError as error:
-            raise ConfigError(f"cannot load the vendor SDK: {error}") from None
-        self.robot = example_sdk.connect(self.settings["robot_ip"], timeout=10)
-        if self.robot is None:
-            raise DeviceLost("no connection; check the cable and robot_ip")
-
-    def read(self) -> dict:
-        if not self.robot.is_connected():
-            raise DeviceLost("the connection was lost")
-        return {"battery_percent": int(self.robot.battery()), "warnings": []}
-
-    def close(self) -> None:
-        if self.robot is not None:
-            self.robot.disconnect()
-
-
-if __name__ == "__main__":
-    sys.exit(main("example-robot", Reader, "Read-only edge agent for the Example Robot: reports state, sends no motion"))
+```bash
+git clone https://github.com/OUSIF-ose/ousif-connector-core.git
+cd ousif-connector-core
+npm install
+npm run new-adapter -- acme r2
 ```
 
-Four rules:
+The vendor is written in lower-case letters and digits; the model may also contain hyphens, such as `scout-pro`. For a further model of the same vendor, run the command again with the other model. All files are in `adapters/acme/`:
 
-1. Call read functions only. Like the D1 agent, wrap the SDK object in a shell that allows the read functions and raises an error for every other call.
-2. Raise `DeviceLost` when nothing can be read. Never return old values, and never use 0 instead.
-3. Field names carry the unit, for example `body_velocity_m_s`. Convert units and coordinates as the binding says.
-4. If connecting changes who controls the device, require a confirmation that has to be typed, like `--robot-is-lying-down` for the D1.
+| File | Content |
+| --- | --- |
+| `bindings/r2.binding.json` | Interface binding |
+| `edge/r2_readonly.py` | Reader |
+| `edge/config/r2.example.json` | Edge agent configuration |
+| `edge/fake_sdk/acme_sdk.py` | Stands in for the vendor SDK in the tests |
+| `edge/test/test_r2.py` | Tests of the reader |
+| `profiles/r2.device-profile.json` | Device Profile |
 
-## 4. Add the adapter declaration
+They run at once with the stand-in for the SDK:
 
-The connector identifies the kind of device by `adapter_id`, so an adapter file with that name is needed. For a read-only device it declares only the name, the capabilities and `live: false`; see [`dji-cloud`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/dji-cloud/src/index.js). Then add it to `OUSIF_ADAPTER_PATHS` in the root `Dockerfile` and to the list in `deploy/smoke-adapters.mjs`.
+```bash
+python3 adapters/acme/edge/r2_readonly.py --config adapters/acme/edge/config/r2.example.json --once
+```
 
-## 5. Write the example Device Profile
+Everything you have to fill in is marked `TODO`; `grep -rn TODO adapters/acme` lists it. Until all of it is done, the tests fail and no physical device can be registered.
 
-Copy the closest example, then change and check it with the [Device Profile guide](profile-guide.en.md). The names in `capabilities.properties` must be the field names that the edge agent reports.
+## 4. Write the interface binding
 
-## 6. Test
+Open `bindings/r2.binding.json` and enter the answers from section 4 of the vendor form. The format is checked by [`binding.schema.json`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/binding.schema.json). The main points:
 
-1. Write a fake SDK that returns fixed data; see [`edge/test/fakes`](https://github.com/OUSIF-ose/ousif-connector-core/tree/main/adapters/agibot/edge/test/fakes).
-2. Test at least: normal reading, no connection, loss of the connection while reading, empty data, SDK not installed, missing configuration field.
-3. Run everything against a real connector process: register, report, online, disconnect, and a stop command that returns 409.
-4. Run `npm test` in the root of the connector repository; everything must pass.
+- `state` has one entry per state: the name of the [common state field](state-fields.en.md), the vendor interface, the unit and the conversion.
+- `connection.takes_control` is `true` if the remote controller loses control when a program connects.
+- `status` is `documented-not-verified-on-robot` as long as only the documents were checked. It becomes `verified-on-robot` only after every entry was verified on the physical device.
+- `actions` are for later; the stop and the basic actions are enough for now. If the vendor has no interface for one, write `null` for the interface and `no-equivalent` for the status.
+- Give the source: which document, section and version. If the manual and the real interface differ, follow what can really be called, and note the mistake.
 
-## 7. Write the device manual
+## 5. Write the reader
 
-Copy the [D1 manual](agibot-d1-ultra.en.md) and keep its nine sections: things to remember, quick facts, checks and wiring for the hardware engineer, first read-only connection, state mapping, action mapping, troubleshooting, test record, official documents. Say at the top what has not been verified on a physical device.
+Open `edge/r2_readonly.py`. The shared part takes care of registration, reports and recovery; you only change `connect()` and `read()`:
 
-## 8. Submit
+| Vendor interface | What `connect()` does | What `read()` does | Example |
+| --- | --- | --- | --- |
+| SDK functions | Loads the SDK and connects; `ReadOnly` lets only the reading functions through | Calls the reading functions | [D1 Ultra](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/edge/d1_readonly.py) |
+| ROS 2 topics | Creates a node and subscribes to the state topics | Takes the latest message; raises `DeviceLost` if none arrived for several seconds | [Lingxi X2](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/edge/x2_readonly.py) |
+| MQTT, WebSocket push | Connects and keeps the latest message and its arrival time in the background | Returns the latest message; raises `DeviceLost` if it is too old | Same idea as ROS 2 |
+| HTTP interface | Reads once to check the address and the permission | Requests the state with a timeout; raises `DeviceLost` on failure | — |
+| Vendor cloud | Like HTTP or MQTT, with the key from an environment variable | The same; the report interval must respect the call limit of the vendor | — |
 
-Send the code to `ousif-connector-core` and the manual to `ousif-docs`, one pull request each. Say which vendor documents and versions you used, what you tested, and what has not been verified on a physical device. Never add SDK files that the vendor has not licensed for publication.
+The rules are the same for every vendor:
+
+1. Call reading functions only, never a function that makes the device act.
+2. Names and units follow the [common state fields](state-fields.en.md); a state that only this vendor has starts with `acme_`.
+3. If the state cannot be read, raise `DeviceLost`. Never return the previous values or 0 instead.
+4. If connecting changes who controls the device, write `confirm`: a person on site must add the given argument to start the program, and it never reconnects by itself. See the program of the D1 Ultra.
+5. Accounts, keys and passwords come from environment variables, never from the configuration file or the code.
+
+[`packages/edge`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/README.en.md) lists every option of a reader.
+
+## 6. Fill in the Device Profile and the configuration
+
+1. Fill in `profiles/r2.device-profile.json` with the [Device Profile guide](profile-guide.en.md), all fields of its sections 3 and 4. `capabilities.properties` contains the same names as `read()` returns.
+2. Enter the default address of the device and the location of the SDK in `edge/config/r2.example.json`.
+
+## 7. Test
+
+1. Give `edge/fake_sdk/acme_sdk.py` the same functions and units as the vendor SDK. `edge/test/test_r2.py` must cover: a normal reading, no answer, a connection that is lost while reading, a missing SDK, and motion functions that cannot be reached.
+2. Run the command below. It checks every vendor in the same way: unit tests, the format of the Profile, binding and configuration, the names of the states, and whether a `TODO` is left.
+
+   ```bash
+   npm test --workspace @ousif/edge
+   ```
+
+3. Rehearse with a real connector as described in [Prepare the lab computer](lab-setup.en.md).
+4. When the device is there, start with stage 0 in section 4 of the [overview](README.en.md).
+
+## 8. Write the manual of the model
+
+1. Copy the [template](model-template.en.md) in Chinese and in English and name the files `vendor-model`, such as `acme-r2.md` and `acme-r2.en.md`.
+2. Keep the nine sections and fill in every item. State at the top what has not been verified on a physical device.
+3. Add a row to the table in section 1 of the [overview](README.en.md).
+
+## 9. Submit
+
+The code goes to `ousif-connector-core` and the manual to `ousif-docs`, one pull request each. State in the description:
+
+- Sources and versions of the vendor documents.
+- Which tests were done, and what has not been verified on a physical device.
+- New state fields or kinds of devices, if there are any.
+
+Documents that the vendor marks as confidential, and SDK files without a public licence, never go into the repository.

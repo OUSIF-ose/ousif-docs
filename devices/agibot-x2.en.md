@@ -106,7 +106,7 @@ The first command must list three topics and the second must print battery data.
 
 ### 4.3 Fill in the configuration and the Profile (together)
 
-`/etc/ousif/x2-ultra.json` usually needs no change. Fill in and check `/etc/ousif/x2-ultra.device-profile.json` with the [Device Profile guide](profile-guide.en.md). For the X2 EDU, change these fields:
+Copy the example files as described in section 5 of [Prepare the lab computer](lab-setup.en.md), with the vendor `agibot` and the model `x2-ultra`. `/etc/ousif/x2-ultra.json` usually needs no change. Fill in and check `/etc/ousif/x2-ultra.device-profile.json` with the [Device Profile guide](profile-guide.en.md); the example already has `agibot-aimrt` in `interfaces.adapter_id`, do not change it. For the X2 EDU, change these fields:
 
 | Field | X2 Ultra | X2 EDU |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ cd /opt/ousif-connector-core
 python3 adapters/agibot/edge/x2_readonly.py --config /etc/ousif/x2-ultra.json --once
 ```
 
-It prints `battery_percent`, `battery_temperature_c`, `system_mode`, `system_status` and `alert_codes`.
+It prints `battery_percent`, `battery_temperature_c`, `system_mode`, `system_status` and `alert_codes`. At the end it remarks that the Profile does not declare `battery_voltage_v`. That is intended, because the unit of the voltage has not been confirmed on a robot yet; you can ignore it.
 
 If `unread_fields` appears, the messages of this robot differ from the official documentation. The program does not guess; it only lists the fields it could not read. Run the commands below and [open an issue](https://github.com/OUSIF-ose/ousif-docs/issues/new) with the output and the firmware version:
 
@@ -147,7 +147,7 @@ Do them one after the other while the program runs, and enter the results in sec
 | Check | How | Expected |
 | --- | --- | --- |
 | Battery | Compare the console with the vendor app | At most 5 percentage points apart |
-| System mode | Read `system_mode` and `system_status` in the last line of `~/x2-stage1.jsonl` | Same as in the app; `IN_READY` when nothing happens |
+| System mode | Read “整机模式” (system mode) and “整机状态” (system status) under “真机状态” in the console | Same as in the app; the system status is `IN_READY` when nothing happens |
 | Disconnection | Unplug the cable, wait 20 seconds, plug it in again | The program reports no state for more than 5 seconds and the console shows “离线” (offline); after reconnecting it is online again. If that takes longer than 1 minute, stop and start the program, and write it down |
 | Stop command | Run the command below in another terminal | It shows `HTTP 409` and the robot does not move at all |
 
@@ -180,6 +180,8 @@ journalctl -u ousif-edge-x2 -f
 There is no such example for the D1, on purpose: connecting it takes control away from the remote controller, so a person on site has to start it by hand.
 
 ## 5. State mapping
+
+Names and units are the same for every vendor, see [Common state fields](state-fields.en.md).
 
 | Reported field | Official topic and field | Meaning |
 | --- | --- | --- |

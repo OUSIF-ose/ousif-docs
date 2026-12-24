@@ -17,8 +17,16 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      # The manuals name files, commands and state fields of the connector. Compare them with its current main.
+      - name: Check out the connector
+        uses: actions/checkout@v7
+        with:
+          repository: OUSIF-ose/ousif-connector-core
+          path: connector
       - name: Check English and Chinese deployment guides
         run: npm test
+        env:
+          OUSIF_CONNECTOR_DIR: ${{ github.workspace }}/connector
       - name: Build the website and check its links
         working-directory: site
         run: |
