@@ -10,6 +10,7 @@
 | 部署连接器 | [ousif-connector-core/deploy](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/deploy/README.md) |
 | 调用接口 | [ousif-protocol-spec](https://github.com/OUSIF-ose/ousif-protocol-spec)：OpenAPI、AsyncAPI、设备 Profile 格式和示例 |
 | 检查自己的实现是否符合规范 | [ousif-conformance-suite](https://github.com/OUSIF-ose/ousif-conformance-suite) |
+| 修改网站 https://ousif.usys.fun/new/ | [site/README.md](site/README.md) |
 | 参与社区 | [社区治理说明](COMMUNITY.md)、[贡献指南](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) |
 
 ## 全部文档
@@ -99,7 +100,7 @@ npm test
 
 ## 许可与镜像
 
-文档默认采用 CC BY 4.0；代码以各仓库 LICENSE 为准。GitHub 主站为 [OUSIF-ose](https://github.com/OUSIF-ose)，Gitee 国内镜像为 [ousif](https://gitee.com/ousif)。同步采用非强制推送，分叉时保留双方历史并人工处理。
+文档默认采用 CC BY 4.0；`site/` 里的代码采用 Apache-2.0；其他代码以各仓库 LICENSE 为准。GitHub 主站为 [OUSIF-ose](https://github.com/OUSIF-ose)，Gitee 国内镜像为 [ousif](https://gitee.com/ousif)。同步采用非强制推送，分叉时保留双方历史并人工处理。
 
 <!-- OUSIF-ENGLISH-SECTION -->
 ## English

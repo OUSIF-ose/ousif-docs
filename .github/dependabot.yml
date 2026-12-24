@@ -1,4 +1,5 @@
-# Weekly updates of the GitHub Actions used by the workflows; minor and patch updates arrive as one pull request.
+# Weekly updates of the GitHub Actions and of the packages that build the website; minor and patch updates arrive as one
+# pull request each.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -10,3 +11,12 @@ updates:
         update-types: [minor, patch]
     commit-message:
       prefix: ci
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: weekly
+    groups:
+      site:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: build

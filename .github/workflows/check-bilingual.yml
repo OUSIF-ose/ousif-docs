@@ -19,3 +19,8 @@ jobs:
           node-version: '24'
       - name: Check English and Chinese deployment guides
         run: npm test
+      - name: Build the website and check its links
+        working-directory: site
+        run: |
+          npm ci
+          npm test
