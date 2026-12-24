@@ -1,7 +1,7 @@
 // The API page: every operation of openapi.yaml with its parameters, request fields and responses, in Chinese.
 import { createHash } from 'node:crypto';
 import { OPERATIONS, TEXTS } from './api-zh.mjs';
-import { esc } from './layout.mjs';
+import { esc, table } from './layout.mjs';
 
 const METHODS = ['get', 'post', 'put', 'patch', 'delete'];
 const NAMES = { string: '文字', number: '数字', integer: '整数', boolean: 'true 或 false', object: '对象', null: 'null' };
@@ -39,10 +39,9 @@ export function apiPage(documents) {
     return parts.flatMap(([part, from]) => Object.entries(part.properties ?? {}).map(([name, value]) => {
       const [property] = resolve(value, from);
       const limits = [property.pattern && `格式 <code>${esc(property.pattern)}</code>`, property.minimum !== undefined && `不小于 ${property.minimum}`, property.maximum !== undefined && `不大于 ${property.maximum}`, property.minItems && `至少 ${property.minItems} 项`, property.maxItems && `最多 ${property.maxItems} 项`, property.default !== undefined && `默认 <code>${esc(JSON.stringify(property.default))}</code>`].filter(Boolean).join('；');
-      return [`<code>${esc(name)}</code>`, required.has(name) ? '是' : '', type(value, from), [translate(property.description), limits].filter(Boolean).join('。')];
+      return { name, cells: [`<code>${esc(name)}</code>`, required.has(name) ? '是' : '', type(value, from), [translate(property.description), limits].filter(Boolean).join('。')] };
     }));
   };
-  const table = (head, rows) => `<div class="scroll c${head.length}"><table><thead><tr>${head.map((cell) => `<th>${cell}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
   const operations = Object.entries(spec.paths).flatMap(([path, item]) => METHODS.filter((method) => item[method]).map((method) => ({ path, method, ...item[method], parameters: [...(item.parameters ?? []), ...(item[method].parameters ?? [])] })));
   const sections = [];
@@ -61,11 +60,11 @@ export function apiPage(documents) {
       const responses = Object.entries(operation.responses).map(([status, response]) => [`<code>${status}</code>`, translate(resolve(response)[0].description)]);
       const [known, note = ''] = OPERATIONS[operation.operationId] ?? [];
       if (operation.description && known !== fingerprint(operation.description)) missing.push(`OPERATIONS.${operation.operationId}: fingerprint ${fingerprint(operation.description)}, English text: ${operation.description.replace(/\s+/g, ' ').trim()}`);
-      sections.push({ id: operation.operationId, title: chinese(operation.summary), level: 3, text: `${operation.method.toUpperCase()} ${operation.path} ${note.replaceAll('`', '')} ${rows.map(([field]) => field.replace(/<[^>]+>/g, '')).join(' ')}` });
+      sections.push({ id: operation.operationId, title: chinese(operation.summary), level: 3, text: `${operation.method.toUpperCase()} ${operation.path} ${note.replaceAll('`', '')} ${rows.map((row) => row.name).join(' ')}` });
       return `<details class="op" id="${operation.operationId}"><summary><span class="verb ${operation.method}">${operation.method.toUpperCase()}</span><b>${esc(chinese(operation.summary))}</b><code>${esc(operation.path)}</code></summary><div>
 ${note ? `<p>${code(note)}</p>` : ''}
 ${parameters.length ? `<h4>地址里的参数</h4>${table(['名称', '位置', '类型'], parameters.map((parameter) => [`<code>${esc(parameter.name)}</code>`, { path: '路径', query: '查询', header: '请求头' }[parameter.in], type(parameter.schema, '')]))}` : ''}
-${media ? `<h4>请求内容（JSON）</h4>${rows.length ? table(['字段', '必填', '类型', '说明'], rows) : '<p>没有固定字段，任意 JSON 对象。</p>'}` : ''}
+${media ? `<h4>请求内容（JSON）</h4>${rows.length ? table(['字段', '必填', '类型', '说明'], rows.map((row) => row.cells)) : '<p>没有固定字段，任意 JSON 对象。</p>'}` : ''}
 ${Object.values(media?.examples ?? {}).map((example) => `<h4>示例：${esc(chinese(example.summary))}</h4><div class="block"><pre><code>${esc(JSON.stringify(example.value, null, 2))}</code></pre><button class="copy" type="button" data-done="已复制" data-failed="请手动选中复制">复制</button></div>`).join('')}
 <h4>返回</h4>${table(['状态码', '含义'], responses)}
 </div></details>`;

@@ -1,5 +1,5 @@
 import { hub } from './hub.mjs';
-import { DOCS, ORG, rel } from './layout.mjs';
+import { DOCS, ORG, rel, table } from './layout.mjs';
 
 export function home(out) {
   const to = (target) => rel(out, target);
@@ -38,15 +38,13 @@ export function home(out) {
 
 <section class="band" id="reach"><div class="wide">
 <h2>哪些设备能接，接到什么程度</h2>
-<div class="scroll c4"><table>
-<thead><tr><th>设备</th><th>现在的状态</th><th>读到什么</th><th>从哪里开始</th></tr></thead>
-<tbody>
-<tr><td><strong>智元 D1 Ultra</strong>，机器狗</td><td>真机只读程序已完成，用模拟 SDK 测试通过，还没有在真机上运行过</td><td>电量、控制模式、姿态、速度、位置</td><td><a href="${to('devices/agibot-d1-ultra.html')}">接入手册</a></td></tr>
-<tr><td><strong>智元灵犀 X2</strong>，人形机器人</td><td>真机只读程序已完成，用模拟 ROS 2 测试通过，还没有在真机上运行过</td><td>电量、电池温度、系统模式、故障码</td><td><a href="${to('devices/agibot-x2.html')}">接入手册</a></td></tr>
-<tr><td><strong>大疆无人机</strong></td><td>只有模拟适配器，按公开的 Cloud API 映射</td><td>模拟的位置、电量、告警</td><td><a href="${ORG}/ousif-connector-core/tree/main/adapters/dji-cloud">代码</a></td></tr>
-<tr><td><strong>美团配送</strong></td><td>只有模拟适配器</td><td>模拟的订单和交接流程</td><td><a href="${ORG}/ousif-connector-core/tree/main/adapters/delivery-workflow">代码</a></td></tr>
-<tr><td><strong>其他型号</strong></td><td>需要先写边缘代理</td><td>由厂商接口决定</td><td><a href="${to('devices/new-device.html')}">接入新型号</a></td></tr>
-</tbody></table></div>
+${table(['设备', '现在的状态', '读到什么', '从哪里开始'], [
+  [`<strong>智元 D1 Ultra</strong>，机器狗`, `真机只读程序已完成，用模拟 SDK 测试通过，还没有在真机上运行过`, `电量、控制模式、姿态、速度、位置`, `<a href="${to('devices/agibot-d1-ultra.html')}">接入手册</a>`],
+  [`<strong>智元灵犀 X2</strong>，人形机器人`, `真机只读程序已完成，用模拟 ROS 2 测试通过，还没有在真机上运行过`, `电量、电池温度、系统模式、故障码`, `<a href="${to('devices/agibot-x2.html')}">接入手册</a>`],
+  [`<strong>大疆无人机</strong>`, `只有模拟适配器，按公开的 Cloud API 映射`, `模拟的位置、电量、告警`, `<a href="${ORG}/ousif-connector-core/tree/main/adapters/dji-cloud">代码</a>`],
+  [`<strong>美团配送</strong>`, `只有模拟适配器`, `模拟的订单和交接流程`, `<a href="${ORG}/ousif-connector-core/tree/main/adapters/delivery-workflow">代码</a>`],
+  [`<strong>其他型号</strong>`, `需要先写边缘代理`, `由厂商接口决定`, `<a href="${to('devices/new-device.html')}">接入新型号</a>`],
+])}
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wide">

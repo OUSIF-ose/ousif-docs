@@ -72,11 +72,8 @@ ${scripts.map((name) => `<script src="${root}site/${name}"></script>`).join('\n'
 `;
 }
 
-/** Adds the column name to every table cell, for the phone layout. */
-export const labelCells = (html) => html.replace(/<table>[\s\S]*?<\/table>/g, (table) => {
-  const heads = [...table.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map(([, cell]) => cell.replace(/<[^>]+>/g, '').trim());
-  return table.replace(/<tr>[\s\S]*?<\/tr>/g, (row) => { let column = 0; return row.replace(/<td/g, () => `<td data-l="${heads[column++] ?? ''}"`); });
-});
+/** A table from plain column names and rows of HTML cells. Every cell carries its column name for the phone layout. */
+export const table = (head, rows) => `<div class="scroll c${Math.min(head.length, 5)}"><table><thead><tr>${head.map((name) => `<th>${esc(name)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell, column) => `<td data-l="${esc(head[column])}">${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 /** A page with the list of all pages on the left and the sections of this page on the right. */
 export function documentBody({ out, lang, groups, html, toc, source, pager = [] }) {

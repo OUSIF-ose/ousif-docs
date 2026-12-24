@@ -7,7 +7,7 @@ import * as esbuild from 'esbuild';
 import YAML from 'yaml';
 import { apiPage } from './src/api.mjs';
 import { home, homeEn } from './src/home.mjs';
-import { DOCS, documentBody, labelCells, shell } from './src/layout.mjs';
+import { DOCS, documentBody, shell } from './src/layout.mjs';
 import { render } from './src/markdown.mjs';
 import { toolPage } from './src/tool-page.mjs';
 
@@ -45,7 +45,7 @@ const pages = Object.values(groups).flat().flatMap(([, items]) => items);
 const routes = Object.fromEntries(pages.map((item) => [item.file, item.out]));
 
 fs.rmSync(dist, { recursive: true, force: true });
-const write = (file, text) => { fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true }); fs.writeFileSync(path.join(dist, file), file.endsWith('.html') ? labelCells(text) : text); };
+const write = (file, text) => { fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true }); fs.writeFileSync(path.join(dist, file), text); };
 const index = [];
 
 for (const item of pages) {

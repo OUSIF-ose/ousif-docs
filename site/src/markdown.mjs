@@ -19,6 +19,8 @@ export function render({ text, file, out, lang, routes }) {
   const plain = (inline) => inline.children.map((child) => (child.type === 'text' || child.type === 'code_inline' ? child.content : child.type === 'softbreak' ? ' ' : '')).join('');
 
   let columns = 0;
+  let heads = [];
+  let cell = 0;
   tokens.forEach((token, index) => {
     if (token.type === 'heading_open') {
       const title = plain(tokens[index + 1]);
@@ -38,9 +40,14 @@ export function render({ text, file, out, lang, routes }) {
       columns = tokens.slice(index).findIndex((next) => next.type === 'tr_close');
       columns = tokens.slice(index, index + columns).filter((next) => next.type === 'th_open').length;
       // A table with an empty column to write in, such as the test record of a manual.
-      const heads = tokens.slice(index, index + columns * 3 + 4).filter((next) => next.type === 'inline').slice(0, columns).map(plain);
+      heads = tokens.slice(index, index + columns * 3 + 4).filter((next) => next.type === 'inline').slice(0, columns).map(plain);
       token.meta = { columns, record: columns === 2 && /^(记录|Record)$/.test(heads[1]) };
       if (token.meta.record) sections.at(-1).record = true;
+    } else if (token.type === 'tr_open') {
+      cell = 0;
+    } else if (token.type === 'td_open') {
+      token.attrSet('data-l', heads[cell] ?? '');
+      cell += 1;
     }
     if (token.type !== 'inline') return;
     for (const child of token.children) {
