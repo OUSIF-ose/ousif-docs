@@ -3,13 +3,13 @@
 const TEXT = {
   zh: {
     title: '连接器和它连接的设备', hub: '连接器', hubNote: '登记　状态　审计',
-    platform: '控制台和业务平台', drone: '无人机', cart: '无人车', dog: 'D1 Ultra 机器狗', humanoid: '灵犀 X2 机器人',
-    yours: '你的设备', readOnly: '真机，只读', simulated: '仅模拟', guide: '按手册适配',
+    platform: '控制台和业务平台', drone: '无人机', cart: '无人车', dog: '机器狗', humanoid: '人形机器人',
+    yours: '任何厂商的设备', dogNote: 'D1 Ultra，只读', humanoidNote: '灵犀 X2，只读', simulated: '仅模拟', guide: '同一套步骤适配',
   },
   en: {
     title: 'The connector and the devices connected to it', hub: 'Connector', hubNote: 'register, state, audit',
-    platform: 'Console and platforms', drone: 'Drones', cart: 'Vehicles', dog: 'D1 Ultra dog', humanoid: 'Lingxi X2',
-    yours: 'Your device', readOnly: 'physical, read-only', simulated: 'simulated only', guide: 'adapt it',
+    platform: 'Console and platforms', drone: 'Drones', cart: 'Vehicles', dog: 'Robot dogs', humanoid: 'Humanoids',
+    yours: 'Any vendor', dogNote: 'D1 Ultra, read-only', humanoidNote: 'Lingxi X2, read-only', simulated: 'simulated only', guide: 'same steps',
   },
 };
 
@@ -58,7 +58,7 @@ export function hub(lang, links) {
     <path class="n" d="M152 44 h20 q18 0 18 16 v6 q0 13 -14 13 h-24z"/><rect class="t" x="170" y="54" width="17" height="9" rx="4.5"/>
     <g class="near"><path d="M46 74 L26 108 L42 138"/><path d="M134 74 L114 108 L130 138"/></g>
     <circle class="n" cx="46" cy="72" r="14"/><circle class="n" cx="134" cy="72" r="14"/><circle class="i2" cx="46" cy="72" r="5"/><circle class="i2" cx="134" cy="72" r="5"/>
-  </g>${label(118, 562, t.dog, t.readOnly, 'middle', 'live')}`)}
+  </g>${label(118, 562, t.dog, t.dogNote, 'middle', 'live')}`)}
 
   ${link(links.humanoid, t.humanoid, `<g transform="translate(552 292)">
     <ellipse class="shadow" cx="62" cy="230" rx="58" ry="8"/>
@@ -68,7 +68,7 @@ export function hub(lang, links) {
     <path class="i" d="M26 54 h72 q12 0 10 12 l-10 50 q-2 10 -12 10 h-48 q-10 0 -12 -10 l-10 -50 q-2 -12 10 -12z"/><rect class="i2" x="42" y="68" width="40" height="22" rx="6"/>
     <g class="near"><path d="M46 132 L42 176 L46 220"/><path d="M78 132 L82 176 L78 220"/></g>
     <rect class="n" x="34" y="120" width="56" height="20" rx="8"/><rect class="n" x="28" y="216" width="28" height="13" rx="6"/><rect class="n" x="68" y="216" width="28" height="13" rx="6"/>
-  </g>${label(614, 562, t.humanoid, t.readOnly, 'middle', 'live')}`)}
+  </g>${label(614, 562, t.humanoid, t.humanoidNote, 'middle', 'live')}`)}
 
   ${link(links.yours, t.yours, `<g transform="translate(316 462)"><rect class="slot" x="1" y="1" width="86" height="58" rx="12"/><path class="plus" d="M44 18v24M32 30h24"/></g>${label(360, 562, t.yours, t.guide)}`)}
 

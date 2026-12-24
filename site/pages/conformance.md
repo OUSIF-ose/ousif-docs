@@ -4,13 +4,14 @@
 
 ## 1. 测什么
 
-[ousif-conformance-suite](https://github.com/OUSIF-ose/ousif-conformance-suite) `{{release}}` 对应规范 `{{release}}`，共 29 条用例：
+[ousif-conformance-suite](https://github.com/OUSIF-ose/ousif-conformance-suite) `{{release}}` 对应规范 `{{release}}`，共 32 条用例：
 
 | 用例 | 内容 |
 | --- | --- |
 | `OUSIF-API-001`–`005` | 健康检查、系统信息、未知接口的错误格式、适配器目录、登记模拟设备 |
 | `OUSIF-API-006`–`009` | 对每个相关操作发送必须拒绝的请求：没有密钥、密钥错误、租户无效、JSON 格式错误 |
 | `OUSIF-NEG-001`–`020` | 必须被拒绝的操作，例如没有租约就下发控制动作。其中 2 条要等南向传输规范确定后才能测 |
+| `OUSIF-NEG-021`–`023` | 真机的只读边界：对真机的指令（包括软件停止）和控制租约必须被拒绝，真机不能重新登记成模拟设备 |
 
 ## 2. 怎么运行
 
@@ -26,6 +27,7 @@ node run-all.mjs --target http://127.0.0.1:8080
 - 只对模拟环境运行。用例会新建测试租户，并在里面登记设备、下发任务。
 - 一次运行大约发出 300 个请求，运行前把 `OUSIF_RATE_LIMIT` 调到 6000。
 - 连接器设了访问密钥时加 `--api-key`，会多测两条鉴权用例。
+- 连接器允许登记真机时加 `--live-devices`，会多测三条真机边界用例。**只对没有连接任何真机的连接器这样做**，用例会发送停止指令。
 
 结果写在 `reports/conformance-report.md`，列出每条用例的结果、请求证据和覆盖率。有用例失败时，命令的退出码不是 0。
 
@@ -43,4 +45,4 @@ node run-all.mjs --target http://127.0.0.1:8080
 
 ## 4. 每个版本的结果
 
-参考实现每次发布前都要跑完全部用例，报告附在[连接器的发布页](https://github.com/OUSIF-ose/ousif-connector-core/releases)。
+参考实现每次发布前都要跑完全部用例，其中真机边界的用例对另一个允许登记真机的实例运行。报告附在[连接器的发布页](https://github.com/OUSIF-ose/ousif-connector-core/releases)。

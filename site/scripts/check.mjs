@@ -31,6 +31,7 @@ for (const [file, html] of Object.entries(pages)) {
     if (/^[a-z]+:/.test(url)) continue;
     const [target, hash] = url.split('#');
     const page = target ? path.posix.normalize(path.posix.join(path.posix.dirname(file), decodeURI(target))) : file;
+    if (files.includes(page) && !page.endsWith('.html')) continue; // a file to download
     if (!pages[page]) { failures.push(`${file}: link to ${url}, but ${page} does not exist`); continue; }
     if (hash) check(ids[page].has(decodeURIComponent(hash)), `${file}: ${page} has no section #${hash}`);
   }

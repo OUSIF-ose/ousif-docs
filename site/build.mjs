@@ -24,25 +24,31 @@ const manual = (name, zh, en) => [
   { lang: 'zh', label: zh, file: `devices/${name === 'index' ? 'README' : name}.md`, out: `devices/${name}.html`, twin: `en/devices/${name}.html`, section: 'devices/index.html' },
   { lang: 'en', label: en, file: `devices/${name === 'index' ? 'README' : name}.en.md`, out: `en/devices/${name}.html`, twin: `devices/${name}.html`, section: 'en/devices/index.html' },
 ];
-const manuals = [
-  manual('index', '总览', 'Overview'), manual('lab-setup', '实验室电脑准备', 'Prepare the lab computer'), manual('profile-guide', '设备 Profile 填写指南', 'Device Profile guide'),
-  manual('agibot-d1-ultra', '智元 D1 Ultra', 'AgiBot D1 Ultra'), manual('agibot-x2', '智元灵犀 X2', 'AgiBot Lingxi X2'), manual('new-device', '接入新型号', 'Adapt a new model'),
+const general = [
+  manual('index', '总览', 'Overview'), manual('lab-setup', '实验室电脑准备', 'Prepare the lab computer'), manual('profile-guide', '设备 Profile 填写指南', 'Device Profile guide'), manual('state-fields', '通用状态字段', 'Common state fields'),
 ];
+const adapting = [manual('new-device', '接入新厂商、新型号', 'New vendor or model'), manual('vendor-form', '厂商信息表', 'Vendor form'), manual('model-template', '型号手册模板', 'Template for a manual')];
+// Every other page in devices/ is the manual of one model. A new one appears here without a change to the site.
+const known = [...general, ...adapting].map(([item]) => item.file);
+const models = fs.readdirSync(path.join(repository, 'devices')).filter((name) => name.endsWith('.md') && !name.endsWith('.en.md') && !known.includes(`devices/${name}`)).sort().map((name) => {
+  const title = (file) => read(file).match(/^# (.+)$/m)[1];
+  return manual(name.slice(0, -3), title(`devices/${name}`).replace(/\s*接入手册$/, ''), title(`devices/${name.slice(0, -3)}.en.md`).replace(/ manual$/, ''));
+});
 const openapi = YAML.parse(specified('openapi.yaml'));
 // Numbers that change with a release: {{release}} in package.json, the others from the specification.
 const facts = { release: ousif.release, operations: Object.values(openapi.paths).flatMap((item) => Object.keys(item)).filter((method) => ['get', 'post', 'put', 'patch', 'delete'].includes(method)).length, groups: openapi.tags.length };
 const fill = (text) => text.replace(/\{\{(\w+)\}\}/g, (_, name) => { if (!(name in facts)) throw new Error(`Unknown value {{${name}}}`); return facts[name]; });
-const tool = { lang: 'zh', label: '生成和校验 Profile', file: 'devices/profile-tool.md', out: 'devices/profile-tool.html', section: 'devices/index.html', make: toolPage, scripts: ['profile-tool.js'], description: '在浏览器里生成设备 Profile 和边缘代理配置，或校验已有的文件。' };
+const tool = { lang: 'zh', label: '生成和校验 Profile', file: 'devices/profile-tool.md', out: 'devices/profile-tool.html', section: 'devices/index.html', make: (out) => toolPage(out, read), scripts: ['profile-tool.js'], description: '在浏览器里生成设备 Profile 和边缘代理配置，或校验已有的文件。' };
 const page = (name, label) => ({ lang: 'zh', label, file: `site/pages/${name}.md`, out: `${name}.html`, section: `${name}.html` });
 const api = { lang: 'zh', label: '接口', file: 'site/pages/api.html', out: 'api.html', section: 'api.html', make: () => apiPage({ '': openapi, 'schemas/insurance-platform.schema.json': JSON.parse(specified('schemas/insurance-platform.schema.json')) }), description: 'OUSIF 连接器的全部 HTTP 操作、参数、请求字段和返回码。' };
-const zh = manuals.map(([item]) => item);
-zh.splice(3, 0, tool);
+const [zh, en] = [0, 1].map((language) => (list) => list.map((pair) => pair[language]));
 const groups = {
-  zh: [['接入设备', zh], ['平台', [page('deploy', '部署连接器'), api, page('conformance', '一致性测试')]], ['扩展', [page('agents', '设备智能体'), page('insurance', '保险中台')]], ['社区', [page('community', '参与社区'), page('downloads', '下载')]]],
-  en: [['Connect a device', manuals.map(([, item]) => item)]],
+  zh: [['接入设备', [...zh(general), tool]], ['型号手册', zh(models)], ['适配新厂商', zh(adapting)], ['平台', [page('deploy', '部署连接器'), api, page('conformance', '一致性测试')]], ['扩展', [page('agents', '设备智能体'), page('insurance', '保险中台')]], ['社区', [page('community', '参与社区'), page('downloads', '下载')]]],
+  en: [['Connect a device', en(general)], ['Models', en(models)], ['Adapt a new vendor', en(adapting)]],
 };
 const pages = Object.values(groups).flat().flatMap(([, items]) => items);
-const routes = Object.fromEntries(pages.map((item) => [item.file, item.out]));
+const downloads = fs.readdirSync(path.join(repository, 'devices')).filter((name) => name.endsWith('.docx')).map((name) => `devices/${name}`);
+const routes = Object.fromEntries([...pages.map((item) => [item.file, item.out]), ...downloads.map((file) => [file, file])]);
 
 fs.rmSync(dist, { recursive: true, force: true });
 const write = (file, text) => { fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true }); fs.writeFileSync(path.join(dist, file), text); };
@@ -68,6 +74,7 @@ write('en/index.html', shell({ out: 'en/index.html', lang: 'en', twin: 'index.ht
 write('site/search.js', `self.OUSIF_INDEX = ${JSON.stringify(index)};\n`);
 for (const name of ['site.css', 'site.js']) fs.copyFileSync(path.join(here, 'src', name), path.join(dist, 'site', name));
 for (const [from, to] of [['ousif-logo.png', 'logo.png'], ['ousif-mark.png', 'mark.png'], ['usys-research-logo.png', 'usys.png']]) fs.copyFileSync(path.join(repository, 'assets/brand', from), path.join(dist, 'site', to));
+for (const file of downloads) fs.copyFileSync(path.join(repository, file), path.join(dist, file));
 await esbuild.build({ entryPoints: [path.join(here, 'src/profile-tool.mjs')], outfile: path.join(dist, 'site/profile-tool.js'), bundle: true, format: 'iife', target: 'es2022', charset: 'utf8', minify: true, legalComments: 'eof', logLevel: 'warning' });
 
 const files = fs.readdirSync(dist, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());

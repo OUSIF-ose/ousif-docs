@@ -27,8 +27,8 @@
 
 | 你有 | 可以做 |
 | --- | --- |
-| 一台 D1 Ultra 或灵犀 X2 | 按[设备手册](../../devices/README.md)做阶段 1，把测试记录和不一致的地方提成 Issue |
-| 其他型号的设备 | 按[接入新型号](../../devices/new-device.md)写只读边缘代理 |
+| 一台已有手册的设备 | 按[型号手册](../../devices/README.md#s1)做阶段 1，把测试记录和不一致的地方提成 Issue |
+| 其他厂商的设备 | 按[接入新厂商、新型号](../../devices/new-device.md)做只读适配 |
 | 自己的平台 | 按[接口](api.html)接入，用[一致性测试](conformance.md)检查 |
 | 标准编写经验 | 评审 [2027 年标准草案](../../standards/2027/README.md) |
 
