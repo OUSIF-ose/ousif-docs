@@ -99,3 +99,20 @@
 - 站点侧建议把三个下载按钮的目标统一改为上述 GitHub Release 地址，避免用户在站点与仓库之间来回切换。
 - 所有 15 个 README 与组织主页概述中的下载地址已统一指向该 Release。
 - 镜像工作流已由 `calvinusys/master` 修正为 `ousif/main`，15 个仓库已重新同步。
+
+## 8. 站点三：开源社区网站（2026-12-24）
+
+| 项目 | 内容 |
+|---|---|
+| 地址 | https://ousif.usys.fun/new/ |
+| 源代码 | 本仓库的 [`site/`](site/README.md)。此前的源代码 `ousif-new-portal` 不在 OUSIF-ose 组织里 |
+| 内容来源 | 设备手册取自 `devices/`；接口页取自 `ousif-protocol-spec` 的 `openapi.yaml` |
+
+改版时核对出以下问题，新版已更正：
+
+1. 旧版“可调用能力”列出 `GET /connector/v1/demo/insurance/operations/bootstrap`。规范、连接器代码和演示服务器都没有这个接口（演示服务器返回 404）；现有的是 `/insurance/platform/bootstrap`。
+2. 旧版的灵犀 X2 示例声明了 `navigation` 能力。导航是 X2 Ultra 的选装功能，X2 EDU 不支持，连接器也不接受这个动作名。
+3. 三种文件都叫 Profile。新版写明：连接器只读取 `device-profile.json`，`Profile.md` 是给人和 AI 看的说明。
+4. 演示控制台是 HTTP 地址，新版的保险页提醒只放合成数据、不要填写真实信息。
+
+以后只从 `site/` 构建和发布，不要再从其他副本覆盖，否则两边的修改会互相丢失。
