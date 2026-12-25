@@ -130,6 +130,17 @@ ros2 topic type /aima/hal/pmu/state | xargs ros2 interface show
 
 ### 4.5 持续上报 10 分钟
 
+推荐用自检命令。它一次做完本节和 4.6 节里断线、停止指令两项检查，并生成测试报告。它提示断开时拔掉网线，提示接回时再插上；电量和系统模式两项仍然要人对照着看，做法在 4.6 节：
+
+```bash
+cd /opt/ousif-connector-core
+set -a; . deploy/lab.env; set +a
+python3 -m ousif_edge verify adapters/agibot/edge/x2_readonly.py --config /etc/ousif/x2-ultra.json \
+  --operator zhangsan --operator lisi --place lab-2
+```
+
+不用自检命令时按下面的手工做法：
+
 ```bash
 cd /opt/ousif-connector-core
 set -a; . deploy/lab.env; set +a
@@ -146,7 +157,7 @@ python3 adapters/agibot/edge/x2_readonly.py --config /etc/ousif/x2-ultra.json --
 | --- | --- | --- |
 | 电量 | 对比控制台和厂商 APP 显示的电量 | 相差不超过 5 个百分点 |
 | 系统模式 | 看控制台“真机状态”里的整机模式和整机状态 | 与 APP 显示的当前状态一致；静止时整机状态为 `IN_READY` |
-| 断线 | 拔掉网线，等 20 秒，再插回去 | 程序提示超过 5 秒没有收到状态，控制台变成“离线”；插回后恢复“在线”。1 分钟内没有恢复，就停止程序、重新运行，并记下来 |
+| 断线 | 拔掉网线，等 20 秒，再插回去 | 程序提示超过 3 秒没有收到状态，控制台变成“离线”；插回后恢复“在线”。1 分钟内没有恢复，就停止程序、重新运行，并记下来 |
 | 停止指令 | 另开一个终端执行下面的命令 | 显示 `HTTP 409`，机器人没有任何动作 |
 
 ```bash
@@ -220,7 +231,7 @@ D1 没有开机自动运行的示例，这是故意的：它一连接就会夺�
 
 ## 8. 测试记录
 
-复制这张表，每次测试填一份。
+用自检命令测试时，它生成的报告就是测试记录，把报告的文件夹保存好。手工测试时复制这张表，每次测试填一份。
 
 | 项目 | 记录 |
 | --- | --- |

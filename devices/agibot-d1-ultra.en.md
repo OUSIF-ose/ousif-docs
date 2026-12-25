@@ -168,7 +168,18 @@ About 3 seconds after the program ends, the safety lead holds `L2+R2+A` to take 
 
 ### 4.4 Report for 10 minutes
 
-Confirm the three items of 4.3 again, then run:
+The self-check is the recommended way. It does this section and, of section 4.5, the disconnection and the stop command in one go, and writes a test report:
+
+```bash
+cd /opt/ousif-connector-core
+set -a; . deploy/lab.env; set +a
+python3 -m ousif_edge verify adapters/agibot/edge/d1_readonly.py --config /etc/ousif/d1-ultra.json \
+  --operator zhangsan --operator lisi --place lab-2 -- --robot-is-lying-down
+```
+
+The self-check connects to the robot twice. After the single reading it stops and waits for you: take control back as the last paragraph of 4.3 says, make sure that the robot is back to normal, confirm the three items of 4.3 again, then press Enter. When it asks you to disconnect, switch off the Wi-Fi or unplug the cable; when it asks you to connect again, do so. The reader of the D1 Ultra does not reconnect after a disconnection, so coming back online is only recorded. At the end take control back as step 2 of 4.6 says. Battery and attitude are still compared by a person, as section 4.5 says.
+
+Without the self-check, do it by hand as follows. Confirm the three items of 4.3 again, then run:
 
 ```bash
 cd /opt/ousif-connector-core
@@ -255,7 +266,7 @@ For later test stages. **The current program does not perform these actions.** S
 
 ## 8. Test record
 
-Copy this table and fill in one for every test.
+When the self-check is used, the report that it writes is the test record: keep its folder, and add the attitude check. For a test by hand, copy this table and fill in one for every test.
 
 | Item | Record |
 | --- | --- |

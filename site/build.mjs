@@ -27,7 +27,7 @@ const manual = (name, zh, en) => [
 const general = [
   manual('index', '总览', 'Overview'), manual('lab-setup', '实验室电脑准备', 'Prepare the lab computer'), manual('profile-guide', '设备 Profile 填写指南', 'Device Profile guide'), manual('state-fields', '通用状态字段', 'Common state fields'),
 ];
-const adapting = [manual('new-device', '接入新厂商、新型号', 'New vendor or model'), manual('vendor-form', '厂商信息表', 'Vendor form'), manual('model-template', '型号手册模板', 'Template for a manual')];
+const adapting = [manual('new-device', '接入新厂商、新型号', 'New vendor or model'), manual('protocols', '按协议接入', 'Connect by protocol'), manual('vendor-form', '厂商信息表', 'Vendor form'), manual('model-template', '型号手册模板', 'Template for a manual')];
 // Every other page in devices/ is the manual of one model. A new one appears here without a change to the site.
 const known = [...general, ...adapting].map(([item]) => item.file);
 const models = fs.readdirSync(path.join(repository, 'devices')).filter((name) => name.endsWith('.md') && !name.endsWith('.en.md') && !known.includes(`devices/${name}`)).sort().map((name) => {

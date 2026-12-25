@@ -118,7 +118,13 @@ curl -s -w "\nHTTP %{http_code}\n" -H "X-API-Key: $OUSIF_API_KEY" -H "Content-Ty
   http://127.0.0.1:18080/connector/v1/demo/tasks
 ```
 
-4. 清空演练数据，重新启动连接器。**接过真机以后不要再用 `down -v`，它会删除全部记录。**
+4. 用自检命令把同样的过程再走一遍，它会生成一份测试报告。结果是 `REHEARSAL`，报告第一行写着“演练”，因为数据来自模拟的设备，而且只上报了 1 分钟。真机做阶段 1 时不加 `--minutes`。
+
+```bash
+python3 -m ousif_edge verify adapters/example/edge/rover_readonly.py --config adapters/example/edge/config/rover.example.json --minutes 1
+```
+
+5. 清空演练数据，重新启动连接器。**接过真机以后不要再用 `down -v`，它会删除全部记录。**
 
 ```bash
 sudo docker compose --env-file deploy/lab.env -f deploy/compose.lab.yml down -v

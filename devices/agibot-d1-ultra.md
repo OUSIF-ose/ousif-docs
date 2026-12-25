@@ -166,7 +166,18 @@ python3 adapters/agibot/edge/d1_readonly.py --config /etc/ousif/d1-ultra.json --
 
 ### 4.4 持续上报 10 分钟
 
-再次确认 4.3 的三项，然后执行：
+推荐用自检命令。它一次做完本节和 4.5 节里断线、停止指令两项检查，并生成测试报告：
+
+```bash
+cd /opt/ousif-connector-core
+set -a; . deploy/lab.env; set +a
+python3 -m ousif_edge verify adapters/agibot/edge/d1_readonly.py --config /etc/ousif/d1-ultra.json \
+  --operator zhangsan --operator lisi --place lab-2 -- --robot-is-lying-down
+```
+
+自检会连接机器狗两次。读完一次以后它停下来等你：这时照 4.3 最后一段取回控制权，确认机器狗正常，再次确认 4.3 的三项，然后按回车。它提示断开时，断开 Wi-Fi 或拔掉网线；提示接回时再接上。D1 Ultra 的读取程序断线后不自动重连，所以“接回后恢复在线”只作记录。结束以后照 4.6 的第 2 步取回控制权。电量和姿态方向两项仍然要人对照着看，做法在 4.5 节。
+
+不用自检命令时按下面的手工做法。再次确认 4.3 的三项，然后执行：
 
 ```bash
 cd /opt/ousif-connector-core
@@ -253,7 +264,7 @@ curl -s -w "\nHTTP %{http_code}\n" -H "X-API-Key: $OUSIF_API_KEY" -H "Content-Ty
 
 ## 8. 测试记录
 
-复制这张表，每次测试填一份。
+用自检命令测试时，它生成的报告就是测试记录，把报告的文件夹保存好，并补上姿态方向一项。手工测试时复制这张表，每次测试填一份。
 
 | 项目 | 记录 |
 | --- | --- |

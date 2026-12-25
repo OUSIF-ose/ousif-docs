@@ -132,6 +132,17 @@ ros2 topic type /aima/hal/pmu/state | xargs ros2 interface show
 
 ### 4.5 Report for 10 minutes
 
+The self-check is the recommended way. It does this section and, of section 4.6, the disconnection and the stop command in one go, and writes a test report. Unplug the cable when it asks you to disconnect and plug it in when it asks you to connect again; battery and system mode are still compared by a person, as section 4.6 says:
+
+```bash
+cd /opt/ousif-connector-core
+set -a; . deploy/lab.env; set +a
+python3 -m ousif_edge verify adapters/agibot/edge/x2_readonly.py --config /etc/ousif/x2-ultra.json \
+  --operator zhangsan --operator lisi --place lab-2
+```
+
+Without the self-check, do it by hand as follows:
+
 ```bash
 cd /opt/ousif-connector-core
 set -a; . deploy/lab.env; set +a
@@ -148,7 +159,7 @@ Do them one after the other while the program runs, and enter the results in sec
 | --- | --- | --- |
 | Battery | Compare the console with the vendor app | At most 5 percentage points apart |
 | System mode | Read “整机模式” (system mode) and “整机状态” (system status) under “真机状态” in the console | Same as in the app; the system status is `IN_READY` when nothing happens |
-| Disconnection | Unplug the cable, wait 20 seconds, plug it in again | The program reports no state for more than 5 seconds and the console shows “离线” (offline); after reconnecting it is online again. If that takes longer than 1 minute, stop and start the program, and write it down |
+| Disconnection | Unplug the cable, wait 20 seconds, plug it in again | The program reports no state for more than 3 seconds and the console shows “离线” (offline); after reconnecting it is online again. If that takes longer than 1 minute, stop and start the program, and write it down |
 | Stop command | Run the command below in another terminal | It shows `HTTP 409` and the robot does not move at all |
 
 ```bash
@@ -222,7 +233,7 @@ Our earlier documents said that the X2 uses HTTP JSON RPC. The official document
 
 ## 8. Test record
 
-Copy this table and fill in one for every test.
+When the self-check is used, the report that it writes is the test record: keep its folder. For a test by hand, copy this table and fill in one for every test.
 
 | Item | Record |
 | --- | --- |
