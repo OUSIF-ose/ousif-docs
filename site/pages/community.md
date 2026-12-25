@@ -27,8 +27,10 @@
 
 | 已有条件 | 建议的参与方式 |
 | --- | --- |
-| 一台已有手册的设备 | 按[型号手册](../../devices/README.md#s1)完成阶段 1，把测试记录和与手册不一致之处提交为 Issue |
-| 其他厂商的设备 | 按[接入新厂商、新型号](../../devices/new-device.md)完成只读适配 |
+| 第一次参与，想找一件小事做 | 从标着 [good first issue](https://github.com/search?q=org%3AOUSIF-ose+label%3A%22good+first+issue%22+is%3Aopen&type=issues) 的任务里挑一个：每个任务都写明要改哪里、怎样算完成 |
+| 一台已经在[设备目录](../../devices/catalog.md)里的设备 | 按型号手册运行自检命令，完成[阶段 0 和阶段 1](../../devices/README.md#s4)。把与手册不一致的地方提交为 Issue，再按[登记规则](../../devices/listing.md)更新目录 |
+| 说 MAVLink、VDA 5050 或 ROS 2 标准消息的设备 | [按协议接入](../../devices/protocols.md)，不用写读取代码。三个通用读取程序都还没有接过真机，第一份真机结果很有价值 |
+| 其他厂商的设备 | 按[接入新厂商、新型号](../../devices/new-device.md)完成只读适配，再登记进设备目录 |
 | 自有业务平台或连接器实现 | 按[接口文档](api.html)对接，以[一致性测试](conformance.md)自检 |
 | 标准编写与评审经验 | 评审 [2027 年标准草案](../../standards/2027/README.md) |
 
@@ -38,6 +40,7 @@
 
 ## 5. 治理与进展
 
+- [治理基线](https://github.com/OUSIF-ose/.github/blob/main/GOVERNANCE.md)：第一节写的是项目现在实际怎么运作，包括谁负责、怎么做决定、怎么发布。规划中的委员会和 SIG 各有成立的条件，条件满足之前不设立。
 - [社区治理说明](../../COMMUNITY.md)：组织、决策、许可和商标。PMT、TSG、SIG 和秘书处的分工以正式公示为准。
 - [版本与路线图](roadmap.md)：已发布的版本、下一个版本的工作项和 1.0 的发布条件。
 - [每周和每月进展](https://github.com/OUSIF-ose/ousif-docs/tree/main/progress)
