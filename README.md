@@ -1,5 +1,8 @@
 # OUSIF 文档与社区
 
+[![Checks](https://github.com/OUSIF-ose/ousif-docs/actions/workflows/check-bilingual.yml/badge.svg?branch=main)](https://github.com/OUSIF-ose/ousif-docs/actions/workflows/check-bilingual.yml)
+[![License](https://img.shields.io/badge/license-CC_BY_4.0-blue)](LICENSE)
+
 > 开放式无人系统接口标准体系的技术文档、标准修订、工程证据和社区治理入口。
 
 ## 从这里开始
