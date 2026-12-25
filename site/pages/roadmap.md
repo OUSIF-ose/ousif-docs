@@ -33,11 +33,16 @@
 
 ## 4. v0.11.0 的工作项
 
+下表前三项已经合并到主分支，随 0.11.0 发布；其余还在进行。
+
 | 工作项 | 内容 | 跟踪 |
 | --- | --- | --- |
+| 接入自助化 | 边缘代理做成安装包 `ousif-edge`：一条命令生成适配文件，一条命令检查，一条命令完成阶段 0、1 的自检并生成测试报告。适配文件可以留在厂商自己的仓库 | 已合并：[connector#29](https://github.com/OUSIF-ose/ousif-connector-core/pull/29)、[connector#31](https://github.com/OUSIF-ose/ousif-connector-core/pull/31) |
+| 按协议接入 | MAVLink、VDA 5050、ROS 2 三个通用的只读读取程序，设备说这些协议时不用写读取代码。用模拟设备和各协议的参考实现核对过，还没有接过真机 | 已合并：[connector#30](https://github.com/OUSIF-ose/ousif-connector-core/pull/30) |
+| 设备目录 | 每个型号一个登记文件，目录页面由它生成；登记规则规定证据等级、评审和有效期 | 已合并：[docs#21](https://github.com/OUSIF-ose/ousif-docs/pull/21) |
 | 真机验证 | 智元 D1 Ultra、智元灵犀 X2 完成阶段 0 和阶段 1，并按实测结果修订型号手册 | [connector#25](https://github.com/OUSIF-ose/ousif-connector-core/issues/25)、[connector#26](https://github.com/OUSIF-ose/ousif-connector-core/issues/26) |
 | 通用状态字段写入规范 | 以真机读数核对字段、单位与坐标系，再把格式定义移入规范仓库 | [spec#12](https://github.com/OUSIF-ose/ousif-protocol-spec/issues/12) |
-| 一致性测试覆盖 | 每个操作至少一条功能用例；引入实现能力声明（PICS） | |
+| 一致性测试覆盖 | 每个操作至少一条功能用例，v{{release}} 发布时 {{operations}} 个操作里有 {{functional}} 个；引入实现能力声明（PICS） | [conformance#13](https://github.com/OUSIF-ose/ousif-conformance-suite/issues/13)，其中适合第一次参与的是 [conformance#12](https://github.com/OUSIF-ose/ousif-conformance-suite/issues/12) |
 | 规范质量 | 自动对比两个版本之间的不兼容变更；接入 OpenAPI 规则检查 | |
 | 控制台依赖升级 | 按新的 React Hooks 规则修改代码后，升级构建工具的主版本 | [connector#19](https://github.com/OUSIF-ose/ousif-connector-core/issues/19) |
 
@@ -45,7 +50,7 @@
 
 1.0 不预设日期，以下条件全部满足后发布：
 
-1. 南向传输与消息格式定稿，并有对应的一致性测试。
+1. 南向传输与消息格式定稿，并有对应的一致性测试。现在只有草案，没有实现和用例，要做的事列在 [spec#13](https://github.com/OUSIF-ose/ousif-protocol-spec/issues/13)。
 2. 至少一个独立于参考实现的实现通过一致性测试。
 3. [2027 年标准草案](../../standards/2027/README.md)通过评审。
 4. 公布接口的兼容与弃用政策。
