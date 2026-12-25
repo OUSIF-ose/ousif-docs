@@ -33,6 +33,14 @@ ousif-edge new acme r2
 
 第一条命令安装边缘代理的公共包 [`ousif-edge`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/README.md)，它只用 Python 标准库。`acme-ousif` 可以是任何文件夹，例如厂商自己的仓库。Windows 上把下面命令里的 `python3` 换成 `python`。
 
+设备说 MAVLink、VDA 5050 或 ROS 2 标准消息的，生成时加上 `--interface`。这样读取程序不用自己写，第 5 节可以跳过；配置里填什么、能读到哪些状态，见[按协议接入](protocols.md)。
+
+```bash
+ousif-edge new acme x1 --interface mavlink
+ousif-edge new acme t100 --interface vda5050
+ousif-edge new acme m1 --interface ros2
+```
+
 厂商名用小写英文字母和数字；型号还可以用连字符，例如 `scout-pro`。同一厂商再加一个型号，换个型号名再执行一次。生成的文件都在 `adapters/acme/`：
 
 | 文件 | 内容 |
@@ -40,11 +48,11 @@ ousif-edge new acme r2
 | `bindings/r2.binding.json` | 接口绑定 |
 | `edge/r2_readonly.py` | 读取程序 |
 | `edge/config/r2.example.json` | 边缘代理配置 |
-| `edge/fake_sdk/acme_sdk.py` | 模拟的厂商 SDK，测试时代替真正的 SDK |
+| `edge/fake_sdk/acme_sdk.py` | 模拟的厂商 SDK，测试时代替真正的 SDK。加了 `--interface` 的型号没有这个文件，它们的模拟设备在 `ousif-edge` 包里 |
 | `edge/test/test_r2.py` | 读取程序的测试 |
 | `profiles/r2.device-profile.json` | 设备 Profile |
 
-它们用模拟的 SDK 马上就能运行：
+它们用模拟的 SDK 或模拟的设备马上就能运行。这时读到的每一条状态都带有提醒 `SIMULATED_SOURCE`，表示数据不是来自真机：
 
 ```bash
 python3 adapters/acme/edge/r2_readonly.py --config adapters/acme/edge/config/r2.example.json --once
@@ -64,12 +72,12 @@ python3 adapters/acme/edge/r2_readonly.py --config adapters/acme/edge/config/r2.
 
 ## 5. 写读取程序
 
-打开 `edge/r2_readonly.py`。登记、上报、断线处理都已经由公共部分做好，只需要改 `connect()` 和 `read()`：
+生成时加了 `--interface` 的型号跳过这一节。其他型号打开 `edge/r2_readonly.py`。登记、上报、断线处理都已经由公共部分做好，只需要改 `connect()` 和 `read()`：
 
 | 厂商接口 | `connect()` 做什么 | `read()` 做什么 | 参考 |
 | --- | --- | --- | --- |
 | SDK 函数 | 加载 SDK 并连接，用 `ReadOnly` 只放行读取函数 | 调用读取函数 | [D1 Ultra](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/edge/d1_readonly.py) |
-| ROS 2 话题 | 建立节点，订阅状态话题 | 取最近一次收到的消息；超过几秒没有新消息，抛出 `DeviceLost` | [灵犀 X2](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/edge/x2_readonly.py) |
+| ROS 2 话题，用的是厂商自己的消息类型 | 建立节点，订阅状态话题 | 取最近一次收到的消息；超过几秒没有新消息，抛出 `DeviceLost` | [灵犀 X2](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/agibot/edge/x2_readonly.py) |
 | MQTT、WebSocket 推送 | 建立连接，在后台保存最近一条消息和收到的时间 | 返回最近一条；太旧就抛出 `DeviceLost` | 思路与 ROS 2 相同 |
 | HTTP 接口 | 试读一次，确认地址和授权 | 请求状态接口，设置超时；失败就抛出 `DeviceLost` | — |
 | 厂商云 | 同 HTTP 或 MQTT，密钥从环境变量读取 | 同左；上报间隔不要超过厂商的调用限制 | — |
@@ -98,8 +106,8 @@ python3 adapters/acme/edge/r2_readonly.py --config adapters/acme/edge/config/r2.
    ousif-edge check
    ```
 
-3. 按[实验室电脑准备](lab-setup.md)在真实的连接器上演练一遍。
-4. 设备到场后，按[总览](README.md)第 4 节从阶段 0 开始测试。
+3. 按[实验室电脑准备](lab-setup.md)在真实的连接器上演练一遍。用模拟设备时，自检的结果是 `REHEARSAL`。
+4. 设备到场后，按[总览](README.md)第 4 节做阶段 0 和阶段 1 的自检，把生成的报告保存好。
 
 ## 8. 写型号手册
 

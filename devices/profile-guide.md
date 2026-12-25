@@ -71,6 +71,7 @@
 | --- | --- |
 | 无人机 | `UAV` |
 | 无人车、巡检车、配送车 | `UGV` |
+| 仓储搬运车、AGV、AMR | `AGV` |
 | 机器狗 | `ROBOT_DOG` |
 | 人形机器人、具身机器人 | `ROBOT` |
 | 导览、配送、清洁等服务机器人 | `SERVICE_ROBOT` |
@@ -91,6 +92,8 @@
 | HTTP 接口，或用 WebSocket 推送 JSON | `HTTP_JSON` |
 | VDA 5050（AGV、AMR 车队） | `VDA5050` |
 | 其他，例如 MAVLink、Modbus、OPC UA、串口 | `VENDOR_SDK`，在 `integration.vendor_sdk` 里写协议名称和版本 |
+
+MAVLink、VDA 5050 和 ROS 2 标准消息有通用的读取程序，见[按协议接入](protocols.md)。
 
 ## 5. 校验没通过怎么办
 

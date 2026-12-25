@@ -57,9 +57,9 @@ For a default password write only "see section … of the vendor's manual", neve
 | 4.1 Install the SDK | Commands to copy and the version that was checked |
 | 4.2 Fill in the configuration and the Profile | Where the example files are, which fields change, what `interfaces.adapter_id` is |
 | 4.3 Read once | What to confirm before starting, the command, and what a normal result looks like |
-| 4.4 Report for 10 minutes | The command, and what the console should show |
-| 4.5 Four checks | Battery, mode or attitude, disconnection and stop command: how to do each and what to expect |
-| 4.6 Finish | How to end the program, how to restore the device, which files to keep |
+| 4.4 Self-check | The complete `ousif-edge verify` command for this model, with the confirmation argument that its reader asks for; what the console should show |
+| 4.5 Four checks | Where battery and mode or attitude are seen on the device; where to disconnect when the self-check asks for it and how to connect again; what to watch on the device when the stop command is sent |
+| 4.6 Finish | How to restore the device, which files to keep |
 
 ## 5. State mapping
 
@@ -90,7 +90,7 @@ Problems that every device can have are in section 8 of [Prepare the lab compute
 
 ## 8. Test record
 
-Every model has these rows; add the checks that only this model needs.
+The report that `ousif-edge verify` writes already has the rows below: what a program can fill in is filled in, and what people confirm is left empty. Attach every report here or say where it is kept, and add the checks that only this model needs. Where the self-check cannot be run, record by hand with this table.
 
 | Item | Record |
 | --- | --- |

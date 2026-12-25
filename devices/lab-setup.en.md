@@ -120,7 +120,13 @@ curl -s -w "\nHTTP %{http_code}\n" -H "X-API-Key: $OUSIF_API_KEY" -H "Content-Ty
   http://127.0.0.1:18080/connector/v1/demo/tasks
 ```
 
-4. Clear the rehearsal data and start the connector again. **Never use `down -v` after a physical device has been connected: it deletes every record.**
+4. Go through the same once more with the self-check, which writes a test report. The result is `REHEARSAL`, and the first line of the report says so, because the values come from a stand-in for the device and the reports lasted only 1 minute. For stage 1 with a physical device, leave `--minutes` out.
+
+```bash
+python3 -m ousif_edge verify adapters/example/edge/rover_readonly.py --config adapters/example/edge/config/rover.example.json --minutes 1
+```
+
+5. Clear the rehearsal data and start the connector again. **Never use `down -v` after a physical device has been connected: it deletes every record.**
 
 ```bash
 sudo docker compose --env-file deploy/lab.env -f deploy/compose.lab.yml down -v

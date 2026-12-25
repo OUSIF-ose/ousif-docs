@@ -73,6 +73,7 @@ The remaining values must not be changed: `media_type`, `spec_version`, `collabo
 | --- | --- |
 | Drone | `UAV` |
 | Unmanned vehicle, inspection or delivery vehicle | `UGV` |
+| Warehouse transport vehicle, AGV, AMR | `AGV` |
 | Robot dog | `ROBOT_DOG` |
 | Humanoid, embodied robot | `ROBOT` |
 | Service robot for guidance, delivery or cleaning | `SERVICE_ROBOT` |
@@ -93,6 +94,8 @@ If none fits, write a new one in upper-case English, such as `ROBOT_ARM` for a r
 | An HTTP interface, or JSON pushed over WebSocket | `HTTP_JSON` |
 | VDA 5050 (AGV and AMR fleets) | `VDA5050` |
 | Anything else, such as MAVLink, Modbus, OPC UA or a serial port | `VENDOR_SDK`, with the name and version of the protocol in `integration.vendor_sdk` |
+
+MAVLink, VDA 5050 and standard ROS 2 messages have generic readers; see [Connect by protocol](protocols.en.md).
 
 ## 5. When the check fails
 
