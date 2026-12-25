@@ -10,6 +10,7 @@ import { home, homeEn } from './src/home.mjs';
 import { DOCS, documentBody, shell } from './src/layout.mjs';
 import { render } from './src/markdown.mjs';
 import { toolPage } from './src/tool-page.mjs';
+import { entries } from '../scripts/build-catalog.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repository = path.resolve(here, '..');
@@ -25,9 +26,9 @@ const manual = (name, zh, en) => [
   { lang: 'en', label: en, file: `devices/${name === 'index' ? 'README' : name}.en.md`, out: `en/devices/${name}.html`, twin: `devices/${name}.html`, section: 'en/devices/index.html' },
 ];
 const general = [
-  manual('index', '总览', 'Overview'), manual('lab-setup', '实验室电脑准备', 'Prepare the lab computer'), manual('profile-guide', '设备 Profile 填写指南', 'Device Profile guide'), manual('state-fields', '通用状态字段', 'Common state fields'),
+  manual('index', '总览', 'Overview'), manual('catalog', '设备目录', 'Device catalog'), manual('lab-setup', '实验室电脑准备', 'Prepare the lab computer'), manual('profile-guide', '设备 Profile 填写指南', 'Device Profile guide'), manual('state-fields', '通用状态字段', 'Common state fields'),
 ];
-const adapting = [manual('new-device', '接入新厂商、新型号', 'New vendor or model'), manual('protocols', '按协议接入', 'Connect by protocol'), manual('vendor-form', '厂商信息表', 'Vendor form'), manual('model-template', '型号手册模板', 'Template for a manual')];
+const adapting = [manual('new-device', '接入新厂商、新型号', 'New vendor or model'), manual('protocols', '按协议接入', 'Connect by protocol'), manual('vendor-form', '厂商信息表', 'Vendor form'), manual('model-template', '型号手册模板', 'Template for a manual'), manual('listing', '设备目录的登记规则', 'Rules of the device catalog')];
 // Every other page in devices/ is the manual of one model. A new one appears here without a change to the site.
 const known = [...general, ...adapting].map(([item]) => item.file);
 const models = fs.readdirSync(path.join(repository, 'devices')).filter((name) => name.endsWith('.md') && !name.endsWith('.en.md') && !known.includes(`devices/${name}`)).sort().map((name) => {
@@ -52,6 +53,8 @@ const downloads = fs.readdirSync(path.join(repository, 'devices')).filter((name)
 // The home page has no Markdown source; pages link to it as index.html.
 const routes = Object.fromEntries([...pages.map((item) => [item.file, item.out]), ...downloads.map((file) => [file, file]), ['site/pages/index.html', 'index.html']]);
 
+// The models on the home page are those of the device catalog. A wrong entry stops the build with what is wrong.
+const catalog = entries();
 fs.rmSync(dist, { recursive: true, force: true });
 const write = (file, text) => { fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true }); fs.writeFileSync(path.join(dist, file), text); };
 const index = [];
@@ -70,8 +73,8 @@ for (const item of pages) {
   }));
   for (const part of sections) index.push({ l: lang, p: title, h: part.title, u: `${out}${part.level === 1 ? '' : `#${part.id}`}`, x: part.text.slice(0, 1200) });
 }
-write('index.html', shell({ out: 'index.html', twin: 'en/index.html', title: 'OUSIF 开放无人系统接口', description: 'OUSIF 是面向无人机、机器人和无人车的开放接口标准，由接口规范、参考实现和一致性测试三部分组成。', body: fill(home('index.html')) }));
-write('en/index.html', shell({ out: 'en/index.html', lang: 'en', twin: 'index.html', title: 'OUSIF open interfaces for unmanned systems', description: 'OUSIF is an open interface standard for drones, robots and unmanned vehicles: a specification, a reference implementation and a conformance suite.', body: fill(homeEn('en/index.html')) }));
+write('index.html', shell({ out: 'index.html', twin: 'en/index.html', title: 'OUSIF 开放无人系统接口', description: 'OUSIF 是面向无人机、机器人和无人车的开放接口标准，由接口规范、参考实现和一致性测试三部分组成。', body: fill(home('index.html', catalog)) }));
+write('en/index.html', shell({ out: 'en/index.html', lang: 'en', twin: 'index.html', title: 'OUSIF open interfaces for unmanned systems', description: 'OUSIF is an open interface standard for drones, robots and unmanned vehicles: a specification, a reference implementation and a conformance suite.', body: fill(homeEn('en/index.html', catalog)) }));
 
 write('site/search.js', `self.OUSIF_INDEX = ${JSON.stringify(index)};\n`);
 for (const name of ['site.css', 'site.js']) fs.copyFileSync(path.join(here, 'src', name), path.join(dist, 'site', name));

@@ -113,7 +113,7 @@ python3 adapters/acme/edge/r2_readonly.py --config adapters/acme/edge/config/r2.
 
 1. 复制[型号手册模板](model-template.md)，中英文各一份，文件名用 `厂商-型号`，例如 `acme-r2.md`、`acme-r2.en.md`。
 2. 保留九个小节，逐项填写。没有在真机上验证过的内容，在开头写明。
-3. 在[总览](README.md)第 1 节的表里加一行。
+3. 按[设备目录的登记规则](listing.md)加一个登记文件，型号就会出现在[设备目录](catalog.md)里。
 
 ## 9. 提交
 
@@ -122,7 +122,7 @@ python3 adapters/acme/edge/r2_readonly.py --config adapters/acme/edge/config/r2.
 - 留在厂商自己的仓库。SDK 和适配文件都由厂商保管，在型号手册里写明仓库的地址。
 - 贡献到 `ousif-connector-core`：把 `adapters/acme/` 放进该仓库的 `adapters/`，开一个 PR，CI 会执行同样的 `ousif-edge check`。
 
-型号手册都提交到 `ousif-docs`，开一个 PR。说明里写清：
+型号手册和设备目录的登记文件都提交到 `ousif-docs`，开一个 PR。说明里写清：
 
 - 厂商资料的来源和版本。
 - 做过哪些测试，哪些还没有在真机上验证。

@@ -2,6 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import Ajv2020 from 'ajv/dist/2020.js';
+import { entries, problems, schema } from '../../scripts/build-catalog.mjs';
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(site, 'dist');
@@ -41,8 +43,33 @@ for (const entry of index) {
   const [page, hash] = entry.u.split('#');
   check(pages[page] && (!hash || ids[page].has(hash)), `search: ${entry.u} does not exist`);
 }
+
+// The device catalog is checked by a small validator of its own, so that the checks of the repository need no installation.
+// A complete validator must give the same verdict, for every entry and for every one-place change of it.
+const complete = new Ajv2020({ allErrors: true, strict: true }).compile(schema);
+function* changed(value, put) {
+  for (const other of [undefined, null, '', 'x', 0, 1.5, 7, true, [], {}, ['x'], { zh: 'x' }]) if (JSON.stringify(other) !== JSON.stringify(value)) yield put(other);
+  if (typeof value === 'string') for (const other of [value.toUpperCase(), `${value} `, value.slice(0, 1), `https://github.com/a/b/pull/1`, 'a'.repeat(64), '2026-13-01', '2026-01-01']) if (other !== value) yield put(other);
+  if (Array.isArray(value)) {
+    for (let index = 0; index < value.length; index += 1) yield* changed(value[index], (other) => put(value.map((old, at) => (at === index ? other : old)).filter((old) => old !== undefined)));
+  } else if (value && typeof value === 'object') {
+    yield put({ ...value, unknown_field: 1 });
+    for (const name of Object.keys(value)) yield* changed(value[name], (other) => { const copy = { ...value }; if (other === undefined) delete copy[name]; else copy[name] = other; return put(copy); });
+  }
+}
+let variants = 0;
+const record = { date: '2026-12-20', variant: 'x', firmware: '1', sdk: '1', stage: 1, tool: 'ousif-edge 0.5.0', report_sha256: 'a'.repeat(64), reviewed_in: 'https://github.com/OUSIF-ose/ousif-docs/pull/1' };
+for (const entry of entries().flatMap((item) => [item, { ...item, adapter: { ...item.adapter, ref: 'b'.repeat(40) }, evidence: { ...item.evidence, level: 'DEVICE_VERIFIED', stage: 1, records: [record] } }])) {
+  for (const variant of [entry, ...changed(entry, (other) => other)]) {
+    variants += 1;
+    const [mine, theirs] = [problems(variant, schema).length === 0, complete(variant)];
+    if (mine !== theirs) { failures.push(`device catalog: scripts/build-catalog.mjs ${mine ? 'accepts' : 'refuses'} what a complete validator ${theirs ? 'accepts' : 'refuses'}: ${JSON.stringify(variant).slice(0, 300)}`); break; }
+  }
+}
+
 if (failures.length) {
   console.error(failures.map((item) => `FAIL ${item}`).join('\n'));
   process.exit(1);
 }
+console.log(`PASS device catalog: the validator of scripts/build-catalog.mjs and Ajv agree on ${variants} entries and one-place changes of them.`);
 console.log(`PASS site: ${Object.keys(pages).length} pages, ${links} links, ${index.length} search entries; nothing is loaded from other servers.`);

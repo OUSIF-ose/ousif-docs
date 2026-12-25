@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OUSIF device catalog entry",
+  "description": "One model in the device catalog: what it is, where its adapter files are, and how far the evidence for its onboarding goes. The rules are in devices/listing.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "vendor", "model", "variants", "device_type", "kind", "transport", "interface", "access", "manual", "adapter", "evidence", "updated"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)+$", "description": "vendor-model in lower case; the name of the file without .json." },
+    "vendor": { "$ref": "#/$defs/text" },
+    "model": { "$ref": "#/$defs/text" },
+    "variants": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "The exact models that this entry covers, one by one. A series name does not stand for its members." },
+    "device_type": { "type": "string", "pattern": "^[A-Z][A-Z_]{1,31}$", "description": "As in the Device Profile." },
+    "kind": { "$ref": "#/$defs/text" },
+    "transport": { "enum": ["MQTT5", "HTTP_JSON", "ROS2", "VDA5050", "VENDOR_SDK"], "description": "As in the Device Profile." },
+    "interface": { "$ref": "#/$defs/text" },
+    "access": { "enum": ["READ_ONLY"], "description": "What the adapter does with the device today." },
+    "manual": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The manual of the model: devices/<manual>.md and devices/<manual>.en.md." },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "path", "profile_ids"],
+      "properties": {
+        "repository": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "path": { "type": "string", "minLength": 1 },
+        "ref": { "type": "string", "pattern": "^[0-9a-f]{40}$", "description": "The commit that was reviewed. Required for an adapter outside ousif-connector-core, where CI does not check every change." },
+        "profile_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{2,127}$" } }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "summary", "records"],
+      "properties": {
+        "level": { "enum": ["DECLARED", "SIMULATED", "DEVICE_VERIFIED"], "description": "DECLARED: the files and the manual exist. SIMULATED: ousif-edge check passes with a stand-in. DEVICE_VERIFIED: a report of ousif-edge verify with the result PASS for a named model and firmware." },
+        "stage": { "type": "integer", "minimum": 0, "maximum": 4, "description": "The highest test stage passed on a physical device. Only with DEVICE_VERIFIED." },
+        "summary": { "$ref": "#/$defs/text" },
+        "records": { "type": "array", "items": { "$ref": "#/$defs/record" } }
+      }
+    },
+    "updated": { "$ref": "#/$defs/date" }
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "en"],
+      "properties": { "zh": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 } }
+    },
+    "date": { "type": "string", "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+    "record": {
+      "description": "One passed test on a physical device: a report of ousif-edge verify whose manual confirmations are filled in and signed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "variant", "firmware", "stage", "tool", "report_sha256", "reviewed_in"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "variant": { "type": "string", "minLength": 1, "description": "One of variants." },
+        "firmware": { "type": "string", "minLength": 1 },
+        "sdk": { "type": "string", "minLength": 1 },
+        "stage": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "tool": { "type": "string", "pattern": "^ousif-edge [0-9]+\\.[0-9]+\\.[0-9]+", "description": "The tool that wrote the report, with its version." },
+        "report_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of report.json. The report itself stays with the applicant." },
+        "reviewed_in": { "type": "string", "pattern": "^https://github\\.com/[^\\s]+/pull/[0-9]+$", "description": "The pull request in which the report was reviewed." }
+      }
+    }
+  }
+}

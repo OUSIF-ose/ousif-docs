@@ -1,0 +1,26 @@
+{
+  "id": "agibot-x2",
+  "vendor": { "zh": "智元", "en": "AgiBot" },
+  "model": { "zh": "灵犀 X2", "en": "Lingxi X2" },
+  "variants": ["Lingxi X2 Ultra", "Lingxi X2 EDU"],
+  "device_type": "ROBOT",
+  "kind": { "zh": "人形机器人", "en": "Humanoid robot" },
+  "transport": "ROS2",
+  "interface": { "zh": "ROS 2 话题，消息类型来自厂商的 AimDK", "en": "ROS 2 topics with the message types of the vendor's AimDK" },
+  "access": "READ_ONLY",
+  "manual": "agibot-x2",
+  "adapter": {
+    "repository": "https://github.com/OUSIF-ose/ousif-connector-core",
+    "path": "adapters/agibot",
+    "profile_ids": ["agibot-x2-remote-guide"]
+  },
+  "evidence": {
+    "level": "SIMULATED",
+    "summary": {
+      "zh": "只读程序用模拟的 ROS 2 测试通过，还没有在真机上运行过",
+      "en": "The read-only program passes its tests with a simulated ROS 2; it has not been run on a physical robot"
+    },
+    "records": []
+  },
+  "updated": "2026-12-26"
+}

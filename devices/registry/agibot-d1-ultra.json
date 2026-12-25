@@ -1,0 +1,26 @@
+{
+  "id": "agibot-d1-ultra",
+  "vendor": { "zh": "智元", "en": "AgiBot" },
+  "model": { "zh": "D1 Ultra", "en": "D1 Ultra" },
+  "variants": ["D1 Ultra"],
+  "device_type": "ROBOT_DOG",
+  "kind": { "zh": "机器狗", "en": "Robot dog" },
+  "transport": "VENDOR_SDK",
+  "interface": { "zh": "厂商的本地 SDK", "en": "Local SDK of the vendor" },
+  "access": "READ_ONLY",
+  "manual": "agibot-d1-ultra",
+  "adapter": {
+    "repository": "https://github.com/OUSIF-ose/ousif-connector-core",
+    "path": "adapters/agibot",
+    "profile_ids": ["agibot-d1-ultra-highlevel"]
+  },
+  "evidence": {
+    "level": "SIMULATED",
+    "summary": {
+      "zh": "只读程序用模拟的 SDK 测试通过，还没有在真机上运行过",
+      "en": "The read-only program passes its tests with a simulated SDK; it has not been run on a physical robot"
+    },
+    "records": []
+  },
+  "updated": "2026-12-26"
+}

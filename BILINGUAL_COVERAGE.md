@@ -25,7 +25,7 @@
 | [契约迁移说明](https://github.com/OUSIF-ose/ousif-protocol-spec/blob/main/MIGRATION.md) | [MIGRATION.en.md](https://github.com/OUSIF-ose/ousif-protocol-spec/blob/main/MIGRATION.en.md) | 同上 |
 | [D1 Ultra 部署指南](D1_ULTRA_TELEOP_DEPLOYMENT.md) | [D1_ULTRA_TELEOP_DEPLOYMENT.en.md](D1_ULTRA_TELEOP_DEPLOYMENT.en.md) | `ousif-docs/scripts/check-bilingual.mjs` |
 | [灵犀 X2 部署指南](X2_REMOTE_GUIDE_DEPLOYMENT.md) | [X2_REMOTE_GUIDE_DEPLOYMENT.en.md](X2_REMOTE_GUIDE_DEPLOYMENT.en.md) | 同上 |
-| [设备接入手册](devices/README.md)，共 6 组（2026-12-24 新增，未计入上表） | [devices/README.en.md](devices/README.en.md) 等 | `ousif-docs/scripts/check-devices.mjs` |
+| [设备接入手册](devices/README.md)，共 12 组（2026-12-26，未计入上表） | [devices/README.en.md](devices/README.en.md) 等 | `ousif-docs/scripts/check-devices.mjs` |
 | [标准修订与新版本立项建议](STANDARD_REVIEW_2026-12-04.md) | [STANDARD_REVIEW_2026-12-04.en.md](STANDARD_REVIEW_2026-12-04.en.md) | 同上 |
 | [贡献指南](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) | [CONTRIBUTING.en.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.en.md) | `.github/scripts/check-bilingual.mjs` |
 | [安全政策](https://github.com/OUSIF-ose/.github/blob/main/SECURITY.md) | [SECURITY.en.md](https://github.com/OUSIF-ose/.github/blob/main/SECURITY.en.md) | 同上 |

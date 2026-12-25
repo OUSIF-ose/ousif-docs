@@ -43,6 +43,8 @@ node run-all.mjs --target http://127.0.0.1:8080
 
 一致性测试只产生 `SIMULATED` 等级的证据。通过测试不等于产品认证、厂商兼容或真机安全验收。
 
+各个设备型号的接入证据做到了哪一级，公布在[设备目录](../../devices/catalog.md)里，登记和评审的办法见[设备目录的登记规则](../../devices/listing.md)。
+
 ## 4. 各版本的测试结果
 
 参考实现每次发布前运行全部用例，其中真机边界的用例对另一个允许登记真机的实例运行。报告附在[参考实现的发布页](https://github.com/OUSIF-ose/ousif-connector-core/releases)。
