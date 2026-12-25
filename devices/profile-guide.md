@@ -15,8 +15,8 @@
    | 情况 | 从哪里取 |
    | --- | --- |
    | 已有手册的型号 | 型号手册第 4 节写明的示例文件 |
-   | 新厂商、新型号 | 用命令 `npm run new-adapter -- 厂商 型号` 生成，见[接入新厂商、新型号](new-device.md) |
-   | 只想先看格式 | [示例设备的 Profile](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/example/profiles/rover.device-profile.json) |
+   | 新厂商、新型号 | 用命令 `ousif-edge new 厂商 型号` 生成，见[接入新厂商、新型号](new-device.md) |
+   | 只想先看格式 | [示例设备的 Profile](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/ousif_edge/templates/adapters/example/profiles/rover.device-profile.json) |
 
 2. 填写第 3 节的 8 个字段。新型号还要填第 4 节的字段。
 3. 按[实验室电脑准备](lab-setup.md)第 5 节的命令校验，直到显示 `PASS`。

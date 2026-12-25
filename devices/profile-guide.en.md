@@ -17,8 +17,8 @@ All vendors and all kinds of devices use the same format. It is a declaration by
    | Case | Where to get it |
    | --- | --- |
    | A model with a manual | The example file named in section 4 of the model's manual |
-   | A new vendor or model | Created by the command `npm run new-adapter -- vendor model`, see [Connect a new vendor or model](new-device.en.md) |
-   | You only want to see the format | [The Profile of the example device](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/example/profiles/rover.device-profile.json) |
+   | A new vendor or model | Created by the command `ousif-edge new vendor model`, see [Connect a new vendor or model](new-device.en.md) |
+   | You only want to see the format | [The Profile of the example device](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/ousif_edge/templates/adapters/example/profiles/rover.device-profile.json) |
 
 2. Fill in the 8 fields of section 3. For a new model, also fill in the fields of section 4.
 3. Check it with the command in section 5 of [Prepare the lab computer](lab-setup.en.md) until it prints `PASS`.

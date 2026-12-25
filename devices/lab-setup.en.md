@@ -43,13 +43,15 @@ sudo nmcli con up "$NAME"
 
 ```bash
 sudo apt update
-sudo apt install -y git curl docker.io docker-compose-v2
+sudo apt install -y git curl docker.io docker-compose-v2 python3-pip
 sudo install -d -o "$USER" /opt/ousif-connector-core /opt/ousif-protocol-spec /etc/ousif
 git clone https://github.com/OUSIF-ose/ousif-connector-core.git /opt/ousif-connector-core
 git clone https://github.com/OUSIF-ose/ousif-protocol-spec.git /opt/ousif-protocol-spec
+python3 -m pip install --user /opt/ousif-connector-core/packages/edge
+python3 -m ousif_edge --version
 ```
 
-Section 4 of each model's manual installs the vendor SDK.
+The last two commands install `ousif-edge`, the package that every edge agent shares, and print its version. Section 4 of each model's manual installs the vendor SDK.
 
 ## 3. Start the connector
 
@@ -76,7 +78,7 @@ By default the console opens on this computer only. If another computer in the l
 
 ## 5. Place the Device Profile and the configuration
 
-The example files of each model are in `adapters/<vendor>/`. Set the first two lines to your vendor and model; the Lingxi X2 Ultra, for example, is `x2-ultra`:
+The example files of each model are in `adapters/<vendor>/`. Set the first two lines to your vendor and model; the Lingxi X2 Ultra, for example, is `x2-ultra`. If the vendor keeps the adapter files, set the third line to the folder that the vendor provides:
 
 ```bash
 VENDOR=agibot
@@ -99,11 +101,12 @@ sudo docker run --rm -v /opt/ousif-protocol-spec:/spec -v /etc/ousif:/profiles:r
 
 ## 6. Rehearse without a physical device
 
-The repository contains an example device with a stand-in for the vendor SDK, so the whole procedure can be rehearsed:
+`ousif-edge` brings an example device with a stand-in for the vendor SDK, so the whole procedure can be rehearsed:
 
 ```bash
-cd /opt/ousif-connector-core
-set -a; . deploy/lab.env; set +a        # loads the API key into this terminal
+mkdir -p ~/ousif-rehearsal && cd ~/ousif-rehearsal
+python3 -m ousif_edge example           # creates adapters/example/ in the current folder
+set -a; . /opt/ousif-connector-core/deploy/lab.env; set +a        # loads the API key into this terminal
 python3 adapters/example/edge/rover_readonly.py --config adapters/example/edge/config/rover.example.json
 ```
 
@@ -137,7 +140,7 @@ alias lab='sudo docker compose --env-file deploy/lab.env -f deploy/compose.lab.y
 | Show the log | `lab logs --tail 100` |
 | Stop, start | `lab stop`, `lab start` |
 | Back up the data | `lab stop`, then the backup command below, then `lab start` |
-| Upgrade | Back up, note the current commit with `git log --oneline -1`, run `git pull --ff-only`, then `lab up -d --build` |
+| Upgrade | Back up, note the current commit with `git log --oneline -1`, run `git pull --ff-only`, then `lab up -d --build`, and run the `pip install` command of section 2 again |
 | Go back to the old version | `git checkout` with the noted commit, then `lab up -d --build` |
 
 ```bash

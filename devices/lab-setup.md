@@ -41,13 +41,15 @@ sudo nmcli con up "$NAME"
 
 ```bash
 sudo apt update
-sudo apt install -y git curl docker.io docker-compose-v2
+sudo apt install -y git curl docker.io docker-compose-v2 python3-pip
 sudo install -d -o "$USER" /opt/ousif-connector-core /opt/ousif-protocol-spec /etc/ousif
 git clone https://github.com/OUSIF-ose/ousif-connector-core.git /opt/ousif-connector-core
 git clone https://github.com/OUSIF-ose/ousif-protocol-spec.git /opt/ousif-protocol-spec
+python3 -m pip install --user /opt/ousif-connector-core/packages/edge
+python3 -m ousif_edge --version
 ```
 
-厂商 SDK 按各型号手册的第 4 节安装。
+最后两条命令安装边缘代理的公共包 `ousif-edge`，并显示它的版本。厂商 SDK 按各型号手册的第 4 节安装。
 
 ## 3. 启动连接器
 
@@ -74,7 +76,7 @@ curl --fail http://127.0.0.1:18080/healthz
 
 ## 5. 放好设备 Profile 和配置
 
-每个型号的示例文件在 `adapters/<厂商>/` 下。前两行换成你的厂商和型号，例如灵犀 X2 Ultra 的型号写 `x2-ultra`：
+每个型号的示例文件在 `adapters/<厂商>/` 下。前两行换成你的厂商和型号，例如灵犀 X2 Ultra 的型号写 `x2-ultra`。适配文件由厂商自己保管的，第三行换成厂商给的文件夹：
 
 ```bash
 VENDOR=agibot
@@ -97,11 +99,12 @@ sudo docker run --rm -v /opt/ousif-protocol-spec:/spec -v /etc/ousif:/profiles:r
 
 ## 6. 没有真机时先演练
 
-仓库里有一台示例设备，自带模拟的 SDK，可以先把整个过程走一遍：
+`ousif-edge` 里带着一台示例设备，自带模拟的 SDK，可以先把整个过程走一遍：
 
 ```bash
-cd /opt/ousif-connector-core
-set -a; . deploy/lab.env; set +a        # 把访问密钥读进当前终端
+mkdir -p ~/ousif-rehearsal && cd ~/ousif-rehearsal
+python3 -m ousif_edge example           # 在当前文件夹生成 adapters/example/
+set -a; . /opt/ousif-connector-core/deploy/lab.env; set +a        # 把访问密钥读进当前终端
 python3 adapters/example/edge/rover_readonly.py --config adapters/example/edge/config/rover.example.json
 ```
 
@@ -135,7 +138,7 @@ alias lab='sudo docker compose --env-file deploy/lab.env -f deploy/compose.lab.y
 | 看日志 | `lab logs --tail 100` |
 | 停止、启动 | `lab stop`、`lab start` |
 | 备份数据 | 先 `lab stop`，再执行下方的备份命令，最后 `lab start` |
-| 升级 | 先备份，用 `git log --oneline -1` 记下当前提交号，再 `git pull --ff-only`，然后 `lab up -d --build` |
+| 升级 | 先备份，用 `git log --oneline -1` 记下当前提交号，再 `git pull --ff-only`，然后 `lab up -d --build`，最后重新执行第 2 节的 `pip install` 命令 |
 | 退回旧版本 | `git checkout 记下的提交号`，再 `lab up -d --build` |
 
 ```bash

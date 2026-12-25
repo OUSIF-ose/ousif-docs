@@ -7,9 +7,9 @@
 | 组成 | 位置 | 说明 |
 | --- | --- | --- |
 | 连接器核心 | `packages/core` | 北向接口、设备登记、遥测、指令事务、控制租约和审计 |
-| 边缘代理公共库 | `packages/edge` | 真机只读接入的公共部分，以及新厂商的适配模板 |
+| 边缘代理 | `packages/edge` | 可以安装的 Python 包 `ousif-edge`：真机只读接入的公共部分、检查命令和新厂商的适配模板 |
 | 风险减量库 | `packages/risk-reduction` | 风险事件的评估规则 |
-| 适配器 | `adapters/` | 智元、大疆、配送流程的适配器和一台示例设备 |
+| 适配器 | `adapters/` | 智元、大疆和配送流程的适配器 |
 | 控制台 | `apps/console` | 浏览器界面 |
 | 部署配置 | `deploy/` | Docker Compose 文件、Nginx 示例和说明 |
 

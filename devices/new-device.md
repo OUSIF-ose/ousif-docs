@@ -23,14 +23,15 @@
 
 ## 3. 生成一套文件
 
-需要 Node.js 24 和 Python 3.10 以上，在自己的开发电脑上做，不需要真机：
+需要 Python 3.10 以上，在自己的开发电脑上做。不需要真机，也不需要克隆任何仓库：
 
 ```bash
-git clone https://github.com/OUSIF-ose/ousif-connector-core.git
-cd ousif-connector-core
-npm install
-npm run new-adapter -- acme r2
+pip install "git+https://github.com/OUSIF-ose/ousif-connector-core.git#subdirectory=packages/edge"
+mkdir acme-ousif && cd acme-ousif
+ousif-edge new acme r2
 ```
+
+第一条命令安装边缘代理的公共包 [`ousif-edge`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/README.md)，它只用 Python 标准库。`acme-ousif` 可以是任何文件夹，例如厂商自己的仓库。Windows 上把下面命令里的 `python3` 换成 `python`。
 
 厂商名用小写英文字母和数字；型号还可以用连字符，例如 `scout-pro`。同一厂商再加一个型号，换个型号名再执行一次。生成的文件都在 `adapters/acme/`：
 
@@ -49,11 +50,11 @@ npm run new-adapter -- acme r2
 python3 adapters/acme/edge/r2_readonly.py --config adapters/acme/edge/config/r2.example.json --once
 ```
 
-要自己填写的地方都标着 `TODO`，用 `grep -rn TODO adapters/acme` 列出来。没有填完，测试不会通过，也不能登记真机。
+要自己填写的地方都标着 `TODO`，`ousif-edge check` 会逐个文件列出所在的行。没有填完，检查不会通过，也不能登记真机。
 
 ## 4. 写接口绑定
 
-打开 `bindings/r2.binding.json`，把厂商信息表第 4 节的内容填进去。格式由 [`binding.schema.json`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/binding.schema.json) 检查，要点是：
+打开 `bindings/r2.binding.json`，把厂商信息表第 4 节的内容填进去。格式由 [`binding.schema.json`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/ousif_edge/schemas/binding.schema.json) 检查，要点是：
 
 - `state` 里每个状态写一条：[通用状态字段](state-fields.md)的名称、厂商的接口、单位和换算方法。
 - `connection.takes_control`：连接后遥控器会失去控制权的写 `true`。
@@ -91,10 +92,10 @@ python3 adapters/acme/edge/r2_readonly.py --config adapters/acme/edge/config/r2.
 ## 7. 测试
 
 1. 把 `edge/fake_sdk/acme_sdk.py` 改成与厂商 SDK 相同的函数和单位，再让 `edge/test/test_r2.py` 覆盖这几种情况：正常读取、连不上、读到一半断开、SDK 没安装、动作函数调用不到。
-2. 执行下面的命令。它对每一个厂商做同样的检查：单元测试，Profile、绑定和配置的格式，状态名称，以及有没有留下 `TODO`。
+2. 执行下面的命令。它运行单元测试，检查 Profile、绑定和配置的格式，核对状态名称，并列出还留着的 `TODO`。每一处都写明在哪个文件、要改什么；全部通过时返回 0，可以放进自己的 CI。
 
    ```bash
-   npm test --workspace @ousif/edge
+   ousif-edge check
    ```
 
 3. 按[实验室电脑准备](lab-setup.md)在真实的连接器上演练一遍。
@@ -108,7 +109,12 @@ python3 adapters/acme/edge/r2_readonly.py --config adapters/acme/edge/config/r2.
 
 ## 9. 提交
 
-代码提交到 `ousif-connector-core`，手册提交到 `ousif-docs`，各开一个 PR。说明里写清：
+适配文件放在哪里，由厂商决定：
+
+- 留在厂商自己的仓库。SDK 和适配文件都由厂商保管，在型号手册里写明仓库的地址。
+- 贡献到 `ousif-connector-core`：把 `adapters/acme/` 放进该仓库的 `adapters/`，开一个 PR，CI 会执行同样的 `ousif-edge check`。
+
+型号手册都提交到 `ousif-docs`，开一个 PR。说明里写清：
 
 - 厂商资料的来源和版本。
 - 做过哪些测试，哪些还没有在真机上验证。

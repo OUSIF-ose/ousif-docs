@@ -2,7 +2,7 @@
 
 > 所有厂商的设备用同一套名称、单位和含义上报状态。换一家厂商，控制台和上层系统都不用改。
 >
-> 试用中，真机测试之后写进规范。格式定义见 [`device-state.schema.json`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/device-state.schema.json)，本页与它保持一致，由检查脚本核对。
+> 试用中，真机测试之后写进规范。格式定义见 [`device-state.schema.json`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/ousif_edge/schemas/device-state.schema.json)，本页与它保持一致，由检查脚本核对。
 
 ## 1. 五条规则
 
@@ -66,10 +66,10 @@
 
 ## 3. 怎么核对
 
-边缘代理加 `--once` 运行时，读一次状态并核对名称、类型、范围和 Profile，不一致的地方会写明怎么改。先用示例设备看看效果：
+边缘代理加 `--once` 运行时，读一次状态并核对名称、类型、范围和 Profile，不一致的地方会写明怎么改。先用示例设备看看效果。示例设备按[实验室电脑准备](lab-setup.md)第 6 节的前两条命令生成：
 
 ```bash
-cd /opt/ousif-connector-core
+cd ~/ousif-rehearsal
 python3 adapters/example/edge/rover_readonly.py --config adapters/example/edge/config/rover.example.json --once
 ```
 
