@@ -2,7 +2,7 @@
 
 > Devices of every vendor report their state with the same names, units and meanings. With another vendor, neither the console nor the systems above it have to change.
 >
-> On trial; the fields move into the specification after the tests on physical devices. They are defined in [`device-state.schema.json`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/device-state.schema.json), and a script checks that this page says the same.
+> On trial; the fields move into the specification after the tests on physical devices. They are defined in [`device-state.schema.json`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/ousif_edge/schemas/device-state.schema.json), and a script checks that this page says the same.
 >
 > This is the full English translation of [`state-fields.md`](state-fields.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.
 
@@ -68,10 +68,10 @@ The edge agent adds `source` (the interface that the values come from), `boot_id
 
 ## 3. How to check
 
-With `--once` the edge agent reads the state once and checks names, types, ranges and the Profile. If something does not match, it says how to correct it. Try it with the example device first:
+With `--once` the edge agent reads the state once and checks names, types, ranges and the Profile. If something does not match, it says how to correct it. Try it with the example device first; the first two commands in section 6 of [Prepare the lab computer](lab-setup.en.md) create it:
 
 ```bash
-cd /opt/ousif-connector-core
+cd ~/ousif-rehearsal
 python3 adapters/example/edge/rover_readonly.py --config adapters/example/edge/config/rover.example.json --once
 ```
 

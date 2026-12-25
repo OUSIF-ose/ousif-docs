@@ -25,14 +25,15 @@ Send the [vendor form](vendor-form.en.md) to the vendor. When it comes back, loo
 
 ## 3. Create the files
 
-This needs Node.js 24 and Python 3.10 or later on your development computer, and no physical device:
+This needs Python 3.10 or later on your development computer. It needs no physical device and no copy of any repository:
 
 ```bash
-git clone https://github.com/OUSIF-ose/ousif-connector-core.git
-cd ousif-connector-core
-npm install
-npm run new-adapter -- acme r2
+pip install "git+https://github.com/OUSIF-ose/ousif-connector-core.git#subdirectory=packages/edge"
+mkdir acme-ousif && cd acme-ousif
+ousif-edge new acme r2
 ```
+
+The first command installs [`ousif-edge`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/README.en.md), the package that every edge agent shares; it uses the Python standard library only. `acme-ousif` can be any folder, for example a repository of the vendor. On Windows, write `python` instead of `python3` in the commands below.
 
 The vendor is written in lower-case letters and digits; the model may also contain hyphens, such as `scout-pro`. For a further model of the same vendor, run the command again with the other model. All files are in `adapters/acme/`:
 
@@ -51,11 +52,11 @@ They run at once with the stand-in for the SDK:
 python3 adapters/acme/edge/r2_readonly.py --config adapters/acme/edge/config/r2.example.json --once
 ```
 
-Everything you have to fill in is marked `TODO`; `grep -rn TODO adapters/acme` lists it. Until all of it is done, the tests fail and no physical device can be registered.
+Everything you have to fill in is marked `TODO`; `ousif-edge check` lists the lines, file by file. Until all of it is done, the check fails and no physical device can be registered.
 
 ## 4. Write the interface binding
 
-Open `bindings/r2.binding.json` and enter the answers from section 4 of the vendor form. The format is checked by [`binding.schema.json`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/binding.schema.json). The main points:
+Open `bindings/r2.binding.json` and enter the answers from section 4 of the vendor form. The format is checked by [`binding.schema.json`](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/ousif_edge/schemas/binding.schema.json). The main points:
 
 - `state` has one entry per state: the name of the [common state field](state-fields.en.md), the vendor interface, the unit and the conversion.
 - `connection.takes_control` is `true` if the remote controller loses control when a program connects.
@@ -93,10 +94,10 @@ The rules are the same for every vendor:
 ## 7. Test
 
 1. Give `edge/fake_sdk/acme_sdk.py` the same functions and units as the vendor SDK. `edge/test/test_r2.py` must cover: a normal reading, no answer, a connection that is lost while reading, a missing SDK, and motion functions that cannot be reached.
-2. Run the command below. It checks every vendor in the same way: unit tests, the format of the Profile, binding and configuration, the names of the states, and whether a `TODO` is left.
+2. Run the command below. It runs the unit tests, checks the format of the Profile, binding and configuration and the names of the states, and lists every `TODO` that is left. Each finding names the file and what to change; the command returns 0 when everything fits, so it can run in your own CI.
 
    ```bash
-   npm test --workspace @ousif/edge
+   ousif-edge check
    ```
 
 3. Rehearse with a real connector as described in [Prepare the lab computer](lab-setup.en.md).
@@ -110,7 +111,12 @@ The rules are the same for every vendor:
 
 ## 9. Submit
 
-The code goes to `ousif-connector-core` and the manual to `ousif-docs`, one pull request each. State in the description:
+Where the adapter files live is the vendor's choice:
+
+- In a repository of the vendor. The SDK and the adapter files stay with the vendor; the manual of the model names the repository.
+- In `ousif-connector-core`: put `adapters/acme/` into `adapters/` of that repository and open a pull request; CI runs the same `ousif-edge check`.
+
+The manual of the model always goes to `ousif-docs`, as a pull request. State in the description:
 
 - Sources and versions of the vendor documents.
 - Which tests were done, and what has not been verified on a physical device.

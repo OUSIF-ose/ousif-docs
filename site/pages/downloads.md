@@ -17,8 +17,8 @@
 | 文件 | 用途 |
 | --- | --- |
 | 厂商信息表：[中文 Word](../../devices/vendor-form.docx)、[英文 Word](../../devices/vendor-form.en.docx) | 接入新厂商、新型号之前，发给厂商填写 |
-| [示例设备的 Profile](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/adapters/example/profiles/rover.device-profile.json) | 看格式用；自己的设备用[生成工具](../../devices/profile-tool.md)填写 |
-| [通用状态字段的格式定义](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/device-state.schema.json) | 程序用的 JSON Schema，说明见[通用状态字段](../../devices/state-fields.md) |
+| [示例设备的 Profile](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/ousif_edge/templates/adapters/example/profiles/rover.device-profile.json) | 看格式用；自己的设备用[生成工具](../../devices/profile-tool.md)填写 |
+| [通用状态字段的格式定义](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/packages/edge/ousif_edge/schemas/device-state.schema.json) | 程序用的 JSON Schema，说明见[通用状态字段](../../devices/state-fields.md) |
 | [型号手册模板](../../devices/model-template.md) | 适配完成后，照它写这个型号的手册 |
 
 已有手册的型号：

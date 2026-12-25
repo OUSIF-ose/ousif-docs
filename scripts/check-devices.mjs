@@ -66,7 +66,7 @@ for (const name of ['vendor-form.md', 'vendor-form.en.md']) {
 
 const connector = process.env.OUSIF_CONNECTOR_DIR;
 if (connector) {
-  const { properties } = JSON.parse(fs.readFileSync(path.join(connector, 'packages/edge/device-state.schema.json'), 'utf8'));
+  const { properties } = JSON.parse(fs.readFileSync(path.join(connector, 'packages/edge/ousif_edge/schemas/device-state.schema.json'), 'utf8'));
   const words = { zh: { number: '数字', string: '文字', boolean: 'true 或 false', three: '3 个数字', numbers: '一组数字', strings: '一组文字', both: '文字或数字', object: '对象，° 和 m', comma: '，' }, en: { number: 'Number', string: 'Text', boolean: 'true or false', three: '3 numbers', numbers: 'List of numbers', strings: 'List of texts', both: 'Text or number', object: 'Object, ° and m', comma: ', ' } };
   const kind = (field, w) => {
     if (Array.isArray(field.type)) return w.both;
@@ -84,10 +84,12 @@ if (connector) {
   }
   // acme, r2 and names in capitals stand for the reader's own device; the files of acme are created by a command.
   const own = /acme|\$|</;
+  // `ousif-edge example` copies the example vendor out of the package into the folder of the reader.
+  const inConnector = (file) => file.replace(/^adapters\/example\//, 'packages/edge/ousif_edge/templates/adapters/example/');
   for (const name of names) {
     const text = fs.readFileSync(path.join(folder, name), 'utf8');
     const files = [...text.matchAll(/https:\/\/github\.com\/OUSIF-ose\/ousif-connector-core\/(?:blob|tree)\/main\/([^)#\s]+)/g), ...commands(text).join('\n').matchAll(/(?<![\w/~])((?:adapters|deploy|packages)\/[^\s"'`;]+)/g)];
-    for (const [, file] of files) check(own.test(file) || fs.existsSync(path.join(connector, file)) || file === 'deploy/lab.env', `${name}: ${file} is not in ousif-connector-core`);
+    for (const [, file] of files) check(own.test(file) || fs.existsSync(path.join(connector, inConnector(file))) || file === 'deploy/lab.env', `${name}: ${file} is not in ousif-connector-core`);
   }
 } else console.log('Not compared with ousif-connector-core: OUSIF_CONNECTOR_DIR is not set.');
 
