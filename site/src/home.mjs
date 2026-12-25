@@ -1,6 +1,7 @@
 // The home page in both languages: one structure, two sets of text. Numbers written as {{name}} are filled in by build.mjs.
 import { hex, icon } from './icons.mjs';
 import { DOCS, ORG, rel } from './layout.mjs';
+import { fullName } from '../../scripts/build-catalog.mjs';
 
 const GOVERNANCE = `${ORG}/.github/blob/main`;
 const SPEC = `${ORG}/ousif-protocol-spec`;
@@ -62,13 +63,12 @@ const TEXT = {
     devices: {
       title: '设备生态',
       lead: '新厂商、新型号的适配不需要修改连接器：厂商填写信息表，生成起始文件，实现一个状态读取类，再按模板编写型号手册。',
-      items: [
-        ['dog', '智元 D1 Ultra', '四足机器人', '本地 SDK，边缘代理只读', ['sim', '模拟 SDK 测试通过'], ['plan', '真机验证待进行'], ['接入手册', 'devices/agibot-d1-ultra.html']],
-        ['humanoid', '智元灵犀 X2', '人形机器人', 'ROS 2，边缘代理只读', ['sim', '模拟 ROS 2 测试通过'], ['plan', '真机验证待进行'], ['接入手册', 'devices/agibot-x2.html']],
+      // The models come from the device catalog, devices/registry/. These two adapters only exist as simulations and have no manual.
+      adapters: [
         ['drone', '大疆无人机', '模拟适配器', '按公开的 Cloud API 映射', ['sim', '模拟验证'], null, ['适配器代码', `${CORE}/tree/main/adapters/dji-cloud`]],
         ['parcel', '美团配送', '模拟适配器', '订单与交接流程', ['sim', '模拟验证'], null, ['适配器代码', `${CORE}/tree/main/adapters/delivery-workflow`]],
       ],
-      join: ['接入你的设备', '任何厂商的设备按同一套步骤完成只读适配，由适配方按阶段验证。', [['接入新厂商、新型号', 'devices/new-device.html'], ['厂商信息表', 'devices/vendor-form.html']]],
+      join: ['接入你的设备', '任何厂商的设备按同一套步骤完成只读适配，由适配方按阶段验证，再登记进设备目录。', [['接入新厂商、新型号', 'devices/new-device.html'], ['按协议接入', 'devices/protocols.html'], ['设备目录', 'devices/catalog.html']]],
       note: '设备名称仅说明适配对象，不代表厂商认证或合作关系。',
     },
     onboarding: {
@@ -157,13 +157,11 @@ const TEXT = {
     devices: {
       title: 'Devices and adapters',
       lead: 'A new vendor or model needs no change to the connector: the vendor completes a form, one command creates the files, and an engineer writes one reader class and the manual of the model.',
-      items: [
-        ['dog', 'AgiBot D1 Ultra', 'Quadruped robot', 'Local SDK, read-only edge agent', ['sim', 'Passed with a simulated SDK'], ['plan', 'Not yet run on a robot'], ['Manual', 'en/devices/agibot-d1-ultra.html']],
-        ['humanoid', 'AgiBot Lingxi X2', 'Humanoid robot', 'ROS 2, read-only edge agent', ['sim', 'Passed with simulated ROS 2'], ['plan', 'Not yet run on a robot'], ['Manual', 'en/devices/agibot-x2.html']],
+      adapters: [
         ['drone', 'DJI drones', 'Simulated adapter', 'Mapped from the public Cloud API', ['sim', 'Simulation only'], null, ['Adapter code', `${CORE}/tree/main/adapters/dji-cloud`]],
         ['parcel', 'Meituan delivery', 'Simulated adapter', 'Order and hand-over workflow', ['sim', 'Simulation only'], null, ['Adapter code', `${CORE}/tree/main/adapters/delivery-workflow`]],
       ],
-      join: ['Connect your device', 'Devices of any vendor follow the same steps to read-only access, verified stage by stage by the adapting party.', [['New vendor or model', 'en/devices/new-device.html'], ['Vendor form', 'en/devices/vendor-form.html']]],
+      join: ['Connect your device', 'Devices of any vendor follow the same steps to read-only access, are verified stage by stage by the adapting party, and are then listed in the device catalog.', [['New vendor or model', 'en/devices/new-device.html'], ['Connect by protocol', 'en/devices/protocols.html'], ['Device catalog', 'en/devices/catalog.html']]],
       note: 'Device names say what an adapter is for. They are no statement of certification or partnership.',
     },
     onboarding: {
@@ -201,9 +199,21 @@ const TEXT = {
 };
 
 const list = (items) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
+const DRAWING = { ROBOT_DOG: 'dog', ROBOT: 'humanoid', UAV: 'drone' }; // every other kind of device is drawn as a vehicle
+/** The card of a model, from its entry in the device catalog: what the evidence is, in the words of its level and no more. */
+function card(entry, lang) {
+  const zh = lang === 'zh';
+  const tags = {
+    DEVICE_VERIFIED: [['ok', zh ? `真机验证：阶段 ${entry.evidence.stage}` : `Verified on a device: stage ${entry.evidence.stage}`], null],
+    SIMULATED: [['sim', zh ? '模拟测试通过' : 'Passed with a stand-in'], ['plan', zh ? '真机验证待进行' : 'Not yet run on a device']],
+    DECLARED: [['plan', zh ? '已声明，还没有测试结果' : 'Declared, no test result yet'], null],
+  }[entry.evidence.level];
+  return [DRAWING[entry.device_type] ?? 'rover', fullName(entry, lang), entry.kind[lang], `${entry.interface[lang]}${zh ? '，边缘代理只读' : '; read-only edge agent'}`, ...tags,
+    [zh ? '接入手册' : 'Manual', `${zh ? '' : 'en/'}devices/${entry.manual}.html`]];
+}
 const head = ({ title, lead }) => `<header class="head"><h2>${title}</h2><p>${lead}</p></header>`;
 
-function page(lang, out) {
+function page(lang, out, models) {
   const t = TEXT[lang];
   const to = (target) => (/^https?:/.test(target) ? target : rel(out, target));
   const links = (items) => items.map(([label, href]) => `<a href="${to(href)}">${label}</a>`).join('');
@@ -284,7 +294,7 @@ ${head(releases)}
 <section class="band tint" id="devices"><div class="wide">
 ${head(devices)}
 <ul class="eco">
-${devices.items.map(([drawing, name, kind, access, first, second, link]) => `<li>${hex(drawing)}<h3>${name}</h3><p class="eco-kind">${kind}</p><p>${access}</p><p class="eco-tags">${tag(first)}${second ? tag(second) : ''}</p><p class="more">${links([link])}</p></li>`).join('\n')}
+${[...models.map((entry) => card(entry, lang)), ...devices.adapters].map(([drawing, name, kind, access, first, second, link]) => `<li>${hex(drawing)}<h3>${name}</h3><p class="eco-kind">${kind}</p><p>${access}</p><p class="eco-tags">${tag(first)}${second ? tag(second) : ''}</p><p class="more">${links([link])}</p></li>`).join('\n')}
 <li class="join">${hex('add')}<h3>${devices.join[0]}</h3><p>${devices.join[1]}</p><p class="more">${links(devices.join[2])}</p></li>
 </ul>
 <p class="note">${devices.note}</p>
@@ -320,5 +330,6 @@ ${community.links.map(([drawing, name, text, href]) => `<li><a href="${to(href)}
 </div></section>`;
 }
 
-export const home = (out) => page('zh', out);
-export const homeEn = (out) => page('en', out);
+/** models: the entries of the device catalog, as scripts/build-catalog.mjs returns them. */
+export const home = (out, models) => page('zh', out, models);
+export const homeEn = (out, models) => page('en', out, models);

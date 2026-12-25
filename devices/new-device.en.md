@@ -115,7 +115,7 @@ The rules are the same for every vendor:
 
 1. Copy the [template](model-template.en.md) in Chinese and in English and name the files `vendor-model`, such as `acme-r2.md` and `acme-r2.en.md`.
 2. Keep the nine sections and fill in every item. State at the top what has not been verified on a physical device.
-3. Add a row to the table in section 1 of the [overview](README.en.md).
+3. Add an entry as the [rules of the device catalog](listing.en.md) say; the model then appears in the [device catalog](catalog.en.md).
 
 ## 9. Submit
 
@@ -124,7 +124,7 @@ Where the adapter files live is the vendor's choice:
 - In a repository of the vendor. The SDK and the adapter files stay with the vendor; the manual of the model names the repository.
 - In `ousif-connector-core`: put `adapters/acme/` into `adapters/` of that repository and open a pull request; CI runs the same `ousif-edge check`.
 
-The manual of the model always goes to `ousif-docs`, as a pull request. State in the description:
+The manual of the model and its entry for the device catalog always go to `ousif-docs`, as a pull request. State in the description:
 
 - Sources and versions of the vendor documents.
 - Which tests were done, and what has not been verified on a physical device.

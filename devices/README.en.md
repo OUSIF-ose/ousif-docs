@@ -10,12 +10,11 @@
 
 Devices of all vendors use the same steps, the same Device Profile and the same names for their state. Models differ in three things only: how to wire them, which vendor interface to use, and how to stop them on site. The manual of each model covers these three.
 
-| Vendor | Model | Manual | Status |
-| --- | --- | --- | --- |
-| AgiBot | D1 Ultra (robot dog) | [AgiBot D1 Ultra](agibot-d1-ultra.en.md) | Read-only program finished and tested with a simulated SDK; **not yet run on a physical robot** |
-| AgiBot | Lingxi X2 Ultra, X2 EDU (humanoid) | [AgiBot Lingxi X2](agibot-x2.en.md) | Read-only program finished and tested with a simulated ROS 2; **not yet run on a physical robot** |
-| Any vendor | Devices that speak MAVLink, VDA 5050 or standard ROS 2 messages | [Connect by protocol](protocols.en.md) | The generic read-only readers are finished and need no reader code; checked against stand-ins and the reference implementation of each protocol, **not used with a physical device yet** |
-| Others | Any model | [Connect a new vendor or model](new-device.en.md) | Adapt it step by step, then add it to this table |
+| Your device | Where to start | How far it has come |
+| --- | --- | --- |
+| Is in the [device catalog](catalog.en.md) | The manual of the model, linked in the catalog | The catalog gives the evidence level of each model, and the stage and firmware version that were verified on a physical device |
+| Speaks MAVLink, VDA 5050 or standard ROS 2 messages | [Connect by protocol](protocols.en.md) | The generic read-only readers are finished and need no reader code; checked against stand-ins and the reference implementation of each protocol, **not used with a physical device yet** |
+| Anything else | [Connect a new vendor or model](new-device.en.md) | Adapt it step by step, then add it to the device catalog as its [rules](listing.en.md) say |
 
 The first test on a physical device has two purposes: to connect the device, and to check whether the manual is right. If something differs, write it down and [open an issue](https://github.com/OUSIF-ose/ousif-docs/issues/new).
 
