@@ -29,7 +29,7 @@
     "vendor-form": "node scripts/vendor-form.mjs"
   },
   "dependencies": {
-    "@ousif/protocol-spec": "github:OUSIF-ose/ousif-protocol-spec#v0.10.0",
+    "@ousif/protocol-spec": "github:OUSIF-ose/ousif-protocol-spec#v0.9.1",
     "ajv": "^8.20.0",
     "esbuild": "^0.28.2",
     "markdown-it": "^15.2.1",
