@@ -124,6 +124,12 @@ const pairs = [
     zhTerms: ['背景', '决定', '理由', '考虑过但未采用的方案', '后果', '相关 PR', '只归档、不删除', '冻结期', 'Full English version'],
     enTerms: ['Context', 'Decision', 'Rationale', 'Alternatives considered', 'Consequences', 'Related pull requests', 'archived, never deleted', 'change freeze'],
   },
+  {
+    zh: 'adr/ADR-0002_CAPABILITY_CLUSTERS.md', en: 'adr/ADR-0002_CAPABILITY_CLUSTERS.en.md', sections: 8,
+    shared: ['ADR-0002', '2026-12-30', 'v0.10.0', '4c6ea04', 'V0.1', '21', '409', 'C-01', 'C-12', 'C-04', 'C-05', '1.0.0', '`payload`', '`delivery.start`', '`order_ref`', '`handoff_ref`', '`zone`', '`work_zone`', '`work_zone_id`', '`*.binding.json`', '`ousif-edge check`', '`cluster`', '`cluster_version`', '`capabilities.actions`', '`safety.stop`', 'OUSIF-0-REQ-004', 'OUSIF-0-REQ-007', 'OUSIF-1.2-REQ-001', 'OUSIF-1.2-REQ-008', 'OUSIF-2.1-REQ-007', 'OUSIF-ADP-REQ-002', 'OUSIF-ADP-REQ-003', 'OUSIF-ADP-REQ-005', 'JSON Schema', 'Draft 2020-12', 'DECLARED', 'SIMULATED', 'DEVICE_VERIFIED', 'MCP', '0.11.0', 'ousif-connector-core#25', 'ousif-connector-core#26', 'ousif-protocol-spec#'],
+    zhTerms: ['背景', '决定', '本决定不改变的事', '理由', '考虑过但未采用的方案', '后果', '实施顺序', '相关 Issue 和 PR', '唯一来源', '默认不可调用', 'AI 不直接控制设备', '只增不改', 'Full English version'],
+    enTerms: ['Context', 'Decision', 'What this decision does not change', 'Rationale', 'Alternatives considered', 'Consequences', 'Order of work', 'Related issues and pull requests', 'single source', 'not callable by default', 'AI does not control devices directly', 'additive'],
+  },
 ];
 
 for (const pair of pairs) {
