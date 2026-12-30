@@ -15,6 +15,9 @@ updates:
     directory: /site
     schedule:
       interval: weekly
+    ignore:
+      # The specification is pinned by tag and moves together with each release.
+      - dependency-name: "@ousif/protocol-spec"
     groups:
       site:
         update-types: [minor, patch]
