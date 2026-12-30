@@ -54,6 +54,7 @@
 2. 至少一个独立于参考实现的实现通过一致性测试。
 3. [2027 年标准草案](../../standards/2027/README.md)通过评审。
 4. 公布接口的兼容与弃用政策。
+5. 命令的参数和结果格式定稿：每个功能簇有机器可读的定义文件，厂商自有的能力通过扩展包声明。决定记录在 [ADR-0002](../../adr/ADR-0002_CAPABILITY_CLUSTERS.md)，要做的事列在 [spec#15](https://github.com/OUSIF-ose/ousif-protocol-spec/issues/15)。
 
 ## 6. 成熟度的含义
 
