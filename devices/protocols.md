@@ -46,7 +46,9 @@ python3 adapters/acme/edge/x1_readonly.py --config adapters/acme/edge/config/x1.
 | `connect_timeout_s` | 启动时等第一个心跳等多久 | 10 |
 | `modes` | 飞控的模式编号对应的名称。各家飞控的编号不同，按飞控的文档填 | 示例值，必须改 |
 
-在 Linux 上直接接数传电台时，把 `simulate` 改成 `false`，按电台实际情况填写 `listen` 里的设备路径和波特率。程序以只读方式打开串口，使用 8 个数据位、无校验、1 个停止位。拔掉串口后，读取程序报告 `DeviceLost`，代理会重试同一路径。串口只用伪终端测过，还没有接过真实的数传电台。
+在 Linux 上直接接数传电台时，把 `simulate` 改成 `false`，按电台实际情况填写 `listen` 里的设备路径和波特率。若 `/dev/serial/by-id/` 下有这台电台的唯一链接，优先用它替换 `/dev/ttyUSB0`，保留 `serial://` 和波特率参数。这样重插后端口编号变了，仍能找到同一台电台。程序以只读方式打开串口，使用 8 个数据位、无校验、1 个停止位。如果提示没有读取权限，请检查设备的所属组（例如 `dialout`）和运行代理的用户权限。
+
+连接后，拔掉串口或超过 `max_age_s` 没收到心跳都会触发 `DeviceLost`。下一次采样时，代理会重开同一路径，清空旧读数，最多等 `connect_timeout_s` 秒接收新心跳。仅用伪终端测过，还没有接过真实电台。
 
 在其他系统上，或者需要与地面站共用遥测时，请通过 UDP 或 TCP **转发一份**遥测。可以用 MAVProxy 的 `--out` 参数、mavlink-router 或 QGroundControl 的 MAVLink 转发。读取程序不向飞控发任何报文。
 

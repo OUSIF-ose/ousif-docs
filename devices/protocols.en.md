@@ -48,7 +48,9 @@ The configuration file is `adapters/acme/edge/config/<model>.example.json`. The 
 | `connect_timeout_s` | How long to wait for the first heartbeat at the start | 10 |
 | `modes` | The names of the mode numbers of the flight controller. The numbers differ between flight controllers; take them from its documentation | Example values, must be changed |
 
-For a serial radio on Linux, set `simulate` to `false` and use the radio’s device path and baud rate in `listen`. The reader opens the port read-only, with 8 data bits, no parity and one stop bit. If the port disappears, the reader reports `DeviceLost` and the agent retries the same path. This has been tested with a pseudo-terminal only. A physical telemetry radio has yet to be tested.
+For a serial radio on Linux, set `simulate` to `false` and use the radio’s device path and baud rate in `listen`. If the radio has a unique link under `/dev/serial/by-id/`, replace `/dev/ttyUSB0` with that link, keeping `serial://` and the baud rate query. This lets the agent find the same radio if its port number changes on reconnection. The reader opens the port read-only, with 8 data bits, no parity and one stop bit. If access is denied, check the device group (for example `dialout`) and the permissions of the user running the agent.
+
+After the first connection, unplugging the radio or receiving no heartbeat for `max_age_s` raises `DeviceLost`. At the next sample the agent clears old readings, reopens the same path and waits up to `connect_timeout_s` seconds for a new heartbeat. Tested with pseudo-terminals only. A physical radio has yet to be tested.
 
 On other systems, or to share a feed with a ground station, **forward a copy** of the telemetry over UDP or TCP. Options include MAVProxy’s `--out` argument, mavlink-router and MAVLink forwarding in QGroundControl. The reader sends no frames to the flight controller.
 
