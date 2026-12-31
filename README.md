@@ -21,6 +21,10 @@
 
 | 文档 | 用途 |
 |---|---|
+| [ADR-0002 设备能力用功能簇定义文件描述](adr/ADR-0002_CAPABILITY_CLUSTERS.md) | 架构决定：命令的参数与结果格式、三类控制类别、标准功能簇与扩展包、实施顺序 |
+| [ADR-0002 — English](adr/ADR-0002_CAPABILITY_CLUSTERS.en.md) | Full English translation of the decision on capability clusters and extension packs |
+| [ADR-0001 实现层合并为单仓库](adr/ADR-0001_REPOSITORY_STRUCTURE.md) | 架构决定：实现层合并为一个仓库、空仓库归档的理由和后果 |
+| [ADR-0001 — English](adr/ADR-0001_REPOSITORY_STRUCTURE.en.md) | Full English translation of the decision on the repository structure |
 | [0.9.0-draft.0 保险中台发布说明](RELEASE_0.9.0-draft.0.md) | 数据库、保险协作、CSV、风险联动、双环境验收和审核证据 |
 | [2026-12-09 保险中台建设进展](progress/2026-12-09.md) | 本周期功能、实测证据、缺陷修复、时钟治理和下一周期任务 |
 | [0.9.0-draft.0 Release Notes — English](RELEASE_0.9.0-draft.0.en.md) | Full English translation of the insurance-platform release notes |
