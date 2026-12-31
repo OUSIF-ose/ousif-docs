@@ -8,7 +8,7 @@
 
 | 设备 | 生成文件时加 | 读取程序怎么读 | 为什么发不出指令 |
 | --- | --- | --- | --- |
-| 用 ArduPilot、PX4 等飞控的无人机、无人车、无人船，以及其他发送 MAVLink 遥测的设备 | `--interface mavlink` | 接收转发来的遥测：监听一个 UDP 端口，或者连接 TCP 遥测服务器。MAVLink 1、2 和带签名的报文都能读 | 程序里只有解码，没有编码；不发心跳，不请求数据流，所以也不会触发飞控的地面站失联保护 |
+| 用 ArduPilot、PX4 等飞控的无人机、无人车、无人船，以及其他发送 MAVLink 遥测的设备 | `--interface mavlink` | 监听 UDP 端口、连接 TCP 遥测服务器，或在 Linux 上直接读取串口。MAVLink 1、2 和带签名的报文都能读 | 程序里只有解码，没有编码；不发心跳，不请求数据流，所以也不会触发飞控的地面站失联保护 |
 | 按 VDA 5050 2.x 或 3.x 工作的搬运机器人、AGV、AMR | `--interface vda5050` | 订阅 MQTT 代理上这台车的 `state`、`connection`、`visualization` | 自带的 MQTT 客户端只会连接、订阅和保活，不会发布，所以发不出 `order` 和 `instantActions` |
 | 发布标准消息的 ROS 2 机器人 | `--interface ros2` | 建一个只有订阅的节点，读电池、里程计、定位、关节、诊断和急停话题 | 节点没有发布者、服务客户端和动作客户端 |
 | 其他：厂商自己的 SDK、HTTP 接口、厂商云 | 不加，默认是 `sdk` | 自己写 `connect()` 和 `read()`，见[接入新厂商、新型号](new-device.md)第 5 节 | 用 `ReadOnly` 只放行读取函数 |
@@ -40,13 +40,17 @@ python3 adapters/acme/edge/x1_readonly.py --config adapters/acme/edge/config/x1.
 
 | 设置 | 填什么 | 生成时的值 |
 | --- | --- | --- |
-| `listen` | 遥测从哪里来。`udp://0.0.0.0:14550` 表示在本机的 14550 端口等飞控或地面站发来；`tcp://地址:端口` 表示去连接一个 TCP 遥测服务器 | `udp://0.0.0.0:14550` |
+| `listen` | 遥测从哪里来。`udp://0.0.0.0:14550` 表示在本机的 14550 端口等飞控或地面站发来；`tcp://地址:端口` 表示去连接一个 TCP 遥测服务器。Linux 上还可以用 `serial:///dev/ttyUSB0?baud=57600` 读取本机的串口 | `udp://0.0.0.0:14550` |
 | `system_id`、`component_id` | 只读这一台飞行器的报文。同一个网络里有多台时必须填对 | 1、1 |
 | `max_age_s` | 这么久没有收到心跳，就认为设备失联 | 3 |
 | `connect_timeout_s` | 启动时等第一个心跳等多久 | 10 |
 | `modes` | 飞控的模式编号对应的名称。各家飞控的编号不同，按飞控的文档填 | 示例值，必须改 |
 
-遥测要先送到实验室电脑：让地面站或遥测转发程序把遥测**转发一份**到 `listen` 的端口，例如 MAVProxy 的 `--out` 参数、mavlink-router，或者 QGroundControl 的 MAVLink 转发。读取程序不向飞控发任何报文，所以飞控端不用为它做设置。
+在 Linux 上直接接数传电台时，把 `simulate` 改成 `false`，按电台实际情况填写 `listen` 里的设备路径和波特率。若 `/dev/serial/by-id/` 下有这台电台的唯一链接，优先用它替换 `/dev/ttyUSB0`，保留 `serial://` 和波特率参数。这样重插后端口编号变了，仍能找到同一台电台。程序以只读方式打开串口，使用 8 个数据位、无校验、1 个停止位。如果提示没有读取权限，请检查设备的所属组（例如 `dialout`）和运行代理的用户权限。
+
+连接后，拔掉串口或超过 `max_age_s` 没收到心跳都会触发 `DeviceLost`。下一次采样时，代理会重开同一路径，清空旧读数，最多等 `connect_timeout_s` 秒接收新心跳。仅用伪终端测过，还没有接过真实电台。
+
+在其他系统上，或者需要与地面站共用遥测时，请通过 UDP 或 TCP **转发一份**遥测。可以用 MAVProxy 的 `--out` 参数、mavlink-router 或 QGroundControl 的 MAVLink 转发。读取程序不向飞控发任何报文。
 
 ### 3.2 VDA 5050
 
@@ -98,7 +102,7 @@ python3 adapters/acme/edge/x1_readonly.py --config adapters/acme/edge/config/x1.
 
 | 协议 | 读取程序怎样发现失联 | 从断线到显示离线 |
 | --- | --- | --- |
-| MAVLink | `max_age_s` 内没有收到心跳 | 按设置推算约 18 秒，没有实测 |
+| MAVLink | `max_age_s` 内没有收到心跳，或串口报错、断开 | 心跳中断时按默认设置推算约 18 秒。拔掉串口后的时长没有实测 |
 | ROS 2 | `max_age_s` 内没有收到周期发送的话题 | 约 18 秒。在真实的 ROS 2 环境里切断机器人的电源，实测 18 秒 |
 | VDA 5050 | 代理发出这台车的断线通知，或者 `state_timeout_s` 内没有收到 `state` | 取决于车辆与代理之间的保活时间，通常超过 20 秒 |
 
@@ -108,7 +112,7 @@ python3 adapters/acme/edge/x1_readonly.py --config adapters/acme/edge/config/x1.
 
 | 协议 | 做过的核对 | 还没有做的 |
 | --- | --- | --- |
-| MAVLink | 参考实现 pymavlink 2.4.50 编码的 42 条报文，解码结果逐项相同；报文改动任意一个字节都不会被接受；pymavlink 能读取模拟飞控发出的全部 9 种报文 | 没有接过真实的飞控，也没有接过仿真飞控 |
+| MAVLink | 参考实现 pymavlink 2.4.50 编码的 42 条报文，解码结果逐项相同；报文改动任意一个字节都不会被接受；pymavlink 能读取模拟飞控发出的全部 9 种报文。同一批样例报文通过 UDP 和 Linux 伪终端得到的状态相同 | 没有接过真实或仿真的飞控，也没有接过真实的数传电台 |
 | VDA 5050 | 模拟车辆的消息通过官方 2.1.0 和 3.0.1 的 JSON Schema；订阅程序连过真实的 MQTT 代理，代理的记录确认它只订阅、没有发布 | 没有接过真车和厂商的车队管理系统 |
 | ROS 2 | 在真实的 ROS 2 Humble 环境里读过用节点代替的机器人，并完整做过一遍阶段 0、1 的自检；每次改动都在官方的 Humble 和 Jazzy 镜像里重新测试 | 没有接过实体机器人 |
 

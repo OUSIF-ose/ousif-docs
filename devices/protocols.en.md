@@ -10,7 +10,7 @@
 
 | Device | Add when creating the files | How the reader reads | Why it cannot send a command |
 | --- | --- | --- | --- |
-| Drones, vehicles and boats with an ArduPilot, PX4 or other flight controller, and any other device that sends MAVLink telemetry | `--interface mavlink` | Receives forwarded telemetry: listens on a UDP port, or connects to a TCP telemetry server. Reads MAVLink 1, 2 and signed frames | The program only decodes and has no encoder; it sends no heartbeat and requests no data stream, so it does not trigger the ground-station failsafe of the flight controller either |
+| Drones, vehicles and boats with an ArduPilot, PX4 or other flight controller, and any other device that sends MAVLink telemetry | `--interface mavlink` | Listens on a UDP port, connects to a TCP telemetry server or reads a serial port on Linux. Reads MAVLink 1, 2 and signed frames | The program only decodes and has no encoder; it sends no heartbeat and requests no data stream, so it does not trigger the ground-station failsafe of the flight controller either |
 | Transport robots, AGVs and AMRs that work to VDA 5050 2.x or 3.x | `--interface vda5050` | Subscribes to `state`, `connection` and `visualization` of this vehicle on the MQTT broker | Its own MQTT client can only connect, subscribe and keep the connection alive; it cannot publish, so it cannot send `order` or `instantActions` |
 | ROS 2 robots that publish standard messages | `--interface ros2` | Creates a node that only subscribes and reads the battery, odometry, fix, joint, diagnostics and emergency stop topics | The node has no publisher, no service client and no action client |
 | Anything else: an SDK of the vendor, an HTTP interface, a vendor cloud | Nothing; the default is `sdk` | You write `connect()` and `read()`, see section 5 of [Connect a new vendor or model](new-device.en.md) | `ReadOnly` lets only the reading functions through |
@@ -42,13 +42,17 @@ The configuration file is `adapters/acme/edge/config/<model>.example.json`. The 
 
 | Setting | What to write | Value when created |
 | --- | --- | --- |
-| `listen` | Where the telemetry comes from. `udp://0.0.0.0:14550` waits on port 14550 of this computer for the flight controller or the ground station to send; `tcp://address:port` connects to a TCP telemetry server | `udp://0.0.0.0:14550` |
+| `listen` | Where the telemetry comes from. `udp://0.0.0.0:14550` waits on port 14550 of this computer for the flight controller or the ground station to send; `tcp://address:port` connects to a TCP telemetry server. On Linux, `serial:///dev/ttyUSB0?baud=57600` reads a local serial port | `udp://0.0.0.0:14550` |
 | `system_id`, `component_id` | Only the frames of this one vehicle are read. They must be right when several vehicles share a network | 1, 1 |
 | `max_age_s` | Without a heartbeat for this long, the device counts as lost | 3 |
 | `connect_timeout_s` | How long to wait for the first heartbeat at the start | 10 |
 | `modes` | The names of the mode numbers of the flight controller. The numbers differ between flight controllers; take them from its documentation | Example values, must be changed |
 
-The telemetry has to reach the lab computer first: let the ground station or a telemetry router **forward a copy** to the port of `listen`, for example with the `--out` argument of MAVProxy, with mavlink-router, or with MAVLink forwarding in QGroundControl. The reader sends no frame to the flight controller, so nothing has to be set up for it there.
+For a serial radio on Linux, set `simulate` to `false` and use the radio’s device path and baud rate in `listen`. If the radio has a unique link under `/dev/serial/by-id/`, replace `/dev/ttyUSB0` with that link, keeping `serial://` and the baud rate query. This lets the agent find the same radio if its port number changes on reconnection. The reader opens the port read-only, with 8 data bits, no parity and one stop bit. If access is denied, check the device group (for example `dialout`) and the permissions of the user running the agent.
+
+After the first connection, unplugging the radio or receiving no heartbeat for `max_age_s` raises `DeviceLost`. At the next sample the agent clears old readings, reopens the same path and waits up to `connect_timeout_s` seconds for a new heartbeat. Tested with pseudo-terminals only. A physical radio has yet to be tested.
+
+On other systems, or to share a feed with a ground station, **forward a copy** of the telemetry over UDP or TCP. Options include MAVProxy’s `--out` argument, mavlink-router and MAVLink forwarding in QGroundControl. The reader sends no frames to the flight controller.
 
 ### 3.2 VDA 5050
 
@@ -100,7 +104,7 @@ The reader first has to notice that the device is lost; the connector then shows
 
 | Protocol | How the reader notices the loss | From the disconnection to the offline display |
 | --- | --- | --- |
-| MAVLink | No heartbeat within `max_age_s` | About 18 seconds by the settings; not measured |
+| MAVLink | No heartbeat within `max_age_s`, or a serial port error or hangup | About 18 seconds for a missing heartbeat with the default settings. Unplug timing has not been measured |
 | ROS 2 | No message on the periodically sent topics within `max_age_s` | About 18 seconds. Measured 18 seconds in a real ROS 2 environment when the power of the robot was cut |
 | VDA 5050 | The broker publishes the disconnection of this vehicle, or no `state` arrives within `state_timeout_s` | Depends on the keep-alive time between the vehicle and the broker; usually more than 20 seconds |
 
@@ -110,7 +114,7 @@ Stage 1 passes when a device is shown offline within 20 seconds of a disconnecti
 
 | Protocol | Checks that were made | Not done yet |
 | --- | --- | --- |
-| MAVLink | 42 frames encoded by the reference implementation pymavlink 2.4.50 are decoded with identical values; no frame with a single changed byte is accepted; pymavlink reads all 9 kinds of frames that the stand-in flight controller sends | Not used with a real flight controller, nor with a simulated one |
+| MAVLink | 42 frames encoded by the reference implementation pymavlink 2.4.50 are decoded with identical values; no frame with a single changed byte is accepted; pymavlink reads all 9 kinds of frames that the stand-in flight controller sends. The same fixtures produce identical state over UDP and a Linux pseudo-terminal | No physical or simulated flight controller and no physical radio tested |
 | VDA 5050 | The messages of the stand-in vehicle pass the official JSON Schemas 2.1.0 and 3.0.1; the subscriber was connected to a real MQTT broker, whose record confirms that it only subscribes and never publishes | Not used with a real vehicle or the fleet manager of a vendor |
 | ROS 2 | A robot made of a node was read in a real ROS 2 Humble environment, and the self-check of stages 0 and 1 was run on it in full; every change is tested again in the official Humble and Jazzy images | Not used with a physical robot |
 
